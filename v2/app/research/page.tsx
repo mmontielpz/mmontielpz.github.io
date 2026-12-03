@@ -10,8 +10,32 @@ export const metadata: Metadata = {
 };
 
 export default function ResearchPage() {
+  const peerReviewedCount = publications.filter((p) => p.type !== "Preprint").length;
+  const preprintCount = publications.filter((p) => p.type === "Preprint").length;
+  const scholarlyJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Verified Publications & Preprints — Miguel Angel Lopez-Montiel",
+    itemListElement: publications.slice(0, 6).map((pub, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "ScholarlyArticle",
+        headline: pub.title,
+        datePublished: String(pub.year),
+        isPartOf: { "@type": "Periodical", name: pub.venue },
+        url: pub.url,
+        ...(pub.doi ? { sameAs: `https://doi.org/${pub.doi}` } : {}),
+      },
+    })),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(scholarlyJsonLd) }}
+      />
       <p className="hero-eyebrow">Scientific Research &amp; Reproducible Artifacts</p>
       <h1>Research</h1>
       <p className="page-intro">
@@ -63,7 +87,9 @@ export default function ResearchPage() {
       </section>
 
       <section className="section-block" aria-labelledby="publications-heading">
-        <h2 id="publications-heading">Verified Publications &amp; Preprints ({publications.length})</h2>
+        <h2 id="publications-heading">
+          Verified Publications ({peerReviewedCount} Peer-Reviewed · {preprintCount} Preprints)
+        </h2>
         <ul className="pub-list">
           {publications.map((pub) => (
             <li key={pub.url} className="pub-item">

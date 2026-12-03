@@ -290,10 +290,10 @@ h3 { line-height: 1.3; margin: 0 0 .5rem; }
 }
 
 .prose { max-width: 48rem; }
-.prose p { margin: 0 0 1.1rem; font-size: 1.02rem; }
+.prose p { margin: 0 0 1.1rem; font-size: 1.02rem; overflow-wrap: anywhere; }
 .prose h2 { margin: 2rem 0 .75rem; font-size: 1.35rem; }
 .prose ul { padding-left: 1.25rem; margin: 0 0 1.25rem; }
-.prose li { margin-bottom: .45rem; }
+.prose li { margin-bottom: .45rem; overflow-wrap: anywhere; }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; }

@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   },
   description: `${site.headline} ${site.subheadline}.`,
   authors: [{ name: site.fullName, url: site.url }],
+  icons: { icon: "/favicon.svg" },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -35,7 +36,7 @@ const personJsonLd = {
   name: site.fullName,
   alternateName: site.name,
   url: site.url,
-  jobTitle: "Data Science Manager & AI Researcher",
+  jobTitle: "AI Engineering Leader & Researcher",
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "Instituto Politécnico Nacional" },
     { "@type": "CollegeOrUniversity", name: "Autonomous University of Baja California" },

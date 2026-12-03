@@ -28,8 +28,8 @@ export default function HomePage() {
             <span>Real-World AI Systems.</span>
           </h1>
           <p className="hero-introduction">
-            I’m <strong>{site.name}</strong> — Data Science Manager, AI Researcher (Ph.D. in Digital Systems, IPN),
-            and open-source builder.
+            I’m <strong>{site.name}</strong> — AI Engineering Leader, Applied Researcher (Ph.D. in Digital Systems,
+            IPN), and open-source builder.
           </p>
           <p className="hero-value">
             I study efficient machine learning, computer vision, and agentic engineering — and build verifiable

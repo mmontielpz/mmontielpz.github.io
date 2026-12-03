@@ -22,16 +22,16 @@ export interface EducationEntry {
 export const experience: readonly ExperienceEntry[] = [
   {
     period: "2024 – Present",
-    role: "Data Science Manager",
+    role: "AI Engineering & Data Science Leadership",
     organization: "ITJ",
     focus: "Technical Leadership & Management",
     summary:
-      "Leading applied data science and AI engineering initiatives, connecting research methods with maintainable production delivery.",
+      "Leading applied AI and data science engineering initiatives at ITJ (ORCID records start as Data Science Manager in 2024; subsequent internal leadership progression is maintained without inferred transition dates).",
     highlights: [
-      "Technical leadership and management across applied machine learning and AI systems.",
+      "Hands-on technical leadership and engineering management across applied machine learning and AI systems.",
       "Bridging research-informed modeling choices with operational, latency, and maintainability constraints.",
     ],
-    source: "ORCID public employment record",
+    source: "ORCID public record (2024 start) + owner-confirmed leadership progression",
   },
   {
     period: "2023 – 2024",
