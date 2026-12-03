@@ -1,0 +1,44 @@
+import type { ResearchFigureData } from "../components/ResearchFigure";
+
+export type Artifact = {
+  type: "PAPER" | "DATASET" | "REPOSITORY" | "DEMO" | "VIDEO" | "SLIDES" | "TECHNICAL_WRITEUP" | "NOTEBOOK" | "ARCHITECTURE" | "BUSINESS_CASE";
+  label: string;
+  url: string;
+  status: "VERIFIED_PUBLIC";
+  relationship: "PRIMARY" | "COMPANION" | "SUPPORTING";
+};
+export type ResearchCaseStudy = {
+  title: string;
+  subtitle: string;
+  summary: string;
+  year: string;
+  tags: string[];
+  artifacts: Artifact[];
+  problem: string;
+  problemHeading?: string;
+  segmentationConcept?: boolean;
+  trainingObjective?: { name: string; detail: string };
+  approachDetail?: { title: string; nodes: { name: string; detail: string }[]; caption: string };
+  workflow?: { title: string; nodes: { name: string; detail: string }[]; caption: string };
+  resultHeading?: string;
+  resultQualifier?: string;
+  resultContext?: string;
+  secondaryResult?: string;
+  limitations?: string[];
+  evidenceSummary?: string;
+  contribution: string;
+  architecture: { name: string; detail: string; parts?: string[] }[];
+  hardware: { name: string; context: string }[];
+  diagramCaption: string;
+  researchFigures?: ResearchFigureData[];
+  components: { name: string; detail: string }[];
+  role: string;
+  roleBoundary: string;
+  context: { label: string; value: string }[];
+  methodology: string;
+  results: { value: string; label: string }[];
+  disclosure: string;
+  stages: { name: string; detail: string }[];
+  relevance: string;
+  exploration: string[];
+};

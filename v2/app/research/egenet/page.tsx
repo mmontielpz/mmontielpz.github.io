@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import ResearchCaseStudy from "../../../components/ResearchCaseStudy";
+import { ImplementationIdentity, PublicationIdentity, ExperimentalSetupHeading, ResearchRecord, TrafficSignDomain, ArchitectureVisual, ADDSCVisual, ThroughputVisual, PipelineVisual, EvidenceVisual } from "../../../components/egenet/ResearchVisuals";
+import { egenet } from "../../../content/egenet";
+
+export const metadata: Metadata = {
+  title: "EGENet — Embedded Traffic-Sign Classification",
+  description: "EGENet research by Miguel López and collaborators: efficient traffic-sign classification, workstation and Jetson evaluation, and public implementation evidence.",
+};
+
+export default function Page() {
+  return <ResearchCaseStudy study={egenet} visuals={{
+    publication: <PublicationIdentity />,
+    implementation: <ImplementationIdentity />,
+    experimentalSetupHeading: <ExperimentalSetupHeading />,
+    measurementNoteLabel: "Measurement note",
+    researchRecord: <ResearchRecord />,
+    domain: <TrafficSignDomain />,
+    architecture: <ArchitectureVisual />,
+    approachDetail: <ADDSCVisual />,
+    throughput: <ThroughputVisual />,
+    pipeline: <PipelineVisual />,
+    evidence: <EvidenceVisual />,
+  }} />;
+}
