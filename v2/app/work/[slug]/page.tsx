@@ -1,0 +1,91 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getProjectBySlug, projects } from "../../../content/projects";
+
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  if (!project) return { title: "Project Not Found" };
+  return {
+    title: `${project.name} — Case Study`,
+    description: project.tagline,
+    alternates: { canonical: `/work/${project.slug}/` },
+  };
+}
+
+export default async function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  if (!project) notFound();
+
+  return (
+    <article className="prose">
+      <p className="hero-eyebrow">
+        <Link href="/work/">← Back to Work</Link> · {project.domain}
+      </p>
+      <div className="card-title-row" style={{ marginBottom: ".75rem" }}>
+        {project.iconSrc && (
+          <img
+            src={project.iconSrc}
+            alt={`${project.name} mark`}
+            className={`card-icon${project.iconPixelated ? " card-icon-pixel" : ""}`}
+            width={36}
+            height={36}
+          />
+        )}
+        <h1 style={{ margin: 0 }}>{project.name}</h1>
+      </div>
+      <p className="page-intro">{project.tagline}</p>
+
+      <div className="card-links" style={{ marginBottom: "1.5rem" }}>
+        <span className="badge">{project.maturity}</span>
+        <a href={project.repoUrl}>GitHub Repository ↗</a>
+        {project.websiteUrl && <a href={project.websiteUrl}>Documentation Website ↗</a>}
+        {project.paperUrl && <a href={project.paperUrl}>Publication / Preprint ↗</a>}
+        {project.caseStudyHref && <Link href={project.caseStudyHref}>Dedicated Deep-Dive →</Link>}
+      </div>
+
+      <h2>Problem &amp; Motivation</h2>
+      <p>{project.problem}</p>
+      <p>{project.motivation}</p>
+
+      <h2>Role &amp; Individual Contribution</h2>
+      <p>{project.role}</p>
+
+      <h2>Architecture &amp; Technology</h2>
+      <p>{project.architecture}</p>
+      <ul className="tag-list">
+        {project.technologies.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+
+      <h2>Key Engineering Decisions</h2>
+      <ul>
+        {project.decisions.map((d) => (
+          <li key={d}>{d}</li>
+        ))}
+      </ul>
+
+      <h2>Verified Results &amp; Limitations</h2>
+      <ul>
+        {project.resultsAndLimitations.map((r) => (
+          <li key={r}>{r}</li>
+        ))}
+      </ul>
+    </article>
+  );
+}

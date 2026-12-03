@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  v2-checks:
+    name: v2-checks
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: v2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: v2/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify critical static export artifacts and legacy URLs
+        run: |
+          for f in \
+            out/index.html \
+            out/sitemap.xml \
+            out/robots.txt \
+            out/work/index.html \
+            out/research/index.html \
+            out/experience/index.html \
+            out/learn/index.html \
+            out/writing/index.html \
+            out/services/index.html \
+            out/about/index.html \
+            out/contact/index.html \
+            out/writing/ai-coding-agents-token-optimization/index.html \
+            out/writing/mle-from-scratch-01-linear-regression/index.html \
+            out/writing/mle-from-scratch-02-bias-variance-and-regularization/index.html \
+            out/writing/mle-from-scratch-03-optimization-and-gradient-descent/index.html
+          do
+            test -s "$f" || { echo "MISSING: $f"; exit 1; }
+          done
+          echo "STATIC_EXPORT_ARTIFACTS=OK"

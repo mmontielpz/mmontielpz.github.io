@@ -1,0 +1,26 @@
+.artifact { margin: 2rem 0; border: 1px solid var(--border); }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem; }
+.heading p { margin: 0 0 .5rem; color: var(--accent); font: .6875rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em; }
+.heading h3 { margin: 0; font-size: 1.125rem; font-weight: 500; }
+.inspect { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .625rem .875rem; border: 1px solid var(--border); background: transparent; color: var(--accent); font: inherit; font-size: .8125rem; cursor: pointer; text-decoration: none; transition: border-color 160ms ease; }
+.inspect:hover { border-color: var(--accent); }
+.canvas { background: white; padding: 1rem; }
+.canvas img { display: block; width: auto; max-width: 100%; height: auto; margin-inline: auto; }
+.artifact figcaption { padding: 1.25rem; color: var(--muted); font-size: .8125rem; line-height: 1.7; }
+.artifact figcaption p { margin: 0 0 .75rem; font-size: inherit; }
+.artifact figcaption a { font-size: .75rem; }
+.dialog { width: min(94vw, 80rem); max-width: none; max-height: 90svh; padding: 1.25rem; border: 1px solid var(--border); background: var(--background); color: var(--foreground); }
+.dialog::backdrop { background: rgb(0 0 0 / .8); }
+.dialogHeader { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.dialogHeader h2 { font-size: 1.125rem; font-weight: 500; margin: 0; }
+.hint { font-size: .8125rem; color: var(--muted); }
+.inspectionCanvas { background: white; overflow: auto; max-height: 65svh; padding: 1rem; overscroll-behavior: contain; }
+.inspectionCanvas img { display: block; width: auto; max-width: none; height: auto; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 650px) {
+  .heading, .artifact figcaption { padding: 1rem; }
+  .canvas { padding: .5rem; }
+  .dialog { padding: 1rem; }
+  .dialogHeader { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .inspect { transition: none; } }

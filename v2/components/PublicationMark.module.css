@@ -1,0 +1,7 @@
+.mark { display: flex; gap: .875rem; align-items: center; margin-top: 2.5rem; border-left: 2px solid var(--accent); padding-left: 1rem; }
+.mark svg { flex: none; color: var(--accent); }
+.mark .glyph { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 1px solid var(--border); border-radius: .375rem; background: var(--background); margin-block: 0; }
+.mark strong, .mark span, .mark small { display: block; }
+.mark strong { font-size: .9375rem; font-weight: 500; }
+.mark span { font-size: .75rem; color: var(--muted); margin-block: .25rem; }
+.mark small { color: var(--accent); font: .625rem ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
