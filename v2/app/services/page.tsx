@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../metadata";
 import Link from "next/link";
 import { services } from "../../content/services";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Services",
   description:
     "Scoped areas of potential technical collaboration, advisory, research prototyping, and engineering workshops.",
-  alternates: { canonical: "/services/" },
-};
+  path: "/services/",
+});
 
 export default function ServicesPage() {
   return (

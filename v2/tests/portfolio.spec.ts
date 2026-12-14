@@ -1,0 +1,147 @@
+import { expect, test } from "@playwright/test";
+
+const origin = "https://mmontielpz.github.io";
+const preview = `${origin}/og-card.png`;
+const identity = "Miguel López, Ph.D.";
+const specialization = "AI & Machine Learning Engineer";
+
+test("homepage gives readers a keyboard-accessible path from expertise to work and contact", async ({ page }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { level: 1, name: specialization })).toBeVisible();
+  await expect(main.getByText(identity, { exact: true })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Google Scholar" })).toHaveAttribute("href", /citations\?user=ejQAKasAAAAJ$/);
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText([
+    "Technical expertise", "Selected work", "Technology stack", "Research & publications",
+    "Professional experience", "Technical writing", "Contact",
+  ]);
+  const selected = main.getByRole("link", { name: "Selected work", exact: true });
+  await selected.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#selected-work$/);
+  await expect(page.getByRole("region", { name: "Selected work" })).toBeFocused();
+
+  const work = main.getByRole("region", { name: "Selected work" });
+  await expect(work.getByRole("heading", { level: 3 })).toHaveText(["KUWAKEN", "JetSeg", "EGENet"]);
+  await expect(work.getByRole("link", { name: "Case study for KUWAKEN" })).toHaveAttribute("href", "/work/kuwaken/");
+  await expect(work.getByRole("link", { name: "Case study for JetSeg" })).toHaveAttribute("href", "/research/jetseg/");
+  await expect(work.getByRole("link", { name: "Case study for EGENet" })).toHaveAttribute("href", "/research/egenet/");
+  const darkMark = work.locator('img[src="/projects/kuwaken-dark.svg"]');
+  const lightMark = work.locator('img[src="/projects/kuwaken-light.svg"]');
+  await expect(darkMark).toBeVisible();
+  await expect(lightMark).toBeHidden();
+
+  const stack = main.getByRole("region", { name: "Technology stack" });
+  await expect(stack.getByRole("link", { name: "MLE Fundamentals Lab" })).toHaveAttribute("href", "/work/mle-fundamentals-lab/");
+  for (const image of await stack.locator("img").all()) {
+    await expect(image).toHaveAttribute("alt", "");
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+  }
+
+  const theme = page.getByRole("button", { name: "Switch to light theme" });
+  await theme.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(darkMark).toBeHidden();
+  await expect(lightMark).toBeVisible();
+  await expect.poll(() => lightMark.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  await main.getByRole("region", { name: "Contact" }).getByRole("link", { name: "Contact & profiles" }).click();
+  await expect(page).toHaveURL(/\/contact\/$/);
+
+  await page.goto("/");
+  const compactJourney = main.getByRole("list", { name: "Career milestones", exact: true });
+  await expect(compactJourney.locator(":scope > li")).toHaveCount(4);
+  await main.getByRole("link", { name: "Full professional journey" }).click();
+  await expect(page).toHaveURL(/\/experience\/$/);
+  const timeline = main.getByRole("list", { name: "Career milestones", exact: true });
+  await expect(timeline.getByRole("heading", { name: "Computer Engineer (B.Eng.)" })).toBeVisible();
+  await expect(timeline.getByRole("heading", { name: "Data Science Manager", exact: true })).toBeVisible();
+  await expect(timeline.locator("#career-heading")).toContainText("April 15, 2024");
+  await expect(timeline.getByRole("heading", { name: "Graduate Researcher", exact: true })).toBeVisible();
+  await expect(timeline.getByRole("heading", { name: "Diploma in Cybersecurity" })).toBeVisible();
+  const employer = main.getByRole("region", { name: "Applied AI at ITJ Solutions" });
+  await expect(employer.locator("h2 ~ *")).toHaveText("Technical leadership and collaborative engineering across enterprise generative AI, document intelligence, predictive analytics, and agentic AI systems.");
+  await expect(main.getByRole("region", { name: "Collaborative technical experience" })).toContainText("AWS Bedrock, EC2, S3, Lambda, ECS/EKS");
+  await expect(timeline.locator("#talks").getByRole("link", { name: "Workshop overview" })).toHaveAttribute("href", "/writing/ai-coding-agents-token-optimization/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+});
+
+test("dark panels keep light text in the light theme and the journey reads newest first", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("ml-theme", "light"));
+  for (const [path, selector] of [
+    ["/research/egenet/", "main [class*='_results'] dd"],
+    ["/research/jetseg/", "main [class*='_results'] dd"],
+    ["/writing/ai-coding-agents-token-optimization/", "main figcaption"],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator(selector).first()).toHaveCSS("color", "rgb(241, 243, 239)");
+  }
+  await page.goto("/experience/");
+  const periods = await page.getByRole("list", { name: "Career milestones", exact: true }).locator(":scope > li > p").allTextContents();
+  const position = (text: string) => periods.findIndex((period) => period.startsWith(text));
+  const newestFirst = ["Jul 22, 2026", "Dec 18, 2025", "Sep 16, 2025", "Feb 28, 2025", "Oct 4, 2023", "September 2023", "May 19, 2023", "May 17, 2023"];
+  expect(newestFirst.map(position)).toEqual(newestFirst.map(position).toSorted((a, b) => a - b));
+  expect(position("Jul 22, 2026")).toBeGreaterThan(-1);
+});
+
+test("research page does not scroll sideways at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/research/");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test("static pages have page-specific social metadata and a shared 1200 × 630 PNG", async ({ browser, baseURL, request }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  const pages = [
+    ["/", `${identity} | ${specialization}`],
+    ["/work/kuwaken/", `KUWAKEN — Case Study | ${identity}`],
+    ["/research/jetseg/", `JetSeg — Embedded GPU Segmentation | ${identity}`],
+    ["/research/egenet/", `EGENet — Embedded Traffic-Sign Classification | ${identity}`],
+    ["/writing/", `Writing | ${identity}`],
+    ["/writing/ai-coding-agents-token-optimization/", `AI Coding Agents: Resource-Aware Engineering Workshop | ${identity}`],
+    ["/writing/mle-from-scratch-01-linear-regression/", `MLE from scratch #1 - Linear regression beyond the textbook | ${identity}`],
+  ];
+  const descriptions = new Set<string>();
+  for (const [path, title] of pages) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle(title);
+    const head = page.locator("head");
+    const description = await head.locator('meta[name="description"]').getAttribute("content");
+    expect(description).toBeTruthy();
+    descriptions.add(description!);
+    for (const [property, content] of Object.entries({
+      "og:title": title, "og:description": description!, "og:url": `${origin}${path}`,
+      "og:image": preview, "og:image:width": "1200", "og:image:height": "630",
+      "og:image:alt": `${identity} · ${specialization}`,
+    })) {
+      await expect(head.locator(`meta[property="${property}"]`)).toHaveAttribute("content", content);
+    }
+    await expect(head.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+    await expect(head.locator('meta[name="twitter:image"]')).toHaveAttribute("content", preview);
+    await expect(head.locator('meta[name="twitter:title"]')).toHaveAttribute("content", title);
+    await expect(head.locator('link[rel="canonical"]')).toHaveAttribute("href", `${origin}${path}`);
+    await expect(head.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.svg");
+  }
+  expect(descriptions.size).toBe(pages.length);
+  const person = JSON.parse(await page.locator('head script[type="application/ld+json"]').textContent() ?? "null");
+  expect(person).toMatchObject({ "@type": "Person", name: "Miguel Angel Lopez-Montiel", jobTitle: specialization });
+  expect(person.sameAs).toContain("https://orcid.org/0000-0001-5367-9801");
+  await context.close();
+
+  const image = await request.get(new URL(preview).pathname);
+  expect(image.ok()).toBeTruthy();
+  expect(image.headers()["content-type"]).toContain("image/png");
+  const png = await image.body();
+  expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  expect((await request.get("/favicon.svg")).ok()).toBeTruthy();
+});

@@ -3,31 +3,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { site } from "../content/site";
+import { pageMetadata } from "./metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  ...pageMetadata({ title: site.specialization, description: site.summary, path: "/" }),
   metadataBase: new URL(site.url),
-  title: {
-    default: site.name,
-    template: `%s | ${site.name}`,
-  },
-  description: `${site.headline} ${site.subheadline}.`,
+  title: { default: `${site.name} | ${site.specialization}`, template: `%s | ${site.name}` },
   authors: [{ name: site.fullName, url: site.url }],
   icons: { icon: "/favicon.svg" },
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: site.url,
-    title: `${site.headline} | ${site.name}`,
-    description: site.summary,
-    images: [{ url: "/og-card.png", width: 1200, height: 630, alt: `${site.name} — ${site.headline}` }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.headline} | ${site.name}`,
-    description: site.summary,
-    images: ["/og-card.png"],
-  },
 };
 
 const personJsonLd = {
@@ -36,7 +20,8 @@ const personJsonLd = {
   name: site.fullName,
   alternateName: site.name,
   url: site.url,
-  jobTitle: "AI Engineering Leader & Researcher",
+  jobTitle: site.specialization,
+  honorificSuffix: "Ph.D.",
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "Instituto Politécnico Nacional" },
     { "@type": "CollegeOrUniversity", name: "Autonomous University of Baja California" },
@@ -50,7 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body>
@@ -81,12 +66,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="footer-inner">
             <div>
               <strong>{site.name}</strong>
-              <p className="footer-note">
-                Research → Apply → Build → Lead → Teach · Static, zero-tracker personal platform.
-              </p>
+              <p className="footer-note">{site.specialization}</p>
             </div>
             <ul className="footer-links" aria-label="Footer links">
-              <li><Link href="/contact/">Contact &amp; CV</Link></li>
+              <li><Link href="/contact/">Contact &amp; profiles</Link></li>
               {site.profiles.map((p) => (
                 <li key={p.href}>
                   <a href={p.href}>{p.label}</a>

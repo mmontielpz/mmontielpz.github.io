@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../metadata";
 import Link from "next/link";
+import ProfileLink from "../../components/ProfileLink";
 import { site } from "../../content/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact & Profiles",
   description: "Verified public professional profiles and collaboration channels for Miguel López, Ph.D.",
-  alternates: { canonical: "/contact/" },
-};
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   return (
@@ -14,14 +15,13 @@ export default function ContactPage() {
       <p className="hero-eyebrow">Public Channels &amp; Academic Profiles</p>
       <h1>Contact &amp; Profiles</h1>
       <p className="page-intro">
-        For engineering leadership, applied AI / research engineering opportunities, open-source collaboration, or
-        academic inquiries, connect through any verified public profile below.
+        For applied AI or machine learning engineering roles, research inquiries, and open-source collaboration, use the public profiles below.
       </p>
 
       <div className="card-grid" style={{ marginBottom: "2rem" }}>
         {site.profiles.map((p) => (
           <article key={p.href} className="card">
-            <h3><a href={p.href}>{p.label} ↗</a></h3>
+            <h3><ProfileLink profile={p} /></h3>
             <p><code>{p.handle}</code></p>
           </article>
         ))}

@@ -1,196 +1,211 @@
-export type PublicationType =
-  | "Peer-reviewed journal"
-  | "Conference paper"
-  | "Book chapter"
-  | "Preprint";
+export type PublicationType = "Peer-reviewed journal" | "Conference paper" | "Book chapter" | "Preprint";
 
 export interface PublicationEntry {
-  year: number;
-  type: PublicationType;
   title: string;
   authors: string;
+  type: PublicationType;
   venue: string;
-  doi?: string;
+  published: string;
+  issueYear?: number;
+  doi: string;
   url: string;
   caseStudyHref?: string;
   repoUrl?: string;
-  featured?: boolean;
 }
 
-/**
- * Verified against ORCID (https://orcid.org/0000-0001-5367-9801) and OpenAlex.
- * Exact titles, author order, publication years, venues, and DOIs preserved.
- */
+// Publication dates prefer first online publication where the DOI record supplies it.
+export const publicationVerificationDate = "2026-12-14";
+
 export const publications: readonly PublicationEntry[] = [
   {
-    year: 2026,
-    type: "Peer-reviewed journal",
-    title: "Gaussian continuous-variable quantum neural networks for MedMNIST classification",
-    authors: "Daniel Alejandro Lopez, Oscar Montiel, Oscar Castillo, Miguel Angel Lopez-Montiel",
-    venue: "Physica Scripta",
-    doi: "10.1088/1402-4896/ae7bd1",
-    url: "https://doi.org/10.1088/1402-4896/ae7bd1",
-    featured: true,
-  },
-  {
-    year: 2026,
-    type: "Conference paper",
     title: "Hybrid continuous-variable photonic QNNs for medical imaging under realistic Gaussian and readout constraints",
-    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Angel Lopez-Montiel, Oscar Castillo",
-    venue: "SPIE Photonics for Quantum (PfQ)",
+    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Lopez-Montiel, Oscar Castillo",
+    type: "Conference paper",
+    venue: "Photonics for Quantum 2026",
+    published: "2026-07-22",
     doi: "10.1117/12.3111931",
     url: "https://doi.org/10.1117/12.3111931",
   },
   {
-    year: 2026,
-    type: "Preprint",
+    title: "Gaussian continuous-variable quantum neural networks for MedMNIST classification",
+    authors: "Daniel Alejandro Lopez, Oscar Montiel, Oscar Castillo, Miguel Lopez-Montiel",
+    type: "Peer-reviewed journal",
+    venue: "Physica Scripta",
+    published: "2026-06-24",
+    doi: "10.1088/1402-4896/ae7bd1",
+    url: "https://doi.org/10.1088/1402-4896/ae7bd1",
+  },
+  {
     title: "LiteSpineNet Integrates Quantum Computing for Spinal Fracture Diagnosis",
-    authors: "Daniel Alejandro Lopez, Oscar Montiel, Oscar Castillo, Miguel Angel Lopez-Montiel",
+    authors: "Daniel Alejandro Lopez, Oscar Montiel, Oscar Castillo, Miguel Lopez-Montiel",
+    type: "Preprint",
     venue: "Preprints.org",
+    published: "2026-03-27",
     doi: "10.20944/preprints202603.2213.v1",
     url: "https://doi.org/10.20944/preprints202603.2213.v1",
   },
   {
-    year: 2025,
-    type: "Peer-reviewed journal",
     title: "Traffic Sign Classification Using Real-Time GPU-Embedded Systems",
-    authors: "Miguel Angel Lopez-Montiel, Ulises Orozco-Rosas, Moisés Sánchez-Adame, Oscar Montiel, Kenia Picos, Juan J. Tapia",
-    venue: "SN Computer Science (Springer Nature)",
+    authors: "Miguel Lopez-Montiel, Ulises Orozco-Rosas, Moisés Sánchez-Adame, Oscar Montiel, Kenia Picos, Juan J. Tapia",
+    type: "Peer-reviewed journal",
+    venue: "SN Computer Science",
+    published: "2025-12-18",
     doi: "10.1007/s42979-025-04634-6",
     url: "https://doi.org/10.1007/s42979-025-04634-6",
     caseStudyHref: "/research/egenet/",
     repoUrl: "https://github.com/mmontielpz/egenet",
-    featured: true,
+    issueYear: 2026,
   },
   {
-    year: 2025,
-    type: "Peer-reviewed journal",
-    title: "Multiclass Evaluation of Vision Transformers for Industrial Welding Defect Detection",
-    authors: "Antonio Contreras Ortiz, Ricardo Rioda Santiago, Daniel E. Hernandez, Miguel Angel Lopez-Montiel",
-    venue: "Mathematical and Computational Applications",
-    doi: "10.3390/mca30020024",
-    url: "https://doi.org/10.3390/mca30020024",
-    featured: true,
-  },
-  {
-    year: 2025,
-    type: "Conference paper",
-    title: "Data Extraction Techniques in Social Media to Detect Public Opinion on Forced Migration: A Systematic Literature Review",
-    authors: "Katherynne Plessmann, Margarita Ramírez Ramírez, Josué Miguel Flores-Parra, Miguel Angel Lopez-Montiel",
-    venue: "IEEE TEMSCON LATAM",
-    doi: "10.1109/TEMSCONLATAM65810.2025.11238838",
-    url: "https://doi.org/10.1109/TEMSCONLATAM65810.2025.11238838",
-  },
-  {
-    year: 2025,
-    type: "Conference paper",
-    title: "Embedded vision transformers for industrial welding defect detection",
-    authors: "Ricardo Rioda Santiago, Antonio Contreras Ortiz, Miguel Angel Lopez-Montiel, Victor Hugo Diaz-Ramirez",
-    venue: "SPIE Optics and Photonics for Information Processing",
-    doi: "10.1117/12.3063965",
-    url: "https://doi.org/10.1117/12.3063965",
-  },
-  {
-    year: 2025,
-    type: "Conference paper",
-    title: "Multiview hybrid 2D-3D CNN with transformer-based feature fusion for spine lesion classification in MR",
-    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Angel Lopez-Montiel, Oscar Castillo",
-    venue: "SPIE Optics and Photonics for Information Processing",
-    doi: "10.1117/12.3064112",
-    url: "https://doi.org/10.1117/12.3064112",
-  },
-  {
-    year: 2025,
-    type: "Book chapter",
-    title: "A Comparative Analysis of Convolutional Neural Networks for Skin Cancer Classification",
-    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Angel Lopez-Montiel, Oscar Castillo",
-    venue: "Studies in Computational Intelligence (Springer)",
-    doi: "10.1007/978-3-031-88279-1_1",
-    url: "https://doi.org/10.1007/978-3-031-88279-1_1",
-  },
-  {
-    year: 2025,
-    type: "Book chapter",
     title: "Benchmarking ML, DL, and Transformer Models for Document Classification",
-    authors: "Ricardo Rioda Santiago, Antonio Contreras Ortiz, Claudia Tona, Miguel Angel Lopez-Montiel",
-    venue: "Studies in Computational Intelligence (Springer)",
+    authors: "Ricardo Rioda Santiago, Antonio Contreras Ortiz, Claudia Tona, Miguel Lopez-Montiel",
+    type: "Book chapter",
+    venue: "Artificial Intelligence and Quantum Computing: Early Innovations. Volume 1",
+    published: "2025-10-01",
     doi: "10.1007/978-3-031-85614-3_18",
     url: "https://doi.org/10.1007/978-3-031-85614-3_18",
   },
   {
-    year: 2024,
+    title: "Embedded vision transformers for industrial welding defect detection",
+    authors: "Ricardo Rioda Santiago, Antonio Contreras Ortiz, Miguel Angel Lopez-Montiel, Victor H. Díaz Ramírez",
     type: "Conference paper",
+    venue: "Optics and Photonics for Information Processing XIX",
+    published: "2025-09-16",
+    doi: "10.1117/12.3063965",
+    url: "https://doi.org/10.1117/12.3063965",
+  },
+  {
+    title: "Multiview hybrid 2D-3D CNN with transformer-based feature fusion for spine lesion classification in MR",
+    authors: "Daniel A. Lopez Montiel, Oscar Humberto Montiel Ross, Miguel Angel Lopez-Montiel, Oscar Castillo Lopez",
+    type: "Conference paper",
+    venue: "Optics and Photonics for Information Processing XIX",
+    published: "2025-09-16",
+    doi: "10.1117/12.3064112",
+    url: "https://doi.org/10.1117/12.3064112",
+  },
+  {
+    title: "Data Extraction Techniques in Social Media to Detect Public Opinion on Forced Migration: A Systematic Literature Review",
+    authors: "Katherynne Plessmann, Margarita Ramírez Ramírez, Josue-Miguel Flores Parra, Miguel Lopez-Montiel",
+    type: "Conference paper",
+    venue: "2025 IEEE Technology and Engineering Management Society (TEMSCON LATAM)",
+    published: "2025-06-18",
+    doi: "10.1109/TEMSCONLATAM65810.2025.11238838",
+    url: "https://doi.org/10.1109/TEMSCONLATAM65810.2025.11238838",
+  },
+  {
+    title: "A Comparative Analysis of Convolutional Neural Networks for Skin Cancer Classification",
+    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Lopez-Montiel, Oscar Castillo",
+    type: "Book chapter",
+    venue: "Modern Artificial Intelligence Based on Soft Computing Techniques",
+    published: "2025-06-04",
+    doi: "10.1007/978-3-031-88279-1_1",
+    url: "https://doi.org/10.1007/978-3-031-88279-1_1",
+  },
+  {
+    title: "Multiclass Evaluation of Vision Transformers for Industrial Welding Defect Detection",
+    authors: "Antonio Contreras Ortiz, Ricardo Rioda Santiago, Daniel E. Hernandez, Miguel Lopez-Montiel",
+    type: "Peer-reviewed journal",
+    venue: "Mathematical and Computational Applications",
+    published: "2025-02-28",
+    doi: "10.3390/mca30020024",
+    url: "https://doi.org/10.3390/mca30020024",
+  },
+  {
     title: "Weight adjustment of the quantum layer in a hybrid model for skin cancer image classification",
-    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Angel Lopez-Montiel, Oscar Castillo",
-    venue: "SPIE Optics and Photonics for Information Processing XVIII",
+    authors: "Daniel Alejandro Lopez Montiel, Oscar Humberto Montiel Ross, Miguel Angel Lopez-Montiel, Oscar Castillo Lopez",
+    type: "Conference paper",
+    venue: "Optics and Photonics for Information Processing XVIII",
+    published: "2024-09-30",
     doi: "10.1117/12.3027860",
     url: "https://doi.org/10.1117/12.3027860",
   },
   {
-    year: 2024,
-    type: "Book chapter",
     title: "Computer Aided Diagnosis for COVID-19 with Quantum Computing and Transfer Learning",
-    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Angel Lopez-Montiel, Oscar Castillo",
-    venue: "Studies in Computational Intelligence (Springer)",
+    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Lopez-Montiel, Oscar Castillo",
+    type: "Book chapter",
+    venue: "New Horizons for Fuzzy Logic, Neural Networks and Metaheuristics",
+    published: "2024-05-22",
     doi: "10.1007/978-3-031-55684-5_6",
     url: "https://doi.org/10.1007/978-3-031-55684-5_6",
   },
   {
-    year: 2023,
-    type: "Preprint",
-    title: "JetSeg: Efficient Real-Time Semantic Segmentation Model for Low-Power GPU-Embedded Systems",
-    authors: "Miguel Angel Lopez-Montiel, Daniel Alejandro Lopez, Oscar Montiel",
-    venue: "arXiv",
-    doi: "10.48550/arXiv.2305.11419",
-    url: "https://arxiv.org/abs/2305.11419",
-    caseStudyHref: "/research/jetseg/",
-    repoUrl: "https://github.com/mmontielpz/jetseg",
-    featured: true,
-  },
-  {
-    year: 2023,
-    type: "Conference paper",
     title: "Quantum computing meets skin cancer diagnosis",
-    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Angel Lopez-Montiel, Oscar Castillo",
-    venue: "SPIE Optics and Photonics for Information Processing XVII",
+    authors: "Daniel A. Lopez Montiel, Oscar H. Montiel, Miguel A. Lopez Montiel, Oscar Castillo",
+    type: "Conference paper",
+    venue: "Optics and Photonics for Information Processing XVII",
+    published: "2023-10-04",
     doi: "10.1117/12.2675446",
     url: "https://doi.org/10.1117/12.2675446",
   },
   {
-    year: 2023,
-    type: "Book chapter",
     title: "Quanvolutional Neural Network Applied to MNIST",
-    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Angel Lopez-Montiel, Moisés Sánchez-Adame, Oscar Castillo",
-    venue: "Studies in Computational Intelligence (Springer)",
+    authors: "Daniel Alejandro Lopez, Oscar Montiel, Miguel Lopez-Montiel, Moisés Sánchez-Adame, Oscar Castillo",
+    type: "Book chapter",
+    venue: "Hybrid Intelligent Systems Based on Extensions of Fuzzy Logic, Neural Networks and Metaheuristics",
+    published: "2023-06-13",
     doi: "10.1007/978-3-031-28999-6_4",
     url: "https://doi.org/10.1007/978-3-031-28999-6_4",
   },
   {
-    year: 2021,
-    type: "Peer-reviewed journal",
+    title: "JetSeg: Efficient Real-Time Semantic Segmentation Model for Low-Power GPU-Embedded Systems",
+    authors: "Miguel Lopez-Montiel, Daniel Alejandro Lopez, Oscar Montiel",
+    type: "Preprint",
+    venue: "arXiv",
+    published: "2023-05-19",
+    doi: "10.48550/arXiv.2305.11419",
+    url: "https://arxiv.org/abs/2305.11419",
+    caseStudyHref: "/research/jetseg/",
+    repoUrl: "https://github.com/mmontielpz/jetseg",
+  },
+  {
     title: "Evaluation Method of Deep Learning-Based Embedded Systems for Traffic Sign Detection",
-    authors: "Miguel Angel Lopez-Montiel, Ulises Orozco-Rosas, Moisés Sánchez-Adame, Kenia Picos, Oscar Montiel",
+    authors: "Miguel Lopez-Montiel, Ulises Orozco-Rosas, Moisés Sánchez-Adame, Kenia Picos, Oscar Humberto Montiel Ross",
+    type: "Peer-reviewed journal",
     venue: "IEEE Access",
+    published: "2021-07-19",
     doi: "10.1109/ACCESS.2021.3097969",
     url: "https://doi.org/10.1109/ACCESS.2021.3097969",
-    featured: true,
   },
   {
-    year: 2021,
-    type: "Book chapter",
     title: "Evaluation of Deep Learning Algorithms for Traffic Sign Detection to Implement on Embedded Systems",
-    authors: "Miguel Angel Lopez-Montiel, Ulises Orozco-Rosas, Moisés Sánchez-Adame, Kenia Picos, Oscar Montiel",
-    venue: "Studies in Computational Intelligence (Springer)",
+    authors: "Miguel Lopez-Montiel, Ulises Orozco-Rosas, Moisés Sánchez-Adame, Kenia Picos, Oscar Montiel",
+    type: "Book chapter",
+    venue: "Recent Advances of Hybrid Intelligent Systems Based on Soft Computing",
+    published: "2020-11-07",
     doi: "10.1007/978-3-030-58728-4_5",
     url: "https://doi.org/10.1007/978-3-030-58728-4_5",
+    issueYear: 2021,
   },
   {
-    year: 2019,
-    type: "Conference paper",
     title: "Evaluation of algorithms for traffic sign detection",
-    authors: "Miguel Angel Lopez-Montiel, Yoshio Rubio, Moisés Sánchez-Adame, Ulises Orozco-Rosas",
-    venue: "SPIE Optics and Photonics for Information Processing XIII",
+    authors: "Miguel Lopez-Montiel, Yoshio Rubio, Moisés Sánchez, Ulises Orozco-Rosas",
+    type: "Conference paper",
+    venue: "Optics and Photonics for Information Processing XIII",
+    published: "2019-09-06",
     doi: "10.1117/12.2529709",
     url: "https://doi.org/10.1117/12.2529709",
   },
 ];
+
+export function publicationByDoi(doi: string): PublicationEntry {
+  const publication = publications.find((record) => record.doi === doi);
+  if (!publication) throw new Error(`Missing publication record for ${doi}`);
+  return publication;
+}
+
+export const egenetPublication = publicationByDoi("10.1007/s42979-025-04634-6");
+export const jetsegPublication = publicationByDoi("10.48550/arXiv.2305.11419");
+export const priorityPublications = [
+  egenetPublication,
+  jetsegPublication,
+  publicationByDoi("10.1109/ACCESS.2021.3097969"),
+  publicationByDoi("10.3390/mca30020024"),
+] as const;
+
+export function publicationDateLabel(publication: PublicationEntry) {
+  const [year, month, day] = publication.published.split("-");
+  const date = month && day
+    ? new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(publication.published))
+    : year;
+  return publication.issueYear ? `${date} online · ${publication.issueYear} issue` : date;
+}

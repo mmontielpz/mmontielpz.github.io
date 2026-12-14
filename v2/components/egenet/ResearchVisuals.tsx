@@ -2,13 +2,14 @@ import { ArrowRight, Database, Monitor, Layers, Package, CircuitBoard, Scan, Fil
 import TechnologyMark from "../TechnologyMark";
 import PublicationMark from "../PublicationMark";
 import { egenet } from "../../content/egenet";
+import { egenetPublication } from "../../content/publications";
 import styles from "./ResearchVisuals.module.css";
 
 // Scientific references and treatments: v2/content/egenet-visual-provenance.md.
 // Entirely server-rendered. Native details provide technical inspection without new JS.
 export function PublicationIdentity() {
   return <div className={styles.publicationIdentity}>
-    <PublicationMark journal="SN Computer Science" publisher="Springer Nature" type="Original Research" year="2026" />
+    <PublicationMark journal={egenetPublication.venue} publisher="Springer Nature" type="Original Research" year={String(egenetPublication.issueYear)} />
     <p className={styles.authorLine}>Miguel López, Ph.D. <span>First author · research with five co-authors</span></p>
   </div>;
 }
@@ -18,11 +19,11 @@ export function ExperimentalSetupHeading() {
 }
 
 export function ResearchRecord() {
-  const publication = egenet.artifacts.find((artifact) => artifact.type === "PAPER")!;
+  const publication = egenetPublication;
   return <div className={styles.researchRecord} data-research-record>
     <p className={styles.kicker}>RESEARCH RECORD</p>
-    <p><span>López-Montiel, M., et al.</span> <cite>Traffic Sign Classification Using Real-Time GPU-Embedded Systems.</cite> <em>SN Computer Science</em> · 2026.</p>
-    <p className={styles.recordDoi}><span>DOI</span><a href={publication.url} target="_blank" rel="noopener noreferrer">10.1007/s42979-025-04634-6 <ExternalLink size={13} aria-hidden="true" /><span className={styles.srOnly}> (opens in a new tab)</span></a></p>
+    <p><span>López-Montiel, M., et al.</span> <cite>{publication.title}.</cite> <em>{publication.venue}</em> · {publication.issueYear}.</p>
+    <p className={styles.recordDoi}><span>DOI</span><a href={publication.url} target="_blank" rel="noopener noreferrer">{publication.doi} <ExternalLink size={13} aria-hidden="true" /><span className={styles.srOnly}> (opens in a new tab)</span></a></p>
   </div>;
 }
 

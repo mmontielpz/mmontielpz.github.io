@@ -1,77 +1,37 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { education, experience, talksAndProceedings } from "../../content/experience";
+import JourneyTimeline from "../../components/JourneyTimeline";
+import { academicService, appliedAIFocus, itjRole, languageAssessment, technicalExperience } from "../../content/experience";
+import { pageMetadata } from "../metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Experience",
-  description:
-    "Verified career trajectory across technical leadership, university teaching, applied research, education, and conference proceedings.",
-  alternates: { canonical: "/experience/" },
-};
+  description: "Career milestones spanning computer engineering, embedded vision research, university teaching, applied AI, and open-source development.",
+  path: "/experience/",
+});
 
 export default function ExperiencePage() {
   return (
     <>
-      <p className="hero-eyebrow">Career Trajectory · Education · Proceedings</p>
       <h1>Experience</h1>
       <p className="page-intro">
-        Reverse-chronological record of verified professional, academic, and open-source roles grounded in public
-        ORCID and GitHub records. Private employer and client details are intentionally excluded.
+        From computer engineering and graduate research to embedded vision, university teaching, and applied AI engineering.
       </p>
-
-      <section aria-labelledby="career-heading">
-        <h2 id="career-heading">Professional &amp; Academic Roles</h2>
-        <ol className="timeline">
-          {experience.map((item) => (
-            <li key={`${item.role}-${item.organization}`} className="timeline-item">
-              <div className="timeline-period">{item.period} · {item.focus}</div>
-              <h3>{item.role} — {item.organization}</h3>
-              <p style={{ margin: ".35rem 0 0", color: "var(--muted)" }}>{item.summary}</p>
-              <ul>
-                {item.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+      <section className="section-block" aria-labelledby="journey-heading">
+        <div className="section-head"><h2 id="journey-heading">Professional journey</h2></div>
+        <JourneyTimeline />
       </section>
-
-      <section className="section-block" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
-        <ol className="timeline">
-          {education.map((edu) => (
-            <li key={edu.degree} className="timeline-item">
-              <div className="timeline-period">{edu.period}</div>
-              <h3>{edu.degree}</h3>
-              <p style={{ margin: ".25rem 0 0", color: "var(--muted)" }}>
-                {edu.institution} · <em>{edu.source}</em>
-              </p>
-            </li>
-          ))}
-        </ol>
+      <section className="section-block" aria-labelledby="applied-ai-heading">
+        <h2 id="applied-ai-heading">Applied AI at {itjRole.organization}</h2>
+        <p className="page-intro">{appliedAIFocus}</p>
       </section>
-
-      <section className="section-block" id="talks" aria-labelledby="talks-heading">
-        <h2 id="talks-heading">Conference Proceedings &amp; Workshops</h2>
-        <p className="page-intro" style={{ marginBottom: "1.25rem" }}>
-          Verified proceedings contributions and authored public workshops. Entries explicitly distinguish
-          proceedings authorship from invited live speaking engagements.
-        </p>
-        <ul className="pub-list">
-          {talksAndProceedings.map((t) => (
-            <li key={`${t.year}-${t.event}-${t.topic}`} className="pub-item">
-              <div className="pub-meta">
-                <span className="badge">{t.role}</span>
-                <span>{t.year}</span>
-                <span>{t.event}</span>
-              </div>
-              <div className="pub-title">
-                {t.url.startsWith("/") ? <Link href={t.url}>{t.topic}</Link> : <a href={t.url}>{t.topic}</a>}
-              </div>
-            </li>
-          ))}
-        </ul>
+      <section className="section-block prose" aria-labelledby="technical-experience-heading">
+        <h2 id="technical-experience-heading">Collaborative technical experience</h2>
+        <ul>{technicalExperience.map(({ area, detail }) => <li key={area}><strong>{area}:</strong> {detail}</li>)}</ul>
+      </section>
+      <section className="section-block prose" aria-labelledby="academic-service-heading">
+        <h2 id="academic-service-heading">Academic service</h2>
+        <ul>{academicService.map((activity) => <li key={activity}>{activity}</li>)}</ul>
+        <h3>Language assessment</h3>
+        <p>{languageAssessment}</p>
       </section>
     </>
   );

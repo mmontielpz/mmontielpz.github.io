@@ -1,0 +1,7 @@
+.frame { position: relative; width: min(100%, 16.5rem); aspect-ratio: 4 / 5; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.frame img { object-fit: cover; object-position: center 35%; }
+.about { float: inline-end; width: min(30%, 13.75rem); margin: 0 0 1rem 1.5rem; }
+@media (max-width: 650px) {
+  .frame { width: min(100%, 13.75rem); }
+  .about { float: none; margin: 0 0 1.25rem; }
+}

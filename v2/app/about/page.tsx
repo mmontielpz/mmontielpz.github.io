@@ -1,73 +1,37 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { education } from "../../content/experience";
+import ProfessionalPortrait from "../../components/ProfessionalPortrait";
+import { itjRole } from "../../content/experience";
+import { pageMetadata } from "../metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
-  description:
-    "Professional biography, engineering philosophy, academic background, and long-term direction of Miguel López, Ph.D.",
-  alternates: { canonical: "/about/" },
-};
+  description: "Miguel López on his Ph.D. research, applied AI engineering, open-source development, and current technical interests.",
+  path: "/about/",
+});
 
 export default function AboutPage() {
   return (
     <article className="prose">
-      <p className="hero-eyebrow">Biography · Engineering Philosophy · Direction</p>
+      <ProfessionalPortrait about />
       <h1>About</h1>
       <p className="page-intro">
-        I’m Miguel Angel Lopez-Montiel (Miguel López, Ph.D.), an AI engineer, researcher, technical leader, and
-        educator working at the intersection of machine learning, efficient computer vision, agentic systems, and
-        reproducible software engineering.
+        I’m Miguel López, an AI and machine learning engineer with a Ph.D. in Digital Systems from CITEDI-IPN.
+        I started in <Link href="/research/#autonomous-systems">autonomous vehicle perception and robotics</Link>, where working with limited compute shaped the questions I ask about vision models.
       </p>
-
-      <h2>How I Work</h2>
-      <div className="card-grid" style={{ marginBottom: "2rem" }}>
-        <div className="card">
-          <h3>Systems-first thinking</h3>
-          <p>
-            Machine learning is a systems discipline where data quality, evaluation criteria, infrastructure, and
-            operational constraints are inseparable from the model.
-          </p>
-        </div>
-        <div className="card">
-          <h3>Evidence over hype</h3>
-          <p>
-            I prioritize robustness, failure-mode analysis, and reproducible verification over leaderboard claims or
-            unverified demos.
-          </p>
-        </div>
-        <div className="card">
-          <h3>Pragmatic trade-offs</h3>
-          <p>
-            Explicitly balancing accuracy, latency, hardware budgets, security boundaries, and long-term
-            maintainability.
-          </p>
-        </div>
-        <div className="card">
-          <h3>Knowledge sharing</h3>
-          <p>
-            Documenting methods, building open educational labs, and mentoring engineers through first-principles
-            reasoning.
-          </p>
-        </div>
-      </div>
-
-      <h2>Academic Foundation</h2>
-      <ul>
-        {education.map((e) => (
-          <li key={e.degree}>
-            <strong>{e.degree}</strong> — {e.institution} ({e.period})
-          </li>
-        ))}
-      </ul>
-
-      <h2>Long-Term Direction</h2>
       <p>
-        My current open-source work explores reliable agentic engineering (<Link href="/work/kuwaken/">KUWAKEN</Link>,{" "}
-        <Link href="/work/karasu/">KARASU</Link>), evidence-grounded scientific research workspaces (
-        <Link href="/work/tako/">TAKO</Link>), and least-privilege developer tooling (
-        <Link href="/work/jack/">JACK</Link>), alongside ongoing research in efficient vision and hybrid
-        quantum-classical machine learning (<Link href="/research/">Research</Link>).
+        I worked with collaborators on <Link href="/research/jetseg/">JetSeg</Link> for semantic segmentation and{" "}
+        <Link href="/research/egenet/">EGENet</Link> for traffic-sign classification. Those projects taught me to evaluate model behavior
+        alongside hardware constraints and to document the conditions behind each result.
+      </p>
+      <p>
+        I’m a {itjRole.role} at {itjRole.organization}. I lead a team and contribute alongside engineers to{" "}
+        <Link href="/experience/#applied-ai-heading">applied AI experiments and prototypes</Link>. In my independent work, I created{" "}
+        <Link href="/work/kuwaken/">KUWAKEN</Link> to make coding-agent changes easier to scope, test, and review.
+      </p>
+      <p>
+        I’ve taught at Universidad Autónoma de Baja California and continue to write about{" "}
+        <Link href="/writing/">machine learning fundamentals and coding-agent experiments</Link>. You can find my academic and
+        professional history on the <Link href="/experience/">Experience page</Link>.
       </p>
     </article>
   );

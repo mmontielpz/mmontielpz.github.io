@@ -1,27 +1,27 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../metadata";
 import Link from "next/link";
 import { migratedArticles } from "../../content/writing";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Writing",
   description: "Technical articles on machine learning fundamentals, AI systems, and resource-aware agentic engineering.",
-  alternates: { canonical: "/writing/" },
-};
+  path: "/writing/",
+});
 
 export default function WritingPage() {
   return (
     <>
-      <p className="hero-eyebrow">Articles &amp; Interactive Technical Guides</p>
+      <p className="hero-eyebrow">Articles &amp; Technical Guides</p>
       <h1>Writing</h1>
       <p className="page-intro">
         Technical notes, first-principles machine learning articles (preserving original publication dates and URLs),
-        and interactive engineering learning experiences.
+        and engineering workshop notes.
       </p>
 
       <section aria-labelledby="learning-lab-heading" style={{ marginBottom: "2rem" }}>
         <article className="card card-accent">
           <p className="hero-eyebrow" style={{ marginBottom: ".25rem" }}>
-            Learning portal · workshop preparation
+            Engineering workshop
           </p>
           <h2 id="learning-lab-heading" style={{ fontSize: "1.3rem", margin: 0 }}>
             <Link href="/writing/ai-coding-agents-token-optimization/">
@@ -29,8 +29,8 @@ export default function WritingPage() {
             </Link>
           </h2>
           <p>
-            Explore a real Django Media ordering issue, choose an agent resource policy, and prepare a verified
-            engineering workflow.
+            Explore a real Django Media ordering issue and compare two agent resource policies against the same
+            verification criteria.
           </p>
         </article>
       </section>

@@ -48,6 +48,7 @@ export const jetseg: ResearchCaseStudy = {
     { value: "39.9 FPS", label: "Jetson AGX · Results section" },
   ],
   disclosure: "These historical experiments have not been independently reproduced. The same manuscript’s Discussion reports 148 FPS on TITAN RTX and 39.1 FPS on Jetson AGX. The cause is unknown. Historical logs and checkpoints are no longer available, and final numerical segmentation quality is not established. Throughput alone does not establish prediction quality or production readiness.",
+  secondaryResult: "The arXiv abstract reports up to 2× faster inference and 46.7 million fewer parameters in its model comparisons. These are comparative claims from the preprint under its experimental conditions.",
   stages: [
     { name: "Research", detail: "Architecture and experimentation" },
     { name: "Apply", detail: "Embedded GPU constraints" },

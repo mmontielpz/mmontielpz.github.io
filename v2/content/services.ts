@@ -82,7 +82,7 @@ export const services: readonly ServiceEntry[] = [
     ],
     supportingProjects: [
       { label: "Learn Hub", href: "/learn/" },
-      { label: "AICA005 Portal", href: "/writing/ai-coding-agents-token-optimization/" },
+      { label: "AICA005 workshop", href: "/writing/ai-coding-agents-token-optimization/" },
     ],
   },
 ];

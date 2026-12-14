@@ -1,0 +1,13 @@
+.technologyMark { width: 20px; height: 24px; object-fit: contain; flex: none; }
+:global([data-theme="dark"]) .blackMark { filter: invert(1); }
+:global([data-theme="light"]) .whiteMark { filter: invert(1); }
+
+.projectMark { display: inline-flex; flex: none; }
+.projectMark img { display: block; object-fit: contain; }
+.pixelMark img { image-rendering: pixelated; }
+.projectMark .lightVariant { display: none; }
+:global([data-theme="light"]) .projectMark .lightVariant { display: block; }
+:global([data-theme="light"]) .projectMark .darkVariant { display: none; }
+
+.profileLink, .artifactLink { display: inline-flex; align-items: center; gap: .45rem; }
+.profileLink svg, .artifactLink svg { flex: none; }

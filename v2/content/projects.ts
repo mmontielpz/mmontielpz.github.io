@@ -1,6 +1,6 @@
 export type ProjectMaturity =
-  | "Active Framework"
-  | "Active Workspace"
+  | "Experimental Alpha"
+  | "Experimental Pre-Alpha"
   | "Experimental CLI Preview"
   | "Stable CLI + Experimental RC"
   | "Peer-Reviewed Research"
@@ -15,11 +15,12 @@ export interface ProjectEntry {
   maturity: ProjectMaturity;
   accent: string;
   featured: boolean;
-  repoUrl: string;
+  repoUrl?: string;
   websiteUrl?: string;
   paperUrl?: string;
   caseStudyHref?: string;
   iconSrc?: string;
+  lightIconSrc?: string;
   iconPixelated?: boolean;
   problem: string;
   motivation: string;
@@ -36,26 +37,28 @@ export const projects: readonly ProjectEntry[] = [
     name: "KUWAKEN",
     tagline: "Open-source Agentic Engineering Framework for reliable, verifiable software engineering with AI agents.",
     domain: "Agentic Systems",
-    maturity: "Active Framework",
+    maturity: "Experimental Alpha",
     accent: "#38bdf8",
     featured: true,
     repoUrl: "https://github.com/mmontielpz/kuwaken",
     websiteUrl: "https://mmontielpz.github.io/kuwaken/",
+    iconSrc: "/projects/kuwaken-dark.svg",
+    lightIconSrc: "/projects/kuwaken-light.svg",
     problem:
       "AI coding agents frequently drift from scope, skip verification, and leave unreviewed changes without clear governance or reproducible audit trails.",
     motivation:
       "Establish a disciplined, evidence-grounded engineering standard (two-gate governance, bounded execution, deterministic verification) reusable across open-source and research repositories.",
     role: "Creator & principal author — architecture, governance contracts, documentation, and verification workflows.",
     architecture:
-      "Policy-driven workflow specifications, structured evidence custody, and deterministic CI/static verification patterns paired with an Astro/Starlight documentation site.",
-    technologies: ["GitHub Actions", "Astro", "Starlight", "TypeScript", "Markdown", "Git"],
+      "A Python CLI with explicit approval boundaries and post-execution checks for Git changes and test evidence, paired with Astro/Starlight documentation.",
+    technologies: ["GitHub Actions", "Python", "Git", "Astro", "Starlight", "TypeScript", "Markdown"],
     decisions: [
       "Separate read-only auditing and candidate preparation (Gate 1) from irreversible merges and releases (Gate 2).",
       "Keep public claims strictly tied to reproducible verification outputs rather than marketing assertions.",
     ],
     resultsAndLimitations: [
-      "Established Reference Pattern v3 used to standardize KARASU, TAKO, JACK, JetSeg, and EGENet.",
-      "Active open-source framework; not a hosted commercial platform or autonomous unattended orchestrator.",
+      "Experimental alpha built from source. No validated performance metrics are available.",
+      "The verifier checks the evidence left by a completed run. Execution and approval remain with the engineer.",
     ],
   },
   {
@@ -63,7 +66,7 @@ export const projects: readonly ProjectEntry[] = [
     name: "KARASU",
     tagline: "Local-first Agentic Engineering Workspace for native AI coding agents. Terminal-first, provider-agnostic by design.",
     domain: "Agentic Systems",
-    maturity: "Active Workspace",
+    maturity: "Experimental Pre-Alpha",
     accent: "#e11d48",
     featured: true,
     repoUrl: "https://github.com/mmontielpz/karasu",
@@ -145,7 +148,7 @@ export const projects: readonly ProjectEntry[] = [
   {
     slug: "egenet",
     name: "EGENet",
-    tagline: "Efficient GPU-embedded neural network for real-time traffic sign classification (SN Computer Science, 2025).",
+    tagline: "Peer-reviewed research on efficient traffic-sign classification and model inference on embedded GPUs.",
     domain: "Efficient Computer Vision",
     maturity: "Peer-Reviewed Research",
     accent: "#85cddb",
@@ -157,16 +160,16 @@ export const projects: readonly ProjectEntry[] = [
       "High-accuracy traffic sign classifiers often exceed latency and memory budgets on low-power embedded GPUs used in edge perception.",
     motivation:
       "Design and evaluate a compact CNN architecture tailored for real-time inference on embedded Jetson-class hardware.",
-    role: "First author & lead researcher — architecture design, training/evaluation pipeline, embedded GPU benchmarking, and manuscript preparation.",
+    role: "First author of the collaborative study. My primary technical and research contribution is self-reported; the publication describes the authors’ work collectively.",
     architecture:
-      "Lightweight convolutional classifier evaluated on GTSRB and deployed on NVIDIA Jetson embedded GPUs with TensorRT/PyTorch benchmarking.",
-    technologies: ["Python", "PyTorch", "CUDA", "NVIDIA Jetson", "Computer Vision"],
+      "Compact PyTorch classifier using Efficient Blocks and asymmetric dilated separable convolutions. The manuscript reports classification results and separate model-inference measurements on Jetson devices.",
+    technologies: ["Python", "PyTorch", "NVIDIA Jetson", "Computer Vision"],
     decisions: [
       "Preserve original scientific source files byte-identical and distinguish abstract-verified vs. manuscript-reported metrics.",
       "Document software licensing status transparently without asserting exclusive copyright beyond verified rights.",
     ],
     resultsAndLimitations: [
-      "Published peer-reviewed article in SN Computer Science (Springer Nature, 2025, DOI: 10.1007/s42979-025-04634-6).",
+      "Peer-reviewed article in SN Computer Science (Springer Nature, DOI: 10.1007/s42979-025-04634-6).",
       "Reported benchmark results reflect the paper's original experimental setup rather than independent third-party reproduction.",
     ],
   },
@@ -185,9 +188,9 @@ export const projects: readonly ProjectEntry[] = [
       "Dense pixel-level semantic segmentation models typically trade away real-time frame rates on low-power embedded GPUs.",
     motivation:
       "Explore an efficient encoder-decoder architecture balancing segmentation accuracy and embedded inference throughput.",
-    role: "First author — model architecture, PyTorch implementation, embedded evaluation, and arXiv preprint.",
+    role: "First author. I contributed to technical development, the PyTorch implementation, experimentation, and analysis with collaborators.",
     architecture:
-      "Compact semantic segmentation network implemented in PyTorch and evaluated on Cityscapes / embedded Jetson hardware.",
+      "JetNet encoder and RegSeg-derived decoder implemented in PyTorch. The preprint reports experiments on CamVid and evaluation on workstation and Jetson GPUs.",
     technologies: ["Python", "PyTorch", "Semantic Segmentation", "Embedded GPU"],
     decisions: [
       "Preserve original scientific implementation and LICENSE byte-identical.",
@@ -230,21 +233,20 @@ export const projects: readonly ProjectEntry[] = [
     maturity: "Educational Lab",
     accent: "#85cddb",
     featured: false,
-    repoUrl: "https://github.com/mmontielpz/aica005-django-agent-workshop",
     caseStudyHref: "/writing/ai-coding-agents-token-optimization/",
     problem:
       "Unstructured prompting leads coding agents to over-read repositories, burn token budgets, and produce fragile patches.",
     motivation:
       "Teach engineers how to compare agent policies systematically using the same baseline, tests, measured tokens, and evidence.",
-    role: "Workshop designer & instructor — Django issue lab, A/B experiment protocol, and interactive portal.",
+    role: "Workshop designer & instructor — Django issue lab, A/B experiment protocol, and workshop page.",
     architecture:
-      "Public GitHub workshop repository paired with an interactive Next.js learning portal and GitHub Codespaces handoff.",
+      "A workshop built around a private lab repository, with a public overview page on this site.",
     technologies: ["Python", "Django", "AI Coding Agents", "Next.js", "GitHub Codespaces"],
     decisions: [
-      "Label browser-side teaching fixtures explicitly as synthetic while routing real runs to the public workshop repository.",
+      "Compare both strategies against the same baseline, tests, and measured tokens.",
     ],
     resultsAndLimitations: [
-      "Public workshop starter kit and integrated interactive learning portal on this site.",
+      "Public workshop overview on this site. The lab repository is private.",
       "No student counts or completion metrics claimed without verified records.",
     ],
   },

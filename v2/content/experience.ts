@@ -1,147 +1,199 @@
+import { publicationByDoi, publicationDateLabel } from "./publications";
+
+export type EvidenceLink = { label: string; href: string };
+
+export const orcidRecord = { label: "ORCID record", href: "https://orcid.org/0000-0001-5367-9801" };
+export const githubProfile = { label: "GitHub profile", href: "https://github.com/mmontielpz" };
+
 export interface ExperienceEntry {
+  id: string;
+  start: string;
   period: string;
   role: string;
   organization: string;
-  focus: "Technical Leadership & Management" | "Academic & Teaching" | "Research & Open Source";
   summary: string;
-  highlights: string[];
-  source: string;
+  evidence: readonly EvidenceLink[];
+  featured?: boolean;
 }
 
+export const itjRole = {
+  id: "career-heading",
+  start: "2024-04-15",
+  period: "April 15, 2024 – Present",
+  role: "Data Science Manager",
+  organization: "ITJ Solutions",
+  summary: "I lead a data science engineering team and contribute alongside other engineers to applied AI projects, from early experiments through technical review.",
+  evidence: [orcidRecord, { label: "Applied AI focus areas", href: "/experience/#applied-ai-heading" }],
+  featured: true,
+} satisfies ExperienceEntry;
+
+export const experience: readonly ExperienceEntry[] = [
+  itjRole,
+  {
+    id: "uabc-teaching",
+    start: "2023-09",
+    period: "September 2023 – June 2024",
+    role: "Associate Professor",
+    organization: "Universidad Autónoma de Baja California (UABC)",
+    summary: "Taught and mentored engineering students in algorithms, Python, and applied computing.",
+    evidence: [orcidRecord, { label: "Teaching and workshops", href: "/learn/" }],
+  },
+  {
+    id: "citedi-graduate-research",
+    start: "2018-09",
+    period: "September 2018 – July 2023",
+    role: "Graduate Researcher",
+    organization: "CITEDI-IPN",
+    summary: "Collaborated on embedded computer vision research, including traffic-sign detection and efficient semantic segmentation for GPU-constrained hardware.",
+    evidence: [{ label: "Traffic-sign detection paper", href: publicationByDoi("10.1109/ACCESS.2021.3097969").url }, { label: "JetSeg case study", href: "/research/jetseg/" }],
+  },
+  {
+    id: "citedi-internship",
+    start: "2017-01",
+    period: "January 2017 – January 2018",
+    role: "Research Intern",
+    organization: "CITEDI-IPN",
+    summary: "Contributed C++ software development and Gazebo simulation to the team’s AutoNOMO Mini research platform.",
+    evidence: [{ label: "Autonomous systems research background", href: "/research/#autonomous-systems" }],
+  },
+  {
+    id: "open-source-research",
+    start: "2020",
+    period: "2020 – Present",
+    role: "Independent Researcher & Open-Source Builder",
+    organization: "KUWAKEN, KARASU, TAKO, and JACK",
+    summary: "I build open-source tools for AI-assisted engineering, reproducible research, and device connectivity.",
+    evidence: [githubProfile, { label: "Open-source projects", href: "/work/" }],
+  },
+];
+
 export interface EducationEntry {
+  id: string;
+  sortDate: string;
   period: string;
   degree: string;
   institution: string;
-  source: string;
+  evidence: readonly EvidenceLink[];
 }
-
-/**
- * Verified public career and education history from ORCID (0000-0001-5367-9801)
- * and public GitHub repositories. Private client details and unverified dates are omitted.
- */
-export const experience: readonly ExperienceEntry[] = [
-  {
-    period: "2024 – Present",
-    role: "AI Engineering & Data Science Leadership",
-    organization: "ITJ",
-    focus: "Technical Leadership & Management",
-    summary:
-      "Leading applied AI and data science engineering initiatives at ITJ (ORCID records start as Data Science Manager in 2024; subsequent internal leadership progression is maintained without inferred transition dates).",
-    highlights: [
-      "Hands-on technical leadership and engineering management across applied machine learning and AI systems.",
-      "Bridging research-informed modeling choices with operational, latency, and maintainability constraints.",
-    ],
-    source: "ORCID public record (2024 start) + owner-confirmed leadership progression",
-  },
-  {
-    period: "2023 – 2024",
-    role: "Associate Professor",
-    organization: "Universidad Autónoma de Baja California (UABC)",
-    focus: "Academic & Teaching",
-    summary:
-      "University-level teaching, research mentoring, and applied machine learning / computer vision collaboration.",
-    highlights: [
-      "Taught and mentored engineering students in machine learning, computer vision, and applied computing.",
-      "Co-authored peer-reviewed publications and conference papers with academic collaborators.",
-    ],
-    source: "ORCID public employment record",
-  },
-  {
-    period: "2020 – Present",
-    role: "Independent Researcher & Open-Source Builder",
-    organization: "Open-Source Ecosystem (KUWAKEN, KARASU, TAKO, JACK)",
-    focus: "Research & Open Source",
-    summary:
-      "Designing and maintaining open-source agentic engineering tools, reproducible scientific workspaces, device connectivity utilities, and educational labs.",
-    highlights: [
-      "Authored KUWAKEN, KARASU, TAKO, and JACK under explicit verification and security-disclosure standards.",
-      "Published 18 peer-reviewed papers, book chapters, conference proceedings, and preprints (2019–2026) in embedded AI, computer vision, and hybrid quantum-classical machine learning.",
-    ],
-    source: "GitHub & ORCID public records",
-  },
-];
 
 export const education: readonly EducationEntry[] = [
   {
+    id: "mba",
+    sortDate: "2026",
+    period: "In progress",
+    degree: "MBA in Senior Management and Leadership",
+    institution: "CETYS Universidad",
+    evidence: [],
+  },
+  {
+    id: "cybersecurity-diploma",
+    sortDate: "2026",
+    period: "2026 · Completed",
+    degree: "Diploma in Cybersecurity",
+    institution: "ICOHS College",
+    evidence: [],
+  },
+  {
+    id: "education-heading",
+    sortDate: "2023",
     period: "2020 – 2023",
     degree: "Doctorate in Digital Systems (Ph.D.)",
-    institution: "Instituto Politécnico Nacional (IPN)",
-    source: "ORCID public education record",
+    institution: "CITEDI-IPN",
+    evidence: [orcidRecord],
   },
   {
+    id: "masters",
+    sortDate: "2020",
     period: "2018 – 2020",
     degree: "Master of Science in Digital Systems (M.Sc.)",
-    institution: "Instituto Politécnico Nacional (IPN)",
-    source: "ORCID public education record",
+    institution: "CITEDI-IPN",
+    evidence: [orcidRecord],
   },
   {
+    id: "engineering-degree",
+    sortDate: "2017",
     period: "2012 – 2017",
     degree: "Computer Engineer (B.Eng.)",
-    institution: "Autonomous University of Baja California (UABC)",
-    source: "ORCID public education record",
+    institution: "Universidad Autónoma de Baja California (UABC)",
+    evidence: [orcidRecord],
   },
 ];
 
-export interface TalkEntry {
-  year: number;
-  role: "Author / Proceedings Contributor" | "Workshop Author";
-  event: string;
-  topic: string;
-  url: string;
-}
+export const appliedAIFocus = "Technical leadership and collaborative engineering across enterprise generative AI, document intelligence, predictive analytics, and agentic AI systems.";
 
-/**
- * Verified public conference proceedings and workshop materials only.
- * Explicitly distinguishes proceedings authorship from unverified live talks.
- */
-export const talksAndProceedings: readonly TalkEntry[] = [
+export const technicalExperience = [
+  { area: "Generative and agentic AI", detail: "Retrieval-augmented generation (RAG), embeddings, LangChain, LangGraph, and Model Context Protocol (MCP)" },
+  { area: "Cloud engineering and delivery", detail: "AWS Bedrock, EC2, S3, Lambda, ECS/EKS, FastAPI, Docker, CI/CD, and Terraform" },
+  { area: "Technical training", detail: "PyTorch, convolutional neural networks (CNNs), Claude, and GitHub Copilot" },
+] as const;
+
+export const academicService = [
+  "Scientific peer review",
+  "Graduate thesis supervision and external research collaboration",
+  "M.Sc. and Ph.D. examination committee participation",
+  "University teaching and technical workshops",
+] as const;
+
+export const languageAssessment = "English · B2+ on a formal assessment";
+
+export const historicalResearch = {
+  title: "Autonomous vehicle perception and robotics",
+  summary: "At CITEDI-IPN, I took part in the AutoNOMOS model-car project and in BajaBot robotics activities. The team’s CONATIC 8.0 presentation materials cover ROS and Gazebo simulation for an experimental vehicle. This work led into research on traffic-sign detection and road-scene segmentation.",
+  evidence: [
+    { label: "CITEDI-IPN research facilities and AutoNOMOS", href: "https://www.citedi.mx/portal/investigacion.php" },
+    { label: "IPN’s BajaBot 2018 coverage", href: "https://www.repositoriodigital.ipn.mx/jspui/bitstream/123456789/24533/1/GacetaQui_1420.pdf#page=11" },
+  ],
+} as const;
+
+export const researchTalkPrograms = [
   {
-    year: 2026,
-    role: "Author / Proceedings Contributor",
-    event: "SPIE Photonics for Quantum (PfQ)",
-    topic: "Hybrid continuous-variable photonic QNNs for medical imaging under realistic Gaussian and readout constraints",
-    url: "https://doi.org/10.1117/12.3111931",
+    id: "citedi-spring-seminar",
+    sortDate: "2023-05-17",
+    period: "May 17, 2023",
+    title: "AI behind autonomous vehicle technology",
+    context: "CITEDI-IPN spring seminar · Program listing",
+    evidence: [],
   },
   {
-    year: 2026,
-    role: "Workshop Author",
-    event: "AICA005 Engineering Workshop",
-    topic: "Resource-Aware AI Coding Agents: controlled A/B token optimization on a real Django issue",
-    url: "/writing/ai-coding-agents-token-optimization/",
+    id: "citedi-open-science",
+    sortDate: "2021-12-02",
+    period: "December 2, 2021",
+    title: "Intelligent algorithms for autonomous vehicles",
+    context: "CITEDI-IPN Ciencia Abierta · Program listing",
+    evidence: [{ label: "Event program", href: "https://citedi.mx/ciencia_abierta_computacion/files/Ciencia%20abierta_poster_Citedi_QR.pdf#page=2" }],
   },
-  {
-    year: 2025,
-    role: "Author / Proceedings Contributor",
-    event: "IEEE TEMSCON LATAM",
-    topic: "Data Extraction Techniques in Social Media to Detect Public Opinion on Forced Migration",
-    url: "https://doi.org/10.1109/TEMSCONLATAM65810.2025.11238838",
-  },
-  {
-    year: 2025,
-    role: "Author / Proceedings Contributor",
-    event: "SPIE Optics and Photonics for Information Processing",
-    topic: "Embedded vision transformers for industrial welding defect detection & multiview 2D-3D spine lesion MR classification",
-    url: "https://doi.org/10.1117/12.3063965",
-  },
-  {
-    year: 2024,
-    role: "Author / Proceedings Contributor",
-    event: "SPIE Optics and Photonics for Information Processing XVIII",
-    topic: "Weight adjustment of the quantum layer in a hybrid model for skin cancer image classification",
-    url: "https://doi.org/10.1117/12.3027860",
-  },
-  {
-    year: 2023,
-    role: "Author / Proceedings Contributor",
-    event: "SPIE Optics and Photonics for Information Processing XVII",
-    topic: "Quantum computing meets skin cancer diagnosis",
-    url: "https://doi.org/10.1117/12.2675446",
-  },
-  {
-    year: 2019,
-    role: "Author / Proceedings Contributor",
-    event: "SPIE Optics and Photonics for Information Processing XIII",
-    topic: "Evaluation of algorithms for traffic sign detection",
-    url: "https://doi.org/10.1117/12.2529709",
-  },
-];
+] as const;
+
+const proceedingsDois = [
+  "10.1117/12.3111931",
+  "10.1109/TEMSCONLATAM65810.2025.11238838",
+  "10.1117/12.3063965",
+  "10.1117/12.3064112",
+  "10.1117/12.3027860",
+  "10.1117/12.2675446",
+  "10.1117/12.2529709",
+] as const;
+
+export const talksAndProceedings = proceedingsDois.map((doi) => {
+  const publication = publicationByDoi(doi);
+  return {
+    id: `proceedings-${doi.split("/").at(-1)}`,
+    sortDate: publication.published,
+    period: publicationDateLabel(publication),
+    role: "Proceedings contributor",
+    event: publication.venue,
+    topic: publication.title,
+    evidence: [{ label: "Proceedings record", href: publication.url }],
+  };
+});
+
+export const publicWorkshop = {
+  id: "talks",
+  sortDate: "2026",
+  period: "2026",
+  role: "Workshop author",
+  event: "AICA005 Engineering Workshop",
+  topic: "Resource-aware AI coding agents",
+  description: "I authored a workshop comparing two coding-agent workflows using the same Django task and verification criteria.",
+  evidence: [{ label: "Workshop overview", href: "/writing/ai-coding-agents-token-optimization/" }],
+} as const;
