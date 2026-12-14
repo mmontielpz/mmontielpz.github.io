@@ -27,6 +27,7 @@ test("case study is readable, qualified and usable across viewports", async ({ p
   await expect(results.getByText("Reported in preprint", { exact: true })).toHaveCount(3);
   await expect(page.locator("#result-disclosure")).toContainText("148 FPS");
   await expect(page.locator("#result-disclosure")).toContainText("39.1 FPS");
+  await expect(results).toContainText("arXiv abstract reports up to 2× faster inference and 46.7 million fewer parameters");
   await expect(page.getByText("Not a CamVid image or JetSeg model output.", { exact: false })).toBeVisible();
   await expect(page.locator("article")).not.toContainText("0.00003");
   await expect(page.locator("article")).not.toContainText(/\d+(\.\d+)?%.*mIoU/);

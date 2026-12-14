@@ -1,13 +1,17 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../metadata";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import ArtifactLink from "../../components/ArtifactLink";
+import ProjectMark from "../../components/ProjectMark";
+import TechnologyMark from "../../components/TechnologyMark";
+import { technologyMarks } from "../../content/technology";
 import { projects } from "../../content/projects";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Work",
   description: "Open-source software, agentic engineering tools, device connectivity, computer vision research, and educational labs.",
-  alternates: { canonical: "/work/" },
-};
+  path: "/work/",
+});
 
 const domains = [
   "Agentic Systems",
@@ -39,15 +43,7 @@ export default function WorkPage() {
                   style={{ "--card-accent": project.accent } as CSSProperties}
                 >
                   <div className="card-title-row">
-                    {project.iconSrc && (
-                      <img
-                        src={project.iconSrc}
-                        alt={`${project.name} mark`}
-                        className={`card-icon${project.iconPixelated ? " card-icon-pixel" : ""}`}
-                        width={28}
-                        height={28}
-                      />
-                    )}
+                    <ProjectMark project={project} />
                     <h3>
                       <Link href={`/work/${project.slug}/`}>{project.name}</Link>
                     </h3>
@@ -55,15 +51,17 @@ export default function WorkPage() {
                   <span className="badge">{project.maturity}</span>
                   <p>{project.tagline}</p>
                   <ul className="tag-list">
-                    {project.technologies.slice(0, 4).map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
+                    {project.technologies.slice(0, 4).map((technology) => {
+                      const mark = technologyMarks[technology];
+                      return <li key={technology} className="technology-tag">{mark && <TechnologyMark name={mark} />}{technology}</li>;
+                    })}
                   </ul>
                   <div className="card-links">
                     <Link href={`/work/${project.slug}/`}>Full Case Study</Link>
                     {project.caseStudyHref && <Link href={project.caseStudyHref}>Dedicated Deep-Dive</Link>}
                     {project.websiteUrl && <a href={project.websiteUrl}>Website</a>}
-                    <a href={project.repoUrl}>GitHub</a>
+                    {project.repoUrl && <ArtifactLink href={project.repoUrl} type="repository">GitHub</ArtifactLink>}
+                    {project.paperUrl && <ArtifactLink href={project.paperUrl} type="publication">{project.slug === "jetseg" ? "Preprint" : "Publication"}</ArtifactLink>}
                   </div>
                 </article>
               ))}

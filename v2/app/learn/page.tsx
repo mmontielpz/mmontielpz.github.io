@@ -1,41 +1,40 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../metadata";
 import Link from "next/link";
 import { markdownArticles } from "../../content/writing";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Learn",
   description:
-    "Educational hub: MLE from Scratch series, AICA005 Resource-Aware AI Coding Agents workshop portal, and university teaching background.",
-  alternates: { canonical: "/learn/" },
-};
+    "Educational hub: MLE from Scratch series, AICA005 Resource-Aware AI Coding Agents workshop, and university teaching background.",
+  path: "/learn/",
+});
 
 export default function LearnPage() {
   return (
     <>
-      <p className="hero-eyebrow">Teaching · Workshops · Open Learning Resources</p>
+      <p className="hero-eyebrow">Teaching · Workshops · Learning Resources</p>
       <h1>Learn</h1>
       <p className="page-intro">
-        Open educational resources focused on first-principles machine learning engineering and disciplined,
+        Educational resources focused on first-principles machine learning engineering and disciplined,
         resource-aware workflows with AI coding agents.
       </p>
 
       <section aria-labelledby="aica005-heading">
-        <h2 id="aica005-heading">Interactive Engineering Workshop — AICA005</h2>
+        <h2 id="aica005-heading">Engineering Workshop — AICA005</h2>
         <article className="card card-accent">
-          <span className="badge">Interactive Learning Portal · Public Lab</span>
+          <span className="badge">Workshop Overview</span>
           <h3>
             <Link href="/writing/ai-coding-agents-token-optimization/">
               AI Coding Agents: Resource-Aware Engineering →
             </Link>
           </h3>
           <p>
-            Work through a real Django Media ordering bug (<code>django__django-11019</code>), compare an
-            unstructured prompt (Experiment A) against a bounded resource-aware policy (Experiment B), and evaluate
+            Built on a real Django Media ordering bug (<code>django__django-11019</code>), the exercise compares an
+            unstructured prompt (Experiment A) against a bounded resource-aware policy (Experiment B), and evaluates
             correctness, time, and measured tokens on the same baseline and test suite.
           </p>
           <div className="card-links">
-            <Link href="/writing/ai-coding-agents-token-optimization/">Open Interactive Portal</Link>
-            <a href="https://github.com/mmontielpz/aica005-django-agent-workshop">Workshop Repository ↗</a>
+            <Link href="/writing/ai-coding-agents-token-optimization/">Read the Workshop Overview</Link>
           </div>
         </article>
       </section>

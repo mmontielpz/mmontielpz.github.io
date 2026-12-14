@@ -88,6 +88,8 @@
 .results dt { order: 0; min-height: 2rem; margin-bottom: .75rem; }
 .results dd { margin: 0; font-size: clamp(1.5rem, 2.3vw, 2rem); }
 .metricQualifier { text-transform: uppercase; letter-spacing: .04em; font-size: .625rem; color: var(--accent); margin-top: 1rem; }
+/* These panels stay dark in both themes, so they carry the dark text tokens. */
+.results dl > div, .segmentation, .diagram, .flow li, .actions a:hover { --foreground: #f1f3ef; --muted: #acb6bc; --accent: #85cddb; --border: #303a40; --background: #111619; color: var(--foreground); }
 .disclosureLink { display: inline-flex; align-items: center; gap: .5rem; font-size: .8125rem; }
 .journey li { position: relative; padding: 1.25rem 0; }
 .stageIcon { display: block; margin-bottom: 1rem; }

@@ -1,203 +1,203 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { education, experience } from "../content/experience";
+import TechnologyMark from "../components/TechnologyMark";
+import { ContactRound } from "lucide-react";
+import ArtifactLink from "../components/ArtifactLink";
+import JourneyTimeline from "../components/JourneyTimeline";
+import ProfileLink from "../components/ProfileLink";
+import ProfessionalPortrait from "../components/ProfessionalPortrait";
+import ProjectMark from "../components/ProjectMark";
 import { projects } from "../content/projects";
-import { publications } from "../content/publications";
-import { services } from "../content/services";
+import { priorityPublications, publicationDateLabel } from "../content/publications";
 import { site } from "../content/site";
 import { migratedArticles } from "../content/writing";
+import { technicalStack, technologyMarks } from "../content/technology";
+import { pageMetadata } from "./metadata";
+import styles from "./home.module.css";
 
-export const metadata: Metadata = {
-  title: { absolute: `${site.headline} | ${site.name}` },
-  alternates: { canonical: "/" },
-};
+export const metadata = pageMetadata({ title: site.specialization, description: site.summary, path: "/" });
+
+const expertise = [
+  {
+    title: "Machine Learning & Computer Vision",
+    description: "Deep learning for image classification and semantic segmentation, with experiments that measure model accuracy and inference speed.",
+    evidence: "Research on traffic-sign classification",
+    href: "/research/egenet/",
+  },
+  {
+    title: "Generative & Agentic AI",
+    description: "Open-source workflows for LLM coding agents, with scoped tasks, human review, and evaluation against tests and token use.",
+    evidence: "Coding-agent evaluation workshop",
+    href: "/writing/ai-coding-agents-token-optimization/",
+  },
+  {
+    title: "Software Engineering",
+    description: "Python development, reproducible experiments, and automated verification in open-source projects and teaching labs.",
+    evidence: "Machine learning fundamentals lab",
+    href: "/work/mle-fundamentals-lab/",
+  },
+  {
+    title: "Efficient Computing",
+    description: "Compact neural architectures and embedded GPU experiments that examine how design choices affect inference throughput.",
+    evidence: "Segmentation on embedded GPUs",
+    href: "/research/jetseg/",
+  },
+] as const;
+
+const selectedWork = [
+  {
+    slug: "kuwaken",
+    title: "Agentic engineering framework",
+    detail: "I created KUWAKEN to keep AI coding agents within scope and make changes reviewable. It defines bounded workflows, human approval gates, and automated checks.",
+  },
+  {
+    slug: "jetseg",
+    title: "Semantic segmentation on embedded GPUs",
+    detail: "I contributed to the model development, PyTorch implementation, and experiments. The encoder–decoder uses JetNet features and a RegSeg-derived decoder for pixel labeling under a compute budget.",
+  },
+  {
+    slug: "egenet",
+    title: "Efficient traffic-sign classification",
+    detail: "I am first author of this collaborative study. We used asymmetric dilated separable convolutions to limit compute and evaluated classification accuracy and inference throughput in separate experiments.",
+  },
+] as const;
+
+const featuredProjects = selectedWork.flatMap((highlight) => {
+  const project = projects.find(({ slug }) => slug === highlight.slug);
+  return project ? [{ ...highlight, project }] : [];
+});
 
 export default function HomePage() {
-  const featuredProjects = projects.filter((p) => p.featured);
-  const featuredPubs = publications.filter((p) => p.featured);
-
   return (
-    <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="hero-eyebrow">{site.subheadline}</p>
-          <h1 id="hero-title">
-            From Research to{" "}
-            <br />
-            <span>Real-World AI Systems.</span>
-          </h1>
-          <p className="hero-introduction">
-            I’m <strong>{site.name}</strong> — AI Engineering Leader, Applied Researcher (Ph.D. in Digital Systems,
-            IPN), and open-source builder.
-          </p>
-          <p className="hero-value">
-            I study efficient machine learning, computer vision, and agentic engineering — and build verifiable
-            open-source tools and production AI systems grounded in evidence.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/work/">
-              Explore Work <span aria-hidden="true">↗</span>
-            </Link>
-            <Link className="button button-secondary" href="/research/">
-              Research &amp; Papers <span aria-hidden="true">→</span>
-            </Link>
-            <Link className="button button-secondary" href="/contact/">
-              Contact <span aria-hidden="true">→</span>
-            </Link>
+    <div className={styles.home}>
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <div>
+          <p className={styles.name}>{site.name}</p>
+          <h1 id="hero-title">{site.specialization}</h1>
+          <p className={styles.secondaryIdentity}>{site.secondaryIdentity}</p>
+          <p className={styles.lede}>{site.summary}</p>
+          <div className={styles.actions}>
+            <a className="button button-primary" href="#selected-work">Selected work <span aria-hidden="true">↓</span></a>
+            <Link className="button button-secondary" href="/contact/">Contact <ContactRound size={17} aria-hidden="true" /></Link>
           </div>
-          <ul className="hero-profiles" aria-label="Professional profiles">
-            {site.profiles.slice(0, 4).map((p) => (
-              <li key={p.href}>
-                <a href={p.href}>{p.label}</a>
-              </li>
+          <ul className={styles.profiles} aria-label="Professional profiles">
+            {site.profiles.slice(0, 5).map((profile) => (
+              <li key={profile.href}><ProfileLink profile={profile} /></li>
             ))}
           </ul>
         </div>
-        <div className="hero-trajectory" aria-hidden="true">
-          <svg viewBox="0 0 440 440" fill="none" focusable="false">
-            <defs>
-              <pattern id="trajectory-grid" width="44" height="44" patternUnits="userSpaceOnUse">
-                <path d="M44 0H0V44" stroke="currentColor" strokeOpacity=".1" />
-              </pattern>
-            </defs>
-            <rect x="22" y="22" width="396" height="396" fill="url(#trajectory-grid)" />
-            <path d="M22 220H418M220 22V418" stroke="currentColor" strokeOpacity=".16" />
-            <path d="M44 44H68M44 44V68M372 396H396V372" stroke="currentColor" strokeOpacity=".45" />
-            <path d="M88 330V242H176V198H286V110H352" className="trajectory-path" />
-            <path d="M88 330L176 242L286 198L352 110" stroke="currentColor" strokeOpacity=".16" strokeDasharray="3 7" />
-            {[[88, 330], [176, 242], [286, 198], [352, 110]].map(([x, y]) => (
-              <g key={x}>
-                <circle cx={x} cy={y} r="12" className="trajectory-ring" />
-                <circle cx={x} cy={y} r="3" className="trajectory-node" />
-              </g>
-            ))}
-            <g className="trajectory-labels">
-              <text x="108" y="354">Research</text>
-              <text x="196" y="266">Apply</text>
-              <text x="306" y="222">Build</text>
-              <text x="352" y="86" textAnchor="middle">Lead &amp; Teach</text>
-            </g>
-          </svg>
-        </div>
+        <ProfessionalPortrait />
       </section>
 
-      <section className="section-block" aria-labelledby="selected-work-heading">
-        <div className="section-head">
-          <h2 id="selected-work-heading">Selected Engineering &amp; Research Systems</h2>
-          <Link href="/work/">View all {projects.length} projects →</Link>
-        </div>
-        <div className="card-grid">
-          {featuredProjects.map((project) => (
-            <article
-              key={project.slug}
-              className="card card-accent"
-              style={{ "--card-accent": project.accent } as CSSProperties}
-            >
-              <div className="card-title-row">
-                {project.iconSrc && (
-                  <img
-                    src={project.iconSrc}
-                    alt={`${project.name} mark`}
-                    className={`card-icon${project.iconPixelated ? " card-icon-pixel" : ""}`}
-                    width={28}
-                    height={28}
-                  />
-                )}
-                <h3>
-                  <Link href={`/work/${project.slug}/`}>{project.name}</Link>
-                </h3>
-              </div>
-              <span className="badge">{project.maturity}</span>
-              <p>{project.tagline}</p>
-              <div className="card-links">
-                <Link href={`/work/${project.slug}/`}>Case Study</Link>
-                {project.websiteUrl && <a href={project.websiteUrl}>Website</a>}
-                <a href={project.repoUrl}>GitHub</a>
-              </div>
+      <section className="section-block" aria-labelledby="expertise-heading">
+        <div className="section-head"><h2 id="expertise-heading">Technical expertise</h2></div>
+        <div className={styles.expertise}>
+          {expertise.map(({ title, description, evidence, href }) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <Link href={href}>{evidence}</Link>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section-block" aria-labelledby="featured-research-heading">
+      <section id="selected-work" className="section-block" aria-labelledby="selected-work-heading" tabIndex={-1}>
         <div className="section-head">
-          <h2 id="featured-research-heading">Featured Scientific Publications</h2>
-          <Link href="/research/">All {publications.length} verified works →</Link>
+          <h2 id="selected-work-heading">Selected work</h2>
+          <Link href="/work/">All projects <span aria-hidden="true">→</span></Link>
         </div>
-        <ul className="pub-list">
-          {featuredPubs.map((pub) => (
-            <li key={pub.url} className="pub-item">
-              <div className="pub-meta">
-                <span className="badge">{pub.type}</span>
-                <span>{pub.year}</span>
-                <span>{pub.venue}</span>
-              </div>
-              <div className="pub-title">
-                <a href={pub.url}>{pub.title}</a>
-              </div>
-              <div className="pub-authors">{pub.authors}</div>
-              {(pub.caseStudyHref || pub.repoUrl) && (
-                <div className="card-links">
-                  {pub.caseStudyHref && <Link href={pub.caseStudyHref}>Research Case Study</Link>}
-                  {pub.repoUrl && <a href={pub.repoUrl}>Repository</a>}
-                </div>
-              )}
+        <div className={styles.work}>
+          {featuredProjects.map(({ slug, title, detail, project }) => {
+            const caseStudy = project.caseStudyHref ?? `/work/${slug}/`;
+            return (
+              <article key={slug}>
+                <p className={styles.meta}>{project.maturity}</p>
+                <h3 className={styles.projectTitle}><ProjectMark project={project} /><Link href={caseStudy}>{project.name}</Link></h3>
+                <p className={styles.workTitle}>{title}</p>
+                <p>{detail}</p>
+                <ul className={styles.tools} aria-label={`${project.name} technologies`}>
+                  {project.technologies.slice(0, 3).map((technology) => {
+                    const mark = technologyMarks[technology];
+                    return <li key={technology}>{mark && <TechnologyMark name={mark} />}{technology}</li>;
+                  })}
+                </ul>
+                <ul className={styles.links} aria-label={`${project.name} evidence`}>
+                  <li><Link href={caseStudy}>Case study<span className={styles.srOnly}> for {project.name}</span></Link></li>
+                  {project.repoUrl && <li><ArtifactLink href={project.repoUrl} type="repository">Code<span className={styles.srOnly}> for {project.name}</span></ArtifactLink></li>}
+                  {project.paperUrl && <li><ArtifactLink href={project.paperUrl} type="publication">{slug === "jetseg" ? "Preprint" : "Paper"}<span className={styles.srOnly}> for {project.name}</span></ArtifactLink></li>}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="section-block" aria-labelledby="stack-heading">
+        <div className="section-head"><h2 id="stack-heading">Technology stack</h2></div>
+        <dl className={styles.stack}>
+          {technicalStack.map(({ title, context, technologies, evidence }) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>
+                <p className={styles.meta}>{context}</p>
+                <ul className={styles.tools} aria-label={`${title} technologies`}>
+                  {technologies.map((technology) => {
+                    const mark = technologyMarks[technology];
+                    return <li key={technology}>{mark && <TechnologyMark name={mark} />}{technology}</li>;
+                  })}
+                </ul>
+                <ul className={styles.links} aria-label={`${title} evidence`}>
+                  {evidence.map(({ label, href }) => <li key={href}><Link href={href}>{label}</Link></li>)}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="section-block" aria-labelledby="research-heading">
+        <div className="section-head">
+          <h2 id="research-heading">Research &amp; publications</h2>
+          <Link href="/research/">Full publication list <span aria-hidden="true">→</span></Link>
+        </div>
+        <ul className={styles.entries}>
+          {priorityPublications.map((publication) => (
+            <li key={publication.url}>
+              <p className={styles.meta}>{publication.type} · {publication.venue} · {publicationDateLabel(publication)}</p>
+              <h3><a href={publication.url}>{publication.title}</a></h3>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="section-block" aria-labelledby="career-snapshot-heading">
+      <section className="section-block" aria-labelledby="experience-heading">
         <div className="section-head">
-          <h2 id="career-snapshot-heading">Career &amp; Academic Highlights</h2>
-          <Link href="/experience/">Full trajectory →</Link>
+          <h2 id="experience-heading">Professional experience</h2>
+          <Link href="/experience/">Full professional journey <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="card-grid">
-          {experience.map((item) => (
-            <article key={`${item.role}-${item.organization}`} className="card">
-              <div className="timeline-period">{item.period}</div>
-              <h3>{item.role}</h3>
-              <span className="badge">{item.organization}</span>
-              <p>{item.summary}</p>
-            </article>
-          ))}
-        </div>
-        <p className="footer-note" style={{ marginTop: "1rem" }}>
-          Academic credentials verified via ORCID: {education.map((e) => `${e.degree}, ${e.institution}`).join(" · ")}.
-        </p>
+        <JourneyTimeline compact />
       </section>
 
-      <section className="section-block" aria-labelledby="teaching-writing-heading">
+      <section className="section-block" aria-labelledby="writing-heading">
         <div className="section-head">
-          <h2 id="teaching-writing-heading">Teaching, Workshops &amp; Technical Writing</h2>
-          <Link href="/learn/">Explore Learn Hub →</Link>
+          <h2 id="writing-heading">Technical writing</h2>
+          <Link href="/writing/">All writing <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="card-grid">
-          {migratedArticles.slice(0, 3).map((post) => (
-            <article key={post.slug} className="card">
-              <span className="badge">{post.kind} · {post.date}</span>
+        <ul className={styles.entries}>
+          {migratedArticles.map((post) => (
+            <li key={post.slug}>
+              <p className={styles.meta}><time dateTime={post.date}>{post.date}</time>{post.sourceFile ? "" : " · Engineering workshop"}</p>
               <h3><Link href={post.href}>{post.title}</Link></h3>
-              <p>{post.summary}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      <section className="section-block" aria-labelledby="services-summary-heading">
-        <div className="section-head">
-          <h2 id="services-summary-heading">Collaboration &amp; Advisory Areas</h2>
-          <Link href="/services/">Scope &amp; boundaries →</Link>
-        </div>
-        <div className="card-grid">
-          {services.slice(0, 3).map((s) => (
-            <article key={s.title} className="card">
-              <h3>{s.title}</h3>
-              <p>{s.problems}</p>
-            </article>
-          ))}
-        </div>
+      <section className="section-block" aria-labelledby="contact-heading">
+        <div className="section-head"><h2 id="contact-heading">Contact</h2></div>
+        <p>Get in touch about applied AI engineering, research, or open-source collaboration.</p>
+        <Link className="button button-primary" href="/contact/">Contact &amp; profiles <span aria-hidden="true">→</span></Link>
       </section>
-    </>
+    </div>
   );
 }

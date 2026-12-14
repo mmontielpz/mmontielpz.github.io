@@ -32,6 +32,7 @@ test("EGENet uses the shared pattern with qualified metrics and usable diagrams"
   await expect(metrics).not.toContainText("99.58");
   await expect(metrics).not.toContainText("parameters");
   await expect(evaluation).toContainText("separate GTSRB comparison table reports 99.58%");
+  await expect(evaluation).toContainText("published journal abstract reports 99.58% for GTSRB and 98.18% for LISAC");
   await expect(page.locator("#result-disclosure")).toContainText("not independently reproduced");
   for (const context of ["batch size", "warm-up", "precision mode", "power/operating mode", "typeset version"]) {
     await expect(page.locator("#result-disclosure")).toContainText(context);

@@ -8,7 +8,7 @@ export interface ArticleSummary {
   tags: string[];
   summary: string;
   href: string;
-  kind: "Article" | "Interactive Learning Portal";
+  kind: "Article" | "Engineering Workshop";
   sourceFile?: string;
 }
 
@@ -19,9 +19,9 @@ export const migratedArticles: readonly ArticleSummary[] = [
     date: "2026-10-08",
     tags: ["agentic-engineering", "workshop", "django", "token-optimization"],
     summary:
-      "Explore a real Django Media ordering issue, compare unstructured vs. resource-aware agent policies, and launch the verified public workshop lab.",
+      "Explore a real Django Media ordering issue, and compare unstructured vs. resource-aware agent policies on the same baseline.",
     href: "/writing/ai-coding-agents-token-optimization/",
-    kind: "Interactive Learning Portal",
+    kind: "Engineering Workshop",
   },
   {
     slug: "mle-from-scratch-03-optimization-and-gradient-descent",

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ArtifactLink from "../../../components/ArtifactLink";
+import ProjectMark from "../../../components/ProjectMark";
 import { getProjectBySlug, projects } from "../../../content/projects";
 
 export function generateStaticParams() {
@@ -15,11 +18,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
-  return {
+  return pageMetadata({
     title: `${project.name} — Case Study`,
     description: project.tagline,
-    alternates: { canonical: `/work/${project.slug}/` },
-  };
+    path: `/work/${project.slug}/`,
+  });
 }
 
 export default async function ProjectDetailPage({
@@ -37,24 +40,16 @@ export default async function ProjectDetailPage({
         <Link href="/work/">← Back to Work</Link> · {project.domain}
       </p>
       <div className="card-title-row" style={{ marginBottom: ".75rem" }}>
-        {project.iconSrc && (
-          <img
-            src={project.iconSrc}
-            alt={`${project.name} mark`}
-            className={`card-icon${project.iconPixelated ? " card-icon-pixel" : ""}`}
-            width={36}
-            height={36}
-          />
-        )}
+        <ProjectMark project={project} size={36} />
         <h1 style={{ margin: 0 }}>{project.name}</h1>
       </div>
       <p className="page-intro">{project.tagline}</p>
 
       <div className="card-links" style={{ marginBottom: "1.5rem" }}>
         <span className="badge">{project.maturity}</span>
-        <a href={project.repoUrl}>GitHub Repository ↗</a>
+        {project.repoUrl && <ArtifactLink href={project.repoUrl} type="repository">GitHub Repository</ArtifactLink>}
         {project.websiteUrl && <a href={project.websiteUrl}>Documentation Website ↗</a>}
-        {project.paperUrl && <a href={project.paperUrl}>Publication / Preprint ↗</a>}
+        {project.paperUrl && <ArtifactLink href={project.paperUrl} type="publication">{project.slug === "jetseg" ? "Preprint" : "Publication"}</ArtifactLink>}
         {project.caseStudyHref && <Link href={project.caseStudyHref}>Dedicated Deep-Dive →</Link>}
       </div>
 

@@ -3,14 +3,12 @@
 .back:hover { color: var(--foreground); }
 .back:focus-visible, .workshop a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .workshop { padding: clamp(1.25rem, 3vw, 2.5rem); border: 1px solid var(--border); background: linear-gradient(145deg, #17262b, #11191d 53%); }
+/* The workshop panel stays dark in both themes. */
+.workshop { --foreground: #f1f3ef; --muted: #acb6bc; --accent: #85cddb; --border: #303a40; --background: #111619; color: var(--foreground); }
 .eyebrow, .label { margin: 0; color: var(--accent); font-size: .69rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .intro h1 { max-width: 24ch; margin: .6rem 0 0; font-size: clamp(2.25rem, 4.2vw, 3.65rem); font-weight: 500; line-height: 1.06; letter-spacing: -.05em; }
 .intro h1 em { color: var(--accent); font-style: normal; }
 .lead { max-width: 55rem; margin: .85rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.13rem); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1.1rem; }
-.launch { display: inline-flex; justify-content: center; gap: .5rem; }
-.quickStart { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .65rem 1rem; border: 1px solid var(--accent); border-radius: .15rem; color: var(--foreground); font-size: .85rem; font-weight: 700; text-decoration: none; }
-.quickStart:hover { background: #1b2b31; }
 .access { margin: .65rem 0 0; color: var(--muted); font-size: .78rem; }
 .learningGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2rem, 3vw, 2.5rem); margin-top: 1.6rem; padding-top: 1.45rem; border-top: 1px solid var(--border); }
 .learningGrid > div { min-width: 0; }
@@ -31,8 +29,7 @@
 .strategies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .9rem; }
 .strategies > div { min-width: 0; padding: .7rem .75rem; border: 1px solid var(--border); background: #172126; }
 .strategies strong { color: var(--accent); font-size: .84rem; }
-.strategies p { margin: .2rem 0 .4rem !important; font-size: .79rem !important; }
-.strategies a { font-size: .78rem; font-weight: 700; }
+.strategies p { margin: .2rem 0 0 !important; font-size: .79rem !important; }
 .comparison { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 1.2rem 0 0; padding: .7rem .8rem; border-left: 3px solid var(--accent); background: #1b2b31; font-size: .8rem; }
 .comparison strong { color: var(--accent); }
 .comparison span { font-weight: 600; }
@@ -42,7 +39,6 @@
   .experiment { padding-top: 1.2rem; border-top: 1px solid var(--border); }
 }
 @media (max-width: 450px) {
-  .actions { align-items: stretch; flex-direction: column; }
   .strategies { grid-template-columns: minmax(0, 1fr); }
   .diagram > div { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
 }

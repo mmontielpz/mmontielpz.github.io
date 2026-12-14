@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { markdownArticles, readHugoArticleBody } from "../../../content/writing";
@@ -15,11 +16,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = markdownArticles.find((a) => a.slug === slug);
   if (!article) return { title: "Article Not Found" };
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.summary,
-    alternates: { canonical: article.href },
-  };
+    path: article.href,
+    type: "article",
+  });
 }
 
 export default async function ArticlePage({

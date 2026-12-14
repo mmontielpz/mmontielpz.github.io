@@ -1,112 +1,113 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { publications } from "../../content/publications";
+import ArtifactLink from "../../components/ArtifactLink";
+import { historicalResearch, orcidRecord } from "../../content/experience";
+import { egenetPublication, jetsegPublication, priorityPublications, publicationDateLabel, publications, publicationVerificationDate } from "../../content/publications";
+import { pageMetadata } from "../metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Research",
-  description:
-    "Verified scientific publications, preprints, embedded computer vision, hybrid quantum-classical ML, and reproducibility artifacts.",
-  alternates: { canonical: "/research/" },
-};
+  description: "Research on autonomous perception, embedded computer vision, traffic-sign detection and classification, and industrial vision, with publication and code links.",
+  path: "/research/",
+});
+
+const caseStudies = [
+  {
+    publication: egenetPublication,
+    title: "EGENet — Real-Time Traffic Sign Classification",
+    summary: "A hardware-aware neural architecture for traffic-sign classification, with separate reporting for classification and embedded GPU inference.",
+  },
+  {
+    publication: jetsegPublication,
+    title: "JetSeg — Real-Time Semantic Segmentation",
+    summary: "An arXiv preprint on efficient road-scene segmentation, with a public PyTorch implementation and documented limits on historical measurements.",
+  },
+];
 
 export default function ResearchPage() {
-  const peerReviewedCount = publications.filter((p) => p.type !== "Preprint").length;
-  const preprintCount = publications.filter((p) => p.type === "Preprint").length;
   const scholarlyJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Verified Publications & Preprints — Miguel Angel Lopez-Montiel",
-    itemListElement: publications.slice(0, 6).map((pub, idx) => ({
+    name: "Selected publications and preprints — Miguel Lopez-Montiel",
+    itemListElement: priorityPublications.map((publication, index) => ({
       "@type": "ListItem",
-      position: idx + 1,
+      position: index + 1,
       item: {
         "@type": "ScholarlyArticle",
-        headline: pub.title,
-        datePublished: String(pub.year),
-        isPartOf: { "@type": "Periodical", name: pub.venue },
-        url: pub.url,
-        ...(pub.doi ? { sameAs: `https://doi.org/${pub.doi}` } : {}),
+        headline: publication.title,
+        author: publication.authors.split(", ").map((name) => ({ "@type": "Person", name })),
+        datePublished: publication.published,
+        isPartOf: { "@type": publication.type === "Peer-reviewed journal" ? "Periodical" : "CreativeWork", name: publication.venue },
+        url: publication.url,
+        sameAs: `https://doi.org/${publication.doi}`,
       },
     })),
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(scholarlyJsonLd) }}
-      />
-      <p className="hero-eyebrow">Scientific Research &amp; Reproducible Artifacts</p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(scholarlyJsonLd).replace(/</g, "\\u003c") }} />
+      <p className="hero-eyebrow">Publications, preprints &amp; research artifacts</p>
       <h1>Research</h1>
       <p className="page-intro">
-        Research spanning efficient real-time computer vision on low-power embedded GPUs, hybrid quantum-classical
-        neural networks, medical imaging, and evidence-grounded agentic engineering. All bibliographic entries below
-        are verified against ORCID (<a href="https://orcid.org/0000-0001-5367-9801">0000-0001-5367-9801</a>) and
-        OpenAlex.
+        I study how computer vision models perform when hardware is limited. My work spans traffic-sign detection and classification,
+        efficient semantic segmentation, and collaborative research on industrial welding inspection.
       </p>
 
       <section className="section-block" aria-labelledby="case-studies-heading" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
         <h2 id="case-studies-heading">Interactive Research Case Studies</h2>
         <div className="card-grid">
-          <article className="card">
-            <span className="badge">Peer-reviewed journal · 2025</span>
-            <h3><Link href="/research/egenet/">EGENet — Real-Time Traffic Sign Classification</Link></h3>
-            <p>
-              Published in SN Computer Science (Springer Nature). Evaluates efficient CNN inference on embedded
-              Jetson GPUs with transparent distinction between abstract-verified and manuscript-reported results.
-            </p>
-            <div className="card-links">
-              <Link href="/research/egenet/">Read Case Study →</Link>
-              <a href="https://doi.org/10.1007/s42979-025-04634-6">DOI</a>
-              <a href="https://github.com/mmontielpz/egenet">Code</a>
-            </div>
-          </article>
-          <article className="card">
-            <span className="badge">Preprint · arXiv 2023</span>
-            <h3><Link href="/research/jetseg/">JetSeg — Real-Time Semantic Segmentation</Link></h3>
-            <p>
-              arXiv preprint (2305.11419) exploring low-power GPU-embedded semantic segmentation in PyTorch.
-              Preserved explicitly as a preprint rather than a peer-reviewed journal publication.
-            </p>
-            <div className="card-links">
-              <Link href="/research/jetseg/">Read Case Study →</Link>
-              <a href="https://arxiv.org/abs/2305.11419">arXiv</a>
-              <a href="https://github.com/mmontielpz/jetseg">Code</a>
-            </div>
-          </article>
+          {caseStudies.map(({ publication, title, summary }) => (
+            <article key={publication.doi} className="card">
+              <p className="pub-meta">{publication.type} · {publicationDateLabel(publication)}</p>
+              <h3>{publication.caseStudyHref && <Link href={publication.caseStudyHref}>{title}</Link>}</h3>
+              <p>{summary}</p>
+              <div className="card-links">
+                {publication.caseStudyHref && <Link href={publication.caseStudyHref}>Read Case Study →</Link>}
+                <ArtifactLink href={publication.url} type="publication">{publication.type === "Preprint" ? "arXiv" : "Journal article"}</ArtifactLink>
+                {publication.repoUrl && <ArtifactLink href={publication.repoUrl} type="repository">Code</ArtifactLink>}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="section-block" aria-labelledby="directions-heading">
+      <section className="section-block prose" id="autonomous-systems" aria-labelledby="autonomous-systems-heading">
+        <h2 id="autonomous-systems-heading">{historicalResearch.title}</h2>
+        <p>{historicalResearch.summary}</p>
+        <ul>
+          {historicalResearch.evidence.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}
+          <li><Link href="/experience/#autonomous-perception">Robotics, talks, and academic milestones</Link></li>
+        </ul>
+        <h3>Embedded and industrial computer vision</h3>
+        <p>
+          The traffic-sign detection study evaluated models across hardware platforms. In industrial vision, I co-authored a study comparing
+          vision transformers for classifying welding defects.
+        </p>
+      </section>
+
+      <section className="section-block prose" aria-labelledby="directions-heading">
         <h2 id="directions-heading">Ongoing Research Directions</h2>
-        <div className="notice-box">
-          <strong>Status boundary:</strong> Ongoing research in <em>Quantum Reservoir Computing</em> and{" "}
-          <em>Agentic Research Development Environments</em> (TAKO) represents active investigation and experimental
-          prototyping — not finalized peer-reviewed claims.
-        </div>
+        <p>I’m exploring efficient neural networks, quantum reservoir computing, and tools for reproducible research such as <Link href="/work/tako/">TAKO</Link>.</p>
       </section>
 
       <section className="section-block" aria-labelledby="publications-heading">
-        <h2 id="publications-heading">
-          Verified Publications ({peerReviewedCount} Peer-Reviewed · {preprintCount} Preprints)
-        </h2>
+        <h2 id="publications-heading">Publications and preprints</h2>
+        <p className="page-intro">Bibliographic records checked on <time dateTime={publicationVerificationDate}>December 14, 2026</time>. <a href={orcidRecord.href}>ORCID profile</a></p>
         <ul className="pub-list">
-          {publications.map((pub) => (
-            <li key={pub.url} className="pub-item">
+          {publications.map((publication) => (
+            <li key={publication.doi} className="pub-item">
               <div className="pub-meta">
-                <span className="badge">{pub.type}</span>
-                <span>{pub.year}</span>
-                <span>{pub.venue}</span>
-                {pub.doi && <code>DOI: {pub.doi}</code>}
+                <span className="badge">{publication.type}</span>
+                <time dateTime={publication.published}>{publicationDateLabel(publication)}</time>
+                <span>{publication.venue}</span>
+                <code>DOI: {publication.doi}</code>
               </div>
-              <div className="pub-title">
-                <a href={pub.url}>{pub.title}</a>
-              </div>
-              <div className="pub-authors">{pub.authors}</div>
-              {(pub.caseStudyHref || pub.repoUrl) && (
+              <div className="pub-title"><a href={publication.url}>{publication.title}</a></div>
+              <div className="pub-authors">{publication.authors}</div>
+              {(publication.caseStudyHref || publication.repoUrl) && (
                 <div className="card-links">
-                  {pub.caseStudyHref && <Link href={pub.caseStudyHref}>Case Study</Link>}
-                  {pub.repoUrl && <a href={pub.repoUrl}>Repository</a>}
+                  {publication.caseStudyHref && <Link href={publication.caseStudyHref}>Case Study</Link>}
+                  {publication.repoUrl && <ArtifactLink href={publication.repoUrl} type="repository">Repository</ArtifactLink>}
                 </div>
               )}
             </li>

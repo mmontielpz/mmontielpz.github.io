@@ -1,4 +1,5 @@
 import type { ResearchCaseStudy } from "./research-case-study";
+import { egenetPublication } from "./publications";
 
 // Presentation curated from .ai/evidence/research/EGENET.md, RESEARCH-EGENET-013.
 // No local manuscript/source inputs are published. Figures are native explanations.
@@ -9,7 +10,7 @@ export const egenet: ResearchCaseStudy = {
   year: "2026 · SN Computer Science",
   tags: ["Research", "Computer Vision", "Embedded AI"],
   artifacts: [
-    { type: "PAPER", label: "View Publication", url: "https://doi.org/10.1007/s42979-025-04634-6", status: "VERIFIED_PUBLIC", relationship: "PRIMARY" },
+    { type: "PAPER", label: "View Publication", url: egenetPublication.url, status: "VERIFIED_PUBLIC", relationship: "PRIMARY" },
     { type: "REPOSITORY", label: "View Code", url: "https://github.com/mmontielpz/egenet", status: "VERIFIED_PUBLIC", relationship: "COMPANION" },
     { type: "DATASET", label: "View LISAC Dataset", url: "https://www.kaggle.com/datasets/mmontiel/lisac-traffic-sign-classification-dataset", status: "VERIFIED_PUBLIC", relationship: "COMPANION" },
   ],
@@ -62,7 +63,7 @@ export const egenet: ResearchCaseStudy = {
     { value: "90 FPS", label: "Jetson Nano · model inference" },
   ],
   disclosure: "These benchmarks were not independently reproduced for Website V2. Exact inference batch size, warm-up procedure, precision mode and Jetson power/operating mode are unresolved. The supplied author manuscript is not confirmed identical to the publisher’s typeset version. Throughput describes model inference, not an end-to-end driving pipeline.",
-  secondaryResult: "The same manuscript reports 97.39% all-class LISAC test accuracy (Table 7). Its separate GTSRB comparison table reports 99.58%, while validation reports 99.57%; neither is the 99.26% test result shown above. Cross-paper comparisons use different conditions and include estimated FPS, so they do not establish blanket superiority.",
+  secondaryResult: "The published journal abstract reports 99.58% for GTSRB and 98.18% for LISAC. The supplied manuscript reports 97.39% all-class LISAC test accuracy in Table 7. Its separate GTSRB comparison table reports 99.58%, while validation reports 99.57%. The 99.26% headline here is the manuscript’s all-class GTSRB test result. Cross-paper comparisons use different conditions and include estimated FPS, so they do not establish blanket superiority.",
   limitations: [
     "Class imbalance and limited minority-class samples constrain interpretation; LISAC crop resolution and image quality vary.",
     "Embedded evaluation is limited to NVIDIA Jetson platforms. Real-world driving was not evaluated.",
