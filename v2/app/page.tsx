@@ -6,6 +6,8 @@ import JourneyTimeline from "../components/JourneyTimeline";
 import ProfileLink from "../components/ProfileLink";
 import ProfessionalPortrait from "../components/ProfessionalPortrait";
 import ProjectMark from "../components/ProjectMark";
+import FeaturedProject from "../components/physical-ai/FeaturedProject";
+import { physicalAiProject } from "../content/physical-ai";
 import { projects } from "../content/projects";
 import { priorityPublications, publicationDateLabel } from "../content/publications";
 import { site } from "../content/site";
@@ -18,28 +20,28 @@ export const metadata = pageMetadata({ title: site.specialization, description: 
 
 const expertise = [
   {
-    title: "Machine Learning & Computer Vision",
+    title: "Machine Learning",
     description: "Deep learning for image classification and semantic segmentation, with experiments that measure model accuracy and inference speed.",
     evidence: "Research on traffic-sign classification",
     href: "/research/egenet/",
   },
   {
-    title: "Generative & Agentic AI",
+    title: "Agentic Systems",
     description: "Open-source workflows for LLM coding agents, with scoped tasks, human review, and evaluation against tests and token use.",
     evidence: "Coding-agent evaluation workshop",
     href: "/writing/ai-coding-agents-token-optimization/",
   },
   {
-    title: "Software Engineering",
-    description: "Python development, reproducible experiments, and automated verification in open-source projects and teaching labs.",
-    evidence: "Machine learning fundamentals lab",
-    href: "/work/mle-fundamentals-lab/",
-  },
-  {
-    title: "Efficient Computing",
-    description: "Compact neural architectures and embedded GPU experiments that examine how design choices affect inference throughput.",
+    title: "Edge AI & Efficient Computer Vision",
+    description: "Compact deep learning models and embedded GPU experiments that measure the effect of compute constraints on inference.",
     evidence: "Segmentation on embedded GPUs",
     href: "/research/jetseg/",
+  },
+  {
+    title: "Physical AI & Robotics",
+    description: "Vision-guided manipulation, motion planning in simulation, and hands-on prototyping with an embedded controller.",
+    evidence: "Vision-guided robotics case study",
+    href: `/work/${physicalAiProject.slug}/`,
   },
 ] as const;
 
@@ -107,10 +109,11 @@ export default function HomePage() {
           <Link href="/work/">All projects <span aria-hidden="true">→</span></Link>
         </div>
         <div className={styles.work}>
+          <FeaturedProject placement="home" />
           {featuredProjects.map(({ slug, title, detail, project }) => {
             const caseStudy = project.caseStudyHref ?? `/work/${slug}/`;
             return (
-              <article key={slug}>
+              <article key={slug} className={styles.workCard}>
                 <p className={styles.meta}>{project.maturity}</p>
                 <h3 className={styles.projectTitle}><ProjectMark project={project} /><Link href={caseStudy}>{project.name}</Link></h3>
                 <p className={styles.workTitle}>{title}</p>

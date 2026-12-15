@@ -5,7 +5,7 @@ export const site = {
   specialization: "AI & Machine Learning Engineer",
   secondaryIdentity: "Researcher · Engineer · Open-Source Builder",
   summary:
-    "I study how vision models behave on constrained hardware and build AI tools that engineers can test and review.",
+    "I build applied AI systems, from efficient computer vision on edge hardware and Physical AI prototypes to tools for testing and reviewing agentic systems.",
   profiles: [
     { label: "GitHub", href: "https://github.com/mmontielpz", handle: "@mmontielpz" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/miguel-angel-lopez-montiel/", handle: "miguel-angel-lopez-montiel" },

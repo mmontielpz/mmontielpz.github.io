@@ -1,0 +1,49 @@
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: start;
+  gap: .6rem;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: .55rem .75rem;
+  width: 100%;
+  min-width: 0;
+}
+.identity {
+  display: grid;
+  justify-items: start;
+  gap: .24rem;
+  flex: 1;
+  min-width: 0;
+}
+.identity h3 { margin: 0; font-size: 1.06rem; overflow-wrap: anywhere; }
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: none;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--background));
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  min-height: 2.6rem;
+  max-width: min(100%, 8rem);
+}
+.brand img { display: block; max-width: 100%; max-height: 2.6rem; object-fit: contain; }
+.brand .lightMark { display: none; }
+:global([data-theme="light"]) .brand .lightMark { display: block; }
+:global([data-theme="light"]) .brand .darkMark { display: none; }
+.card p { margin: 0; color: var(--muted); font-size: .925rem; }
+.documentation { display: inline-flex; align-items: center; gap: .4rem; font-size: .8rem; }

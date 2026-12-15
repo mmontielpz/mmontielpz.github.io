@@ -1,3 +1,5 @@
+import { physicalAiProject } from "./physical-ai";
+
 export type ProjectMaturity =
   | "Experimental Alpha"
   | "Experimental Pre-Alpha"
@@ -5,13 +7,14 @@ export type ProjectMaturity =
   | "Stable CLI + Experimental RC"
   | "Peer-Reviewed Research"
   | "Research Preprint"
+  | "R&D Prototype"
   | "Educational Lab";
 
 export interface ProjectEntry {
   slug: string;
   name: string;
   tagline: string;
-  domain: "Agentic Systems" | "Developer & Device Tools" | "Efficient Computer Vision" | "Education & Applied ML";
+  domain: "Industry Engineering Project" | "Agentic Systems" | "Developer & Device Tools" | "Efficient Computer Vision" | "Education & Applied ML";
   maturity: ProjectMaturity;
   accent: string;
   featured: boolean;
@@ -22,6 +25,12 @@ export interface ProjectEntry {
   iconSrc?: string;
   lightIconSrc?: string;
   iconPixelated?: boolean;
+  industry?: {
+    organization: string;
+    year: number;
+    subtitle: string;
+    contributions: string[];
+  };
   problem: string;
   motivation: string;
   role: string;
@@ -32,6 +41,7 @@ export interface ProjectEntry {
 }
 
 export const projects: readonly ProjectEntry[] = [
+  physicalAiProject,
   {
     slug: "kuwaken",
     name: "KUWAKEN",
