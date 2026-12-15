@@ -84,13 +84,13 @@
 .entries h3 { font-size: 1.06rem; }
 
 .expertise p,
-.work article > p:not(.meta),
+.work .workCard > p:not(.meta),
 .entries li > p:not(.meta) { margin: .35rem 0 .65rem; color: var(--muted); }
 
 .expertise a,
 .links a { font-size: .875rem; }
 
-.work article {
+.work .workCard {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -100,11 +100,11 @@
   background: var(--surface);
 }
 
-.work h3 { margin: 0; font-size: 1.45rem; }
+.workCard h3 { margin: 0; font-size: 1.45rem; }
 .projectTitle { display: flex; align-items: center; gap: .55rem; min-height: 2rem; }
-.work h3 a { color: var(--foreground); }
-.work h3 a:hover { color: var(--accent); }
-.work article > .workTitle:not(.meta) { color: var(--foreground); font-weight: 600; }
+.workCard h3 a { color: var(--foreground); }
+.workCard h3 a:hover { color: var(--accent); }
+.work .workCard > .workTitle:not(.meta) { color: var(--foreground); font-weight: 600; }
 .work .links { margin-top: auto; padding-top: .4rem; }
 
 .meta { margin: 0 0 .35rem; color: var(--muted); font-size: .81rem; }

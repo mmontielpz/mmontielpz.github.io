@@ -2,6 +2,8 @@ import { pageMetadata } from "../metadata";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ArtifactLink from "../../components/ArtifactLink";
+import FeaturedProject from "../../components/physical-ai/FeaturedProject";
+import { physicalAiProject } from "../../content/physical-ai";
 import ProjectMark from "../../components/ProjectMark";
 import TechnologyMark from "../../components/TechnologyMark";
 import { technologyMarks } from "../../content/technology";
@@ -9,11 +11,12 @@ import { projects } from "../../content/projects";
 
 export const metadata = pageMetadata({
   title: "Work",
-  description: "Open-source software, agentic engineering tools, device connectivity, computer vision research, and educational labs.",
+  description: "Industry engineering projects in Physical AI, open-source software, agentic systems, computer vision research, and educational labs.",
   path: "/work/",
 });
 
 const domains = [
+  "Industry Engineering Project",
   "Agentic Systems",
   "Developer & Device Tools",
   "Efficient Computer Vision",
@@ -23,20 +26,22 @@ const domains = [
 export default function WorkPage() {
   return (
     <>
-      <p className="hero-eyebrow">Open-Source Software &amp; Engineering Systems</p>
+      <p className="hero-eyebrow">Industry, Open Source &amp; Research</p>
       <h1>Work</h1>
       <p className="page-intro">
-        Independent technology projects, research implementations, and educational labs organized by domain and
-        verified maturity. Every entry distinguishes demonstrated capabilities from experimental work.
+        Industry prototypes, open-source software, research implementations, and educational labs organized by domain and maturity.
       </p>
 
       {domains.map((domain) => {
         const items = projects.filter((p) => p.domain === domain);
+        const headingId = `domain-${domain.toLowerCase().replaceAll(/[^a-z]+/g, "-")}`;
         return (
-          <section key={domain} className="section-block" aria-labelledby={`domain-${domain}`}>
-            <h2 id={`domain-${domain}`}>{domain}</h2>
+          <section key={domain} className="section-block" aria-labelledby={headingId}>
+            <h2 id={headingId}>{domain}</h2>
             <div className="card-grid">
-              {items.map((project) => (
+              {items.map((project) => project.slug === physicalAiProject.slug ? (
+                <FeaturedProject key={project.slug} placement="work" />
+              ) : (
                 <article
                   key={project.slug}
                   className="card card-accent"
@@ -49,6 +54,7 @@ export default function WorkPage() {
                     </h3>
                   </div>
                   <span className="badge">{project.maturity}</span>
+                  {project.industry && <p>{project.role} · {project.industry.organization} · {project.industry.year}</p>}
                   <p>{project.tagline}</p>
                   <ul className="tag-list">
                     {project.technologies.slice(0, 4).map((technology) => {
@@ -58,6 +64,7 @@ export default function WorkPage() {
                   </ul>
                   <div className="card-links">
                     <Link href={`/work/${project.slug}/`}>Full Case Study</Link>
+                    {project.industry && <Link href={`/work/${project.slug}/#demonstration`}>Project demonstration</Link>}
                     {project.caseStudyHref && <Link href={project.caseStudyHref}>Dedicated Deep-Dive</Link>}
                     {project.websiteUrl && <a href={project.websiteUrl}>Website</a>}
                     {project.repoUrl && <ArtifactLink href={project.repoUrl} type="repository">GitHub</ArtifactLink>}

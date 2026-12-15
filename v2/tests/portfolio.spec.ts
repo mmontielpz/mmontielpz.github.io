@@ -22,7 +22,7 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await expect(page.getByRole("region", { name: "Selected work" })).toBeFocused();
 
   const work = main.getByRole("region", { name: "Selected work" });
-  await expect(work.getByRole("heading", { level: 3 })).toHaveText(["KUWAKEN", "JetSeg", "EGENet"]);
+  await expect(work.getByRole("heading", { level: 3 })).toHaveText(["Vision-Guided Pick and Place System", "KUWAKEN", "JetSeg", "EGENet"]);
   await expect(work.getByRole("link", { name: "Case study for KUWAKEN" })).toHaveAttribute("href", "/work/kuwaken/");
   await expect(work.getByRole("link", { name: "Case study for JetSeg" })).toHaveAttribute("href", "/research/jetseg/");
   await expect(work.getByRole("link", { name: "Case study for EGENet" })).toHaveAttribute("href", "/research/egenet/");

@@ -3,6 +3,8 @@ import { pageMetadata } from "../../metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArtifactLink from "../../../components/ArtifactLink";
+import CaseStudy from "../../../components/physical-ai/CaseStudy";
+import { physicalAiProject } from "../../../content/physical-ai";
 import ProjectMark from "../../../components/ProjectMark";
 import { getProjectBySlug, projects } from "../../../content/projects";
 
@@ -33,6 +35,7 @@ export default async function ProjectDetailPage({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) notFound();
+  if (slug === physicalAiProject.slug) return <CaseStudy project={physicalAiProject} />;
 
   return (
     <article className="prose">
@@ -75,12 +78,16 @@ export default async function ProjectDetailPage({
         ))}
       </ul>
 
-      <h2>Verified Results &amp; Limitations</h2>
-      <ul>
-        {project.resultsAndLimitations.map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-      </ul>
+      {project.resultsAndLimitations.length > 0 && (
+        <>
+          <h2>Verified Results &amp; Limitations</h2>
+          <ul>
+            {project.resultsAndLimitations.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </>
+      )}
     </article>
   );
 }

@@ -5,7 +5,7 @@ import { pageMetadata } from "../metadata";
 
 export const metadata = pageMetadata({
   title: "About",
-  description: "Miguel López on his Ph.D. research, applied AI engineering, open-source development, and current technical interests.",
+  description: "Miguel López on his Ph.D. research, applied AI engineering, Physical AI, and open-source agentic systems.",
   path: "/about/",
 });
 
@@ -24,8 +24,9 @@ export default function AboutPage() {
         alongside hardware constraints and to document the conditions behind each result.
       </p>
       <p>
-        I’m a {itjRole.role} at {itjRole.organization}. I lead a team and contribute alongside engineers to{" "}
-        <Link href="/experience/#applied-ai-heading">applied AI experiments and prototypes</Link>. In my independent work, I created{" "}
+        I’m a {itjRole.role} at {itjRole.organization}. At ITJ Labs, I led the project and assembled the robotic arm for a{" "}
+        <Link href="/work/vision-guided-pick-and-place/">vision-guided Physical AI prototype</Link> developed with the engineering team.
+        In my independent work, I created{" "}
         <Link href="/work/kuwaken/">KUWAKEN</Link> to make coding-agent changes easier to scope, test, and review.
       </p>
       <p>
