@@ -94,7 +94,7 @@ export const autonomoRecords = [
 ] as const;
 
 export const autonomoPublications = [
-  { date: "April 2019", dateTime: "2019-04", type: "Journal special issue", title: "Algoritmo de preprocesamiento de imágenes para señales de tránsito", detail: "M. López-Montiel, Y. Rubio, M. Sánchez, U. Orozco-Rosas. Revista Aristas: Investigación Básica y Aplicada 7(14), 101–106, ISSN 2007-9478. CI2T 2019." },
+  { date: "April 2019", dateTime: "2019-04", type: "Journal special issue", title: "Algoritmo de procesamiento de imágenes para señales de tránsito", detail: "M. López-Montiel, Y. Rubio, M. Sánchez, U. Orozco-Rosas. Revista Aristas: Investigación Básica y Aplicada 7(14), 101–106, ISSN 2007-9478. CI2T 2019." },
   { date: "August 2019", dateTime: "2019-08", type: "Conference paper", title: "Evaluation of algorithms for traffic sign detection", detail: "M. Lopez-Montiel, Y. Rubio, M. Sánchez, U. Orozco-Rosas. Proc. SPIE 11136, Optics and Photonics for Information Processing XIII. DOI 10.1117/12.2529709.", href: "https://doi.org/10.1117/12.2529709" },
   { date: "April 2020", dateTime: "2020-04", type: "Conference paper", title: "Detección de carril utilizando barrido de ventanas en imágenes", detail: "E. Alemán, M. López-Montiel, Y. Rubio, A. Esquivel Martínez. Accepted for oral presentation, CI2T 2020, Tijuana." },
 ] as const;

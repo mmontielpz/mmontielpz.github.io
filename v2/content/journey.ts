@@ -30,6 +30,7 @@ const degrees = education.map((entry): JourneyMilestone => ({
   order: entry.sortDate,
   title: entry.degree,
   context: entry.institution,
+  description: entry.description,
   evidence: entry.evidence,
 }));
 
@@ -74,7 +75,7 @@ const engineering: JourneyMilestone[] = [
     featured: true,
   },
   ...priorityPublications.slice(2).map((publication): JourneyMilestone => ({
-    id: `publication-${publication.doi.split("/").at(-1)}`,
+    id: `publication-${(publication.doi ?? publication.url).split("/").at(-1)}`,
     period: publicationDateLabel(publication),
     order: publication.published,
     title: publication.title,

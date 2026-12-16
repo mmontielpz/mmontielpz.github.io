@@ -1,4 +1,4 @@
-export type PublicationType = "Peer-reviewed journal" | "Conference paper" | "Book chapter" | "Preprint";
+export type PublicationType = "Peer-reviewed journal" | "Journal article" | "Conference paper" | "Book chapter" | "Preprint";
 
 export interface PublicationEntry {
   title: string;
@@ -7,14 +7,19 @@ export interface PublicationEntry {
   venue: string;
   published: string;
   issueYear?: number;
-  doi: string;
+  /** Absent for records without a DOI; give reference and url instead. */
+  doi?: string;
+  reference?: string;
   url: string;
   caseStudyHref?: string;
   repoUrl?: string;
 }
 
 // Publication dates prefer first online publication where the DOI record supplies it.
-export const publicationVerificationDate = "2026-12-14";
+export const publicationVerificationDate = "2026-12-15";
+
+// Read from the owner's public Google Scholar profile; refresh the date with the numbers.
+export const scholarMetrics = { retrieved: "December 15, 2026", citations: 158, hIndex: 6, i10Index: 4 } as const;
 
 export const publications: readonly PublicationEntry[] = [
   {
@@ -55,6 +60,33 @@ export const publications: readonly PublicationEntry[] = [
     caseStudyHref: "/research/egenet/",
     repoUrl: "https://github.com/mmontielpz/egenet",
     issueYear: 2026,
+  },
+  {
+    title: "Hybrid Quantum Convolutional Network for Spine Fracture Classification",
+    authors: "Daniel Alejandro Lopez, Oscar Montiel, Oscar Castillo, Miguel Lopez-Montiel",
+    type: "Book chapter",
+    venue: "Artificial Intelligence and Quantum Computing: Early Innovations. Volume 1",
+    published: "2025-10-01",
+    doi: "10.1007/978-3-031-85614-3_1",
+    url: "https://doi.org/10.1007/978-3-031-85614-3_1",
+  },
+  {
+    title: "RSNA 2024: Multi-view Quantum Deep Learning Model for Degenerative Lumbar Spine Classification",
+    authors: "Daniel Alejandro Lopez, Oscar Montiel, Oscar Castillo, Miguel Lopez",
+    type: "Book chapter",
+    venue: "Artificial Intelligence and Quantum Computing: Early Innovations. Volume 1",
+    published: "2025-10-01",
+    doi: "10.1007/978-3-031-85614-3_2",
+    url: "https://doi.org/10.1007/978-3-031-85614-3_2",
+  },
+  {
+    title: "Glioma Segmentation in T1-Weighted MRI Images Using Deep Learning",
+    authors: "Fernando Morquecho Lara, Oscar Montiel, Miguel López Montiel, Moisés Sánchez Adame",
+    type: "Book chapter",
+    venue: "Artificial Intelligence and Quantum Computing: Early Innovations. Volume 1",
+    published: "2025-10-01",
+    doi: "10.1007/978-3-031-85614-3_4",
+    url: "https://doi.org/10.1007/978-3-031-85614-3_4",
   },
   {
     title: "Benchmarking ML, DL, and Transformer Models for Document Classification",
@@ -175,6 +207,15 @@ export const publications: readonly PublicationEntry[] = [
     doi: "10.1007/978-3-030-58728-4_5",
     url: "https://doi.org/10.1007/978-3-030-58728-4_5",
     issueYear: 2021,
+  },
+  {
+    title: "Algoritmo de procesamiento de imágenes para señales de tránsito",
+    authors: "Miguel López Montiel, Yoshio Rubio, Moisés Sánchez-Adame, Ulises Orozco Rosas",
+    type: "Journal article",
+    venue: "Revista Aristas: Investigación Básica y Aplicada 7(14), 101–106",
+    published: "2019",
+    reference: "ISSN 2007-9478",
+    url: "https://repositorio.cetys.mx/handle/60000/581",
   },
   {
     title: "Evaluation of algorithms for traffic sign detection",

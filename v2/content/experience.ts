@@ -20,9 +20,9 @@ export const itjRole = {
   id: "career-heading",
   start: "2024-04-15",
   period: "April 15, 2024 – Present",
-  role: "Data Science Manager",
+  role: "AI Engineering Manager",
   organization: "ITJ Solutions",
-  summary: "I lead a data science engineering team and contribute alongside other engineers to applied AI projects, from early experiments through technical review.",
+  summary: "I lead an engineering team and work hands-on in AI engineering, applied research, and solution architecture, from early experiments through technical review.",
   evidence: [orcidRecord, { label: "Applied AI focus areas", href: "/experience/#applied-ai-heading" }],
   featured: true,
 } satisfies ExperienceEntry;
@@ -73,6 +73,7 @@ export interface EducationEntry {
   period: string;
   degree: string;
   institution: string;
+  description?: string;
   evidence: readonly EvidenceLink[];
 }
 
@@ -99,6 +100,7 @@ export const education: readonly EducationEntry[] = [
     period: "2020 – 2023",
     degree: "Doctorate in Digital Systems (Ph.D.)",
     institution: "CITEDI-IPN",
+    description: "Thesis advisors: Dr. Moisés Sánchez Adame and Dr. Ulises Orozco Rosas.",
     evidence: [orcidRecord],
   },
   {
@@ -129,8 +131,7 @@ export const technicalExperience = [
 
 export const academicService = [
   "Peer reviewer for Neural Computing and Applications and Cybernetics and Systems (2024)",
-  "Graduate thesis supervision and external research collaboration",
-  "M.Sc. and Ph.D. examination committee participation",
+  "External research collaboration",
   "University teaching and technical workshops",
 ] as const;
 
