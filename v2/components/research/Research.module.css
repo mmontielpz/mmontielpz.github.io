@@ -1,4 +1,6 @@
 .wide { grid-column: 1 / -1; min-width: 0; }
+h1.longTitle { max-width: 18ch; font-size: clamp(2rem, 3.8vw, 3.3rem); }
+
 .gallery {
   grid-column: 1 / -1;
   display: grid;
@@ -15,7 +17,8 @@
 .image { max-height: 34rem; object-fit: contain; }
 .video { background: #000; }
 
-.timeline { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--border); }
+.timeline, .records { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+.timeline { border-left: 2px solid var(--border); }
 .timeline li { position: relative; padding: 0 0 .9rem 1.4rem; }
 .timeline li::before {
   content: "";
@@ -30,7 +33,31 @@
 .timeline h3 { margin: 0; font-size: 1.06rem; }
 .timeline p { margin: .2rem 0 .45rem; color: var(--muted); max-width: 70ch; }
 
-p.date { margin: 0; color: var(--muted); font-size: .8rem; font-weight: 600; }
+.records { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.records li {
+  min-width: 0;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  border-radius: 8px;
+}
+.records h3 { margin: .15rem 0 .4rem; font-size: 1rem; }
+.records p { margin: 0; color: var(--muted); font-size: .9rem; }
+.records a { display: inline-flex; align-items: center; gap: .3rem; margin-top: .4rem; font-size: .8rem; }
+p.date, .records p.date { margin: 0; color: var(--muted); font-size: .8rem; font-weight: 600; }
+
+.scopes > li {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.scopes h3, .scopes p { margin: 0; }
+.scopes p { color: var(--muted); font-size: .925rem; }
 
 .tableWrap { grid-column: 1 / -1; min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .tableWrap table { width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -56,3 +83,53 @@ p.date { margin: 0; color: var(--muted); font-size: .8rem; font-weight: 600; }
 
 .tableWrap .graph td { white-space: normal; overflow-wrap: anywhere; }
 .graph tbody th { overflow-wrap: anywhere; }
+.records code { overflow-wrap: anywhere; font-size: .95rem; }
+.timeline p.links { display: flex; flex-wrap: wrap; gap: 1rem; margin: .45rem 0 0; font-size: .85rem; }
+
+.tech { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.tech li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-content: start; column-gap: .75rem; padding: .85rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.tech h3 { margin: 0; font-size: 1rem; }
+.tech p { margin: 0; color: var(--muted); font-size: .85rem; }
+.techMark { grid-row: span 2; align-self: center; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; color: var(--accent); border: 1px solid var(--border); border-radius: 6px; }
+.architectures { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1rem; }
+.architectures p { margin: 0; color: var(--muted); font-size: .85rem; }
+.architectures ul { margin: 0; }
+
+.bench { padding: 1rem; }
+.bench p, .bench ul, .bench dl, .bench dd { margin: 0; padding: 0; list-style: none; }
+.benchTitle { font-weight: 700; margin-bottom: .75rem !important; }
+.devices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.devices > li { padding: .75rem .6rem; border: 1px solid var(--border); border-radius: 8px; color: var(--accent); }
+.device { display: flex; flex-direction: column; margin: .35rem 0 .6rem !important; color: var(--foreground); }
+.device strong { font-size: 1.15rem; }
+.device span { font-size: .7rem; color: var(--muted); }
+.devices dl div + div { margin-top: .45rem; }
+.devices dt { font-size: .7rem; color: var(--muted); }
+.devices dd { color: var(--foreground); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.devices dd span { font-size: .7rem; font-weight: 500; color: var(--muted); }
+.speedups { margin-top: .75rem; padding: .7rem .75rem; border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.speedups p { font-size: .75rem; color: var(--muted); }
+.speedups ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.speedups strong { font-size: 1.9rem; letter-spacing: -.02em; color: var(--foreground); }
+.speedups span { font-size: .75rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .devices { grid-template-columns: minmax(0, 1fr); }
+}
+.techCredits { margin: .75rem 0 0; font-size: .75rem; color: var(--muted); }
+.track i.s2 { bottom: -10px; }
+.bench .devices svg { width: 30px; height: 30px; background: none; }
+.plots { grid-column: 1 / -1; }
+.plots summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
+.plots ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); margin-top: .75rem; }
+.detectionCards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.detectionCards li { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.detectionCards li > img { display: block; width: 100%; height: auto; }
+.detectionCards li > div { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: .75rem; align-items: center; padding: .75rem; }
+.detectionCards div img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.detectionCards p { margin: 0; font-size: .85rem; }
+.detectionNote { grid-column: 1 / -1; margin: .75rem 0 0; font-size: .8rem; color: var(--muted); }
+.datasets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.datasets li { padding: .85rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.datasets h3, .datasets p { margin: 0 0 .35rem; }
+.datasets h3 { font-size: 1rem; }
+.datasets p { font-size: .85rem; color: var(--muted); }

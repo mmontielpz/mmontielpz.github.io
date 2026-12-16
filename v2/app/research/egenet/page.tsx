@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "../../metadata";
 import ResearchCaseStudy from "../../../components/ResearchCaseStudy";
 import { ImplementationIdentity, PublicationIdentity, ExperimentalSetupHeading, ResearchRecord, TrafficSignDomain, ArchitectureVisual, ADDSCVisual, ThroughputVisual, PipelineVisual, EvidenceVisual } from "../../../components/egenet/ResearchVisuals";
@@ -11,7 +12,7 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <ResearchCaseStudy study={egenet} visuals={{
+  return <><ResearchCaseStudy study={egenet} visuals={{
     publication: <PublicationIdentity />,
     implementation: <ImplementationIdentity />,
     experimentalSetupHeading: <ExperimentalSetupHeading />,
@@ -23,5 +24,7 @@ export default function Page() {
     throughput: <ThroughputVisual />,
     pipeline: <PipelineVisual />,
     evidence: <EvidenceVisual />,
-  }} />;
+  }} />
+    <p className="page-intro">EGENet originated in the <Link href="/research/traffic-sign-detection/">doctoral research on efficient traffic-sign detection</Link>; the journal article followed in December 2025.</p>
+  </>;
 }

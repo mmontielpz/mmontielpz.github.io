@@ -45,7 +45,7 @@ export const experience: readonly ExperienceEntry[] = [
     role: "Graduate Researcher",
     organization: "CITEDI-IPN",
     summary: "Collaborated on embedded computer vision research, including traffic-sign detection and efficient semantic segmentation for GPU-constrained hardware.",
-    evidence: [{ label: "Traffic-sign detection paper", href: publicationByDoi("10.1109/ACCESS.2021.3097969").url }, { label: "JetSeg case study", href: "/research/jetseg/" }],
+    evidence: [{ label: "Doctoral research case study", href: "/research/traffic-sign-detection/" }, { label: "Traffic-sign detection paper", href: publicationByDoi("10.1109/ACCESS.2021.3097969").url }, { label: "JetSeg case study", href: "/research/jetseg/" }],
   },
   {
     id: "citedi-internship",

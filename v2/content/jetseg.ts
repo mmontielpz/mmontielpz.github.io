@@ -28,8 +28,8 @@ export const jetseg: ResearchCaseStudy = {
     { name: "JetBlock", detail: "Groups convolution, attention and residual processing within the encoder." },
     { name: "JetLoss", detail: "Training objective combining precision, recall and background-IoU terms." },
   ],
-  role: "I contributed the core technical development, implementation, experimentation and analysis. The preprint credits me and collaborators with idea and project development.",
-  roleBoundary: "Technical role is owner-confirmed. The paper corroborates collective project development, and repository history links my account to the code publication. This does not establish sole ownership. I did not write the manuscript or perform its final review.",
+  role: "Core technical development, implementation, experimentation, and analysis. The preprint credits Miguel López and collaborators with idea and project development.",
+  roleBoundary: "Technical role confirmed by the author. The paper records collective project development, and repository history links the code publication to the author’s account. Manuscript writing and final review are not part of this contribution.",
   context: [
     { label: "Dataset", value: "CamVid road scenes" },
     { label: "Reported input", value: "512 × 512" },

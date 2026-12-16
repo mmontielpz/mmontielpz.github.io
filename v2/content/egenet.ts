@@ -40,8 +40,8 @@ export const egenet: ResearchCaseStudy = {
     { name: "EBlock", detail: "Nonresidual feature-extraction block used in the proposed network." },
     { name: "Variants", detail: "Tiny, Small, Medium and Large use different input sizes and model configurations. Results below refer to Medium." },
   ],
-  role: "I am the first author of the paper. My account of the work is that I carried out the primary technical and research contribution.",
-  roleBoundary: "First authorship is documented by the publication. Broad technical ownership is owner-confirmed and self-reported; the paper describes collective work without assigning each technical task to an individual. This does not establish sole invention, implementation or experimental responsibility.",
+  role: "First author. Primary technical and research contribution to the study, as reported by the author.",
+  roleBoundary: "The publication documents first authorship and presents the work collectively. The account of individual technical responsibility is self-reported.",
   context: [
     { label: "Dataset", value: "GTSRB · traffic-sign classification; LISAC · classification adaptation of LISA" },
     { label: "Reported input", value: "EGENet Medium · 224 × 224 RGB" },

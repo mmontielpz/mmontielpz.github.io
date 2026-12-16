@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/work/",
     "/research/",
+    "/research/traffic-sign-detection/",
     "/research/egenet/",
     "/research/jetseg/",
     "/experience/",

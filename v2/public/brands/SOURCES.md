@@ -41,3 +41,13 @@ See [third-party license notices](THIRD-PARTY-LICENSES.txt). The Git logo is a m
 No ROS, Gazebo, Ubuntu, Linux, OpenCV, Arduino or ODROID artwork was added: Ubuntu requires written
 permission, Arduino restricts logo use, and no usable reuse policy could be read for the others.
 Those technologies use neutral icons.
+
+## Doctoral research page — 2026-12-15
+
+| Local asset | Source and usage |
+| --- | --- |
+| `tensorflow.svg` | Full-color icon from the official [TensorFlow brand assets](https://www.tensorflow.org/extras/tensorflow-brand-assets.zip), unaltered. Used only to refer to the software, with the attribution statement from the [brand guidelines](https://www.tensorflow.org/extras/tensorflow_brand_guidelines.pdf). |
+| `tux.svg` | [Wikimedia Commons Tux.svg](https://commons.wikimedia.org/wiki/File:Tux.svg), unaltered. Attribution license: Larry Ewing (lewing@isc.tamu.edu) and The GIMP; vector by Simon Budig and Garrett LeSage. |
+
+PyTorch (website use requires checking in), NVIDIA (written authorization) and Cloud TPU
+(no published permission) use neutral icons on this page.

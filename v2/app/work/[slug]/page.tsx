@@ -7,6 +7,7 @@ import CaseStudy from "../../../components/physical-ai/CaseStudy";
 import { physicalAiProject } from "../../../content/physical-ai";
 import AutonomoCaseStudy from "../../../components/research/AutonomoCaseStudy";
 import { autonomoMini } from "../../../content/autonomo-mini";
+import { trafficSignResearch } from "../../../content/traffic-sign-research";
 import ProjectMark from "../../../components/ProjectMark";
 import { getProjectBySlug, projects } from "../../../content/projects";
 
@@ -58,6 +59,10 @@ export default async function ProjectDetailPage({
         {project.paperUrl && <ArtifactLink href={project.paperUrl} type="publication">{project.slug === "jetseg" ? "Preprint" : "Publication"}</ArtifactLink>}
         {project.caseStudyHref && <Link href={project.caseStudyHref}>Dedicated Deep-Dive →</Link>}
       </div>
+
+      {project.domain === "Efficient Computer Vision" && (
+        <p>Related doctoral research: <Link href={trafficSignResearch.path}>{trafficSignResearch.name}</Link>.</p>
+      )}
 
       <h2>Problem &amp; Motivation</h2>
       <p>{project.problem}</p>
