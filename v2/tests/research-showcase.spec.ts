@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 const origin = "https://mmontielpz.github.io";
 const autonomo = { path: "/work/autonomo-mini/", name: "autoNOMO Mini" };
+const doctoral = { path: "/research/traffic-sign-detection/", name: "Efficient Deep Learning for Traffic Sign Detection" };
 const logos = ["/brands/cplusplus.svg", "/brands/python.svg"];
 
 // The only research media a build may contain is what research-media.ts declares as cleared.
@@ -17,11 +18,11 @@ test("home, Work, Research, About and Experience link to the autoNOMO case study
   const trajectory = main.getByRole("list", { name: "Research and engineering trajectory" });
   await expect(trajectory.getByRole("listitem")).toHaveCount(3);
   await expect(trajectory.getByRole("link").nth(0)).toHaveAttribute("href", autonomo.path);
-  await expect(trajectory.getByRole("link").nth(1)).toHaveAttribute("href", "/research/");
+  await expect(trajectory.getByRole("link").nth(1)).toHaveAttribute("href", doctoral.path);
 
   await page.goto("/work/");
-  const group = main.getByRole("region", { name: "Institutional Research" });
-  await expect(group.getByRole("heading", { level: 3 })).toHaveText([autonomo.name]);
+  const group = main.getByRole("region", { name: "Institutional & Doctoral Research" });
+  await expect(group.getByRole("heading", { level: 3 })).toHaveText([autonomo.name, doctoral.name]);
   await expect(group.getByRole("link", { name: autonomo.name, exact: true })).toHaveAttribute("href", autonomo.path);
 
   for (const path of ["/research/", "/about/", "/experience/"]) {
@@ -33,7 +34,7 @@ test("home, Work, Research, About and Experience link to the autoNOMO case study
 
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain(`<loc>${origin}${autonomo.path}</loc>`);
-  expect(sitemap).not.toContain("traffic-sign-detection");
+  expect(sitemap).toContain(`<loc>${origin}${doctoral.path}</loc>`);
 });
 
 test("autoNOMO has metadata, working anchors, images and no overflow in both themes", async ({ page }) => {
@@ -91,7 +92,7 @@ test("autoNOMO separates individual, team and coauthored work", async ({ page })
   await expect(evolution).toContainText("Classification");
   await expect(evolution).toContainText("Semantic segmentation");
   await expect(evolution).toContainText("Journal article published December 2025, after the doctorate");
-  for (const href of ["/research/egenet/", "/research/jetseg/", "https://doi.org/10.1109/ACCESS.2021.3097969", "https://doi.org/10.1007/s42979-025-04634-6"]) {
+  for (const href of [doctoral.path, "/research/egenet/", "/research/jetseg/", "https://doi.org/10.1109/ACCESS.2021.3097969", "https://doi.org/10.1007/s42979-025-04634-6"]) {
     await expect(evolution.locator(`a[href="${href}"]`)).toHaveCount(1);
   }
   await expect(main.getByRole("link", { name: "AutoModelCar platform documentation" }))
@@ -128,7 +129,43 @@ test("autoNOMO detail is disclosed on demand with the keyboard", async ({ page }
   }
 });
 
-test("the static export contains no private, uncleared or unreleased content", async ({}, info) => {
+test("doctoral research keeps tasks, dates, publications and published results distinct", async ({ page }) => {
+  await page.goto(doctoral.path);
+  await expect(page.getByRole("list", { name: "Technologies used" }).getByRole("heading")).toHaveText(["NVIDIA Jetson", "TensorFlow", "PyTorch", "Python", "Cloud TPU", "Linux"]);
+  await expect(page.getByRole("list", { name: "Model architectures" }).getByRole("listitem")).toHaveCount(5);
+  await expect(page.getByRole("figure", { name: "Inference latency by hardware" })).toContainText("MobileNet 4.38 ms · ResNet50 6.25 ms");
+  const main = page.getByRole("main");
+  const scopes = main.getByRole("list", { name: "Research tasks" });
+  await expect(scopes.getByRole("heading")).toHaveText(["Detection", "Classification", "Semantic segmentation"]);
+  await expect(scopes.getByRole("link", { name: "EGENet project" })).toHaveAttribute("href", "/research/egenet/");
+  await expect(scopes.getByRole("link", { name: "JetSeg project" })).toHaveAttribute("href", "/research/jetseg/");
+
+  const table = main.getByRole("region", { name: "Published detector results" });
+  await table.focus();
+  await expect(table).toBeFocused();
+  await expect(table.getByRole("row", { name: /mAP at IoU 0.5/ })).toContainText("88.31%87.30%");
+  await expect(table.getByRole("row", { name: /Power, Jetson/ })).toContainText("2.38 W2.44 W");
+
+  const figures = main.getByRole("list", { name: "Published figures" });
+  await expect(figures.getByRole("img")).toHaveCount(3);
+  await expect(figures.getByText("CC BY 4.0")).toHaveCount(3);
+  const open = figures.getByRole("link", { name: /Open full size/ }).first();
+  await open.focus();
+  await expect(open).toBeFocused();
+
+  await expect(main.getByRole("list", { name: "Doctoral research milestones" })).toContainText("July 24, 2023");
+  const publications = main.getByRole("region", { name: "Publications" });
+  await expect(publications.getByRole("listitem")).toHaveCount(4);
+  for (const doi of ["10.1109/ACCESS.2021.3097969", "10.1007/978-3-030-58728-4_5", "10.48550/arXiv.2305.11419", "10.1007/s42979-025-04634-6"]) {
+    await expect(publications).toContainText(doi);
+  }
+  for (const path of ["/research/egenet/", "/research/jetseg/", "/work/egenet/", "/work/jetseg/"]) {
+    await page.goto(path);
+    await expect(main.locator(`a[href="${doctoral.path}"]`)).toHaveCount(1);
+  }
+});
+
+test("the static export contains no private or uncleared content", async ({}, info) => {
   test.skip(info.project.name !== "desktop", "Filesystem audit runs once.");
   const walk = (directory: string): string[] => readdirSync(directory).flatMap((entry) => {
     const path = join(directory, entry);
@@ -138,5 +175,5 @@ test("the static export contains no private, uncleared or unreleased content", a
   const restricted = files.filter((file) => /private|\.(mp4|pdf|zip|pptx|avi)$|projects\/autonomo-mini\//i.test(file));
   expect(restricted.filter((file) => !cleared.includes(file.slice("out".length)))).toEqual([]);
   const text = files.filter((file) => /\.(html|js|txt|xml|json)$/.test(file)).map((file) => readFileSync(file, "utf8")).join("\n");
-  expect(text).not.toMatch(/private-preview|private-review|OWNER_REVIEW|SOURCE_INDEX|drive\.google\.com|HOLD\]|traffic-sign-detection\/(?!dataset)/);
+  expect(text).not.toMatch(/private-preview|private-review|OWNER_REVIEW|SOURCE_INDEX|drive\.google\.com|HOLD\]/);
 });

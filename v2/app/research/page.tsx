@@ -50,7 +50,7 @@ export default function ResearchPage() {
       <p className="hero-eyebrow">Publications, preprints &amp; research artifacts</p>
       <h1>Research</h1>
       <p className="page-intro">
-        I study how computer vision models perform when hardware is limited. My work spans traffic-sign detection and classification,
+        Computer vision under hardware constraints: traffic-sign detection and classification,
         efficient semantic segmentation, and collaborative research on industrial welding inspection.
       </p>
 
@@ -75,7 +75,8 @@ export default function ResearchPage() {
       <section className="section-block" aria-labelledby="trajectory-heading">
         <h2 id="trajectory-heading">Autonomous systems research</h2>
         <div className="card-grid">
-          <ResearchFeature />
+          <ResearchFeature project="doctoral" />
+          <ResearchFeature project="autonomo" />
         </div>
       </section>
 
@@ -88,14 +89,14 @@ export default function ResearchPage() {
         </ul>
         <h3>Embedded and industrial computer vision</h3>
         <p>
-          The traffic-sign detection study evaluated models across hardware platforms. In industrial vision, I co-authored a study comparing
+          The traffic-sign detection study evaluated models across hardware platforms. In industrial vision, a coauthored study compared
           vision transformers for classifying welding defects.
         </p>
       </section>
 
       <section className="section-block prose" aria-labelledby="directions-heading">
         <h2 id="directions-heading">Ongoing Research Directions</h2>
-        <p>I’m exploring efficient neural networks, quantum reservoir computing, and tools for reproducible research such as <Link href="/work/tako/">TAKO</Link>.</p>
+        <p>Current directions: efficient neural networks, quantum reservoir computing, and tools for reproducible research such as <Link href="/work/tako/">TAKO</Link>.</p>
       </section>
 
       <section className="section-block" aria-labelledby="publications-heading">

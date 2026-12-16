@@ -1,6 +1,6 @@
 import { pageMetadata } from "../metadata";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import ArtifactLink from "../../components/ArtifactLink";
 import FeaturedProject from "../../components/physical-ai/FeaturedProject";
 import { physicalAiProject } from "../../content/physical-ai";
@@ -13,13 +13,13 @@ import { projects } from "../../content/projects";
 
 export const metadata = pageMetadata({
   title: "Work",
-  description: "Physical AI industry work, institutional research in autonomous systems, open-source agentic tools, computer vision, and educational labs.",
+  description: "Physical AI industry work, institutional and doctoral research in autonomous systems, open-source agentic tools, computer vision, and educational labs.",
   path: "/work/",
 });
 
 const domains = [
   "Industry Engineering Project",
-  "Institutional Research",
+  "Institutional & Doctoral Research",
   "Agentic Systems",
   "Developer & Device Tools",
   "Efficient Computer Vision",
@@ -45,7 +45,10 @@ export default function WorkPage() {
               {items.map((project) => project.slug === physicalAiProject.slug ? (
                 <FeaturedProject key={project.slug} placement="work" />
               ) : project.slug === autonomoMini.slug ? (
-                <ResearchFeature key={project.slug} />
+                <Fragment key={project.slug}>
+                  <ResearchFeature project="autonomo" />
+                  <ResearchFeature project="doctoral" />
+                </Fragment>
               ) : (
                 <article
                   key={project.slug}

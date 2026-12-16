@@ -86,7 +86,7 @@ export default function ResearchCaseStudy({ study, visuals = {} }: { study: Case
 
     <section className={styles.section} aria-labelledby="role-heading">
       <p className={styles.number} aria-hidden="true">03 / CONTRIBUTION</p>
-      <div><h2 id="role-heading">My technical contribution</h2><p>{study.role}</p><p className={styles.note}>{study.roleBoundary}</p></div>
+      <div><h2 id="role-heading">Technical contribution</h2><p>{study.role}</p><p className={styles.note}>{study.roleBoundary}</p></div>
     </section>
 
     <section className={styles.section} aria-labelledby="evaluation-heading">

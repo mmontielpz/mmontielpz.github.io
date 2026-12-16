@@ -12,7 +12,7 @@ export default function ResearchEvolution() {
       task: "Detection · 2020–2023",
       title: "Traffic-sign detection",
       detail: "Doctoral research, a separate program from the vehicle work, on detectors under embedded hardware limits.",
-      links: [{ href: access.url, label: `${access.venue}, 2021` }, { href: chapter.url, label: "Springer chapter, 2020" }],
+      links: [{ href: "/research/traffic-sign-detection/", label: "Doctoral case study" }, { href: access.url, label: `${access.venue}, 2021` }, { href: chapter.url, label: "Springer chapter, 2020" }],
     },
     {
       task: "Classification",

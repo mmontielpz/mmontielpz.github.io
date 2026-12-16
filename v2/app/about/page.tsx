@@ -17,7 +17,8 @@ export default function AboutPage() {
       <p className="page-intro">
         I’m Miguel López, an AI and machine learning engineer with a Ph.D. in Digital Systems from CITEDI-IPN.
         I started in <Link href="/research/#autonomous-systems">autonomous vehicle perception and robotics</Link>, where working with limited compute shaped the questions I ask about vision models.
-        That path includes the <Link href="/work/autonomo-mini/">autoNOMO Mini institutional research</Link> (2017–2020).
+        That path runs from the <Link href="/work/autonomo-mini/">autoNOMO Mini institutional research</Link> (2017–2020) to my{" "}
+        <Link href="/research/traffic-sign-detection/">doctoral work on efficient traffic-sign detection</Link> (2020–2023).
       </p>
       <p>
         I worked with collaborators on <Link href="/research/jetseg/">JetSeg</Link> for semantic segmentation and{" "}

@@ -16,7 +16,7 @@ export interface ProjectEntry {
   slug: string;
   name: string;
   tagline: string;
-  domain: "Industry Engineering Project" | "Institutional Research" | "Agentic Systems" | "Developer & Device Tools" | "Efficient Computer Vision" | "Education & Applied ML";
+  domain: "Industry Engineering Project" | "Institutional & Doctoral Research" | "Agentic Systems" | "Developer & Device Tools" | "Efficient Computer Vision" | "Education & Applied ML";
   maturity: ProjectMaturity;
   accent: string;
   featured: boolean;
@@ -48,7 +48,7 @@ export const projects: readonly ProjectEntry[] = [
     slug: autonomoMini.slug,
     name: autonomoMini.name,
     tagline: autonomoMini.tagline,
-    domain: "Institutional Research",
+    domain: "Institutional & Doctoral Research",
     maturity: "Institutional R&D",
     accent: "#85cddb",
     featured: true,
@@ -188,7 +188,7 @@ export const projects: readonly ProjectEntry[] = [
       "High-accuracy traffic sign classifiers often exceed latency and memory budgets on low-power embedded GPUs used in edge perception.",
     motivation:
       "Design and evaluate a compact CNN architecture tailored for real-time inference on embedded Jetson-class hardware.",
-    role: "First author of the collaborative study. My primary technical and research contribution is self-reported; the publication describes the authors’ work collectively.",
+    role: "First author of the collaborative study. Primary technical and research contribution (self-reported); the publication presents the work collectively.",
     architecture:
       "Compact PyTorch classifier using Efficient Blocks and asymmetric dilated separable convolutions. The manuscript reports classification results and separate model-inference measurements on Jetson devices.",
     technologies: ["Python", "PyTorch", "NVIDIA Jetson", "Computer Vision"],
@@ -216,7 +216,7 @@ export const projects: readonly ProjectEntry[] = [
       "Dense pixel-level semantic segmentation models typically trade away real-time frame rates on low-power embedded GPUs.",
     motivation:
       "Explore an efficient encoder-decoder architecture balancing segmentation accuracy and embedded inference throughput.",
-    role: "First author. I contributed to technical development, the PyTorch implementation, experimentation, and analysis with collaborators.",
+    role: "First author. Technical development, PyTorch implementation, experimentation, and analysis with collaborators.",
     architecture:
       "JetNet encoder and RegSeg-derived decoder implemented in PyTorch. The preprint reports experiments on CamVid and evaluation on workstation and Jetson GPUs.",
     technologies: ["Python", "PyTorch", "Semantic Segmentation", "Embedded GPU"],
