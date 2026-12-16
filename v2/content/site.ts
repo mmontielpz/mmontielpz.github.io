@@ -26,9 +26,12 @@ export const site = {
     { label: "Work", href: "/work/" },
     { label: "Research", href: "/research/" },
     { label: "Experience", href: "/experience/" },
-    { label: "Learn", href: "/learn/" },
     { label: "Writing", href: "/writing/" },
-    { label: "Services", href: "/services/" },
     { label: "About", href: "/about/" },
+  ],
+  secondaryNavigation: [
+    { label: "Learn", href: "/learn/" },
+    { label: "Services", href: "/services/" },
+    { label: "Contact & profiles", href: "/contact/" },
   ],
 } as const;

@@ -32,7 +32,7 @@ test("shared shell, navigation, and theme toggle resolve cleanly", async ({ page
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
   for (const route of navRoutes) {
-    await page.locator(`nav a[href="${route}"]`).click();
+    await page.locator(`nav a[href="${route}"]`).first().click();
     await expect.poll(() => new URL(page.url()).pathname).toBe(route);
     await expect(page.locator("h1")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();

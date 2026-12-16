@@ -12,7 +12,7 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await expect(main.getByText(identity, { exact: true })).toBeVisible();
   await expect(main.getByRole("link", { name: "Google Scholar" })).toHaveAttribute("href", /citations\?user=ejQAKasAAAAJ$/);
   await expect(main.getByRole("heading", { level: 2 })).toHaveText([
-    "Technical expertise", "Selected work", "Technology stack", "Research & publications",
+    "Selected work", "Technical expertise", "Technology stack", "Research & publications",
     "Professional experience", "Technical writing", "Contact",
   ]);
   const selected = main.getByRole("link", { name: "Selected work", exact: true });
@@ -59,16 +59,16 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await expect(compactJourney.locator(":scope > li")).toHaveCount(4);
   await main.getByRole("link", { name: "Full professional journey" }).click();
   await expect(page).toHaveURL(/\/experience\/$/);
-  const timeline = main.getByRole("list", { name: "Career milestones", exact: true });
-  await expect(timeline.getByRole("heading", { name: "Computer Engineer (B.Eng.)" })).toBeVisible();
+  const timeline = main.getByRole("region", { name: "Professional roles" }).or(main.getByRole("region", { name: "Education" }));
+  await expect(main.getByRole("list", { name: "Education" }).getByRole("heading", { name: "Computer Engineer (B.Eng.)" })).toBeVisible();
   await expect(timeline.getByRole("heading", { name: "AI Engineering Manager", exact: true })).toBeVisible();
-  await expect(timeline.locator("#career-heading")).toContainText("April 15, 2024");
+  await expect(main.locator("#career-heading")).toContainText("April 15, 2024");
   await expect(timeline.getByRole("heading", { name: "Graduate Researcher", exact: true })).toBeVisible();
-  await expect(timeline.getByRole("heading", { name: "Diploma in Cybersecurity" })).toBeVisible();
+  await expect(main.getByRole("list", { name: "Education" }).getByRole("heading", { name: "Diploma in Cybersecurity" })).toBeVisible();
   const employer = main.getByRole("region", { name: "Applied AI at ITJ Solutions" });
   await expect(employer.locator("h2 ~ *")).toHaveText("Technical leadership and collaborative engineering across enterprise generative AI, document intelligence, predictive analytics, and agentic AI systems.");
   await expect(main.getByRole("region", { name: "Collaborative technical experience" })).toContainText("AWS Bedrock, EC2, S3, Lambda, ECS/EKS");
-  await expect(timeline.locator("#talks").getByRole("link", { name: "Workshop overview" })).toHaveAttribute("href", "/writing/ai-coding-agents-token-optimization/");
+  await expect(main.getByRole("list", { name: "Research milestones" }).locator("#talks").getByRole("link", { name: "Workshop overview" })).toHaveAttribute("href", "/writing/ai-coding-agents-token-optimization/");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
 
@@ -81,12 +81,12 @@ test("dark panels keep light text in the light theme and the journey reads newes
   ]) {
     await page.goto(path);
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await expect(page.locator(selector).first()).toHaveCSS("color", "rgb(241, 243, 239)");
+    await expect(page.locator(selector).first()).toHaveCSS("color", "rgb(245, 245, 245)");
   }
   await page.goto("/experience/");
-  const periods = await page.getByRole("list", { name: "Career milestones", exact: true }).locator(":scope > li > p").allTextContents();
+  const periods = await page.getByRole("list", { name: "Research milestones" }).locator(":scope > li > p").allTextContents();
   const position = (text: string) => periods.findIndex((period) => period.startsWith(text));
-  const newestFirst = ["Jul 22, 2026", "Dec 18, 2025", "Sep 16, 2025", "Feb 28, 2025", "Oct 4, 2023", "September 2023", "May 19, 2023", "May 17, 2023"];
+  const newestFirst = ["Jul 22, 2026", "Dec 18, 2025", "Sep 16, 2025", "Feb 28, 2025", "Oct 4, 2023", "May 19, 2023", "May 17, 2023"];
   expect(newestFirst.map(position)).toEqual(newestFirst.map(position).toSorted((a, b) => a - b));
   expect(position("Jul 22, 2026")).toBeGreaterThan(-1);
 });
@@ -221,4 +221,25 @@ test("search metadata names the published identity and every publication", async
 
   await page.goto("/experience/");
   await expect(page.getByRole("main")).not.toContainText("department website");
+});
+
+test("design: featured work follows the hero and secondary pages stay reachable", async ({ page }) => {
+  await page.goto("/");
+  const heading = page.getByRole("heading", { level: 2, name: "Selected work" });
+  if (page.viewportSize()!.width >= 1280) expect((await heading.boundingBox())!.y).toBeLessThan(page.viewportSize()!.height);
+  const secondary = page.getByRole("navigation", { name: "Secondary navigation" });
+  await expect(secondary.getByRole("link")).toHaveText(["Learn", "Services", "Contact & profiles"]);
+  await page.goto("/research/egenet/");
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Research" })).toHaveAttribute("aria-current", "page");
+});
+
+test("design: no page scrolls sideways at any target width", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "widths are set explicitly");
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/", "/work/", "/research/", "/experience/", "/writing/", "/learn/", "/services/", "/about/", "/contact/"]) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path} at ${width}`).toBeLessThanOrEqual(0);
+    }
+  }
 });

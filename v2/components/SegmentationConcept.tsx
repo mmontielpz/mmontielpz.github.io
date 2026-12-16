@@ -12,7 +12,7 @@ export default function SegmentationConcept() {
   ];
   return <figure className={styles.segmentation}>
     <div className={styles.segmentationPair}>
-      <div><svg viewBox="0 0 280 120" aria-hidden="true" focusable="false">{regions.map((region) => <path key={region.d} d={region.d} fill="#1b252b" stroke="#acb6bc" strokeWidth="1.5" />)}</svg><strong>Scene structure</strong></div>
+      <div><svg viewBox="0 0 280 120" aria-hidden="true" focusable="false">{regions.map((region) => <path key={region.d} d={region.d} fill="#151515" stroke="#a3a3a3" strokeWidth="1.5" />)}</svg><strong>Scene structure</strong></div>
       <ArrowRight className={styles.sceneArrow} size={24} aria-hidden="true" />
       <div><svg viewBox="0 0 280 120" aria-hidden="true" focusable="false">{regions.map((region) => <path key={region.d} d={region.d} fill={region.color} />)}</svg><strong>Pixel classes</strong></div>
     </div>

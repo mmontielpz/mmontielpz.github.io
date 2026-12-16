@@ -8,6 +8,15 @@ export const metadata = pageMetadata({
   path: "/experience/",
 });
 
+const sections = [
+  ["roles-heading", "Roles"],
+  ["education-section-heading", "Education"],
+  ["milestones-heading", "Research milestones"],
+  ["talks-heading", "Talks and workshops"],
+  ["honors-heading", "Honors"],
+  ["academic-service-heading", "Academic service"],
+] as const;
+
 export default function ExperiencePage() {
   return (
     <>
@@ -16,9 +25,22 @@ export default function ExperiencePage() {
         From computer engineering and graduate research to embedded vision, university teaching, and applied AI engineering.
       </p>
       <p>Public research datasets: <a href="https://www.kaggle.com/mmontiel">Kaggle profile</a>.</p>
-      <section className="section-block" aria-labelledby="journey-heading">
-        <div className="section-head"><h2 id="journey-heading">Professional journey</h2></div>
-        <JourneyTimeline />
+      <nav className="jump-links" aria-label="On this page">
+        <ul>
+          {sections.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
+        </ul>
+      </nav>
+      <section className="section-block" aria-labelledby="roles-heading">
+        <div className="section-head"><h2 id="roles-heading">Professional roles</h2></div>
+        <JourneyTimeline group="role" label="Professional roles" />
+      </section>
+      <section className="section-block" aria-labelledby="education-section-heading">
+        <div className="section-head"><h2 id="education-section-heading">Education</h2></div>
+        <JourneyTimeline group="education" label="Education" />
+      </section>
+      <section className="section-block" aria-labelledby="milestones-heading">
+        <div className="section-head"><h2 id="milestones-heading">Research and project milestones</h2></div>
+        <JourneyTimeline group="milestone" label="Research milestones" />
       </section>
       <section className="section-block" aria-labelledby="applied-ai-heading">
         <h2 id="applied-ai-heading">Applied AI at {itjRole.organization}</h2>

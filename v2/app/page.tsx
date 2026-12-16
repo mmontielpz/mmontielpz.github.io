@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+import { physicalAiMedia } from "../content/physical-ai-media";
+import { mediaFor, type ResearchImage } from "../content/research-media";
 import TechnologyMark from "../components/TechnologyMark";
 import { ContactRound } from "lucide-react";
 import ArtifactLink from "../components/ArtifactLink";
@@ -70,6 +73,12 @@ const featuredProjects = selectedWork.flatMap((highlight) => {
   return project ? [{ ...highlight, project }] : [];
 });
 
+const trajectory = [
+  { period: "2017–2020 · Institutional R&D", title: "autoNOMO Mini autonomous driving research", href: "/work/autonomo-mini/", image: mediaFor("autonomoCover")[0] as ResearchImage },
+  { period: "2020–2023 · Doctoral Research", title: "Efficient deep learning for traffic signs", href: "/research/traffic-sign-detection/", image: (mediaFor("doctoralDetections") as ResearchImage[]).find(({ src }) => src.endsWith("det-prohibitory.webp"))! },
+  { period: "2026 · Industry R&D", title: "Physical AI pick-and-place prototype", href: `/work/${physicalAiProject.slug}/`, image: physicalAiMedia.simulation[0] },
+];
+
 export default function HomePage() {
   return (
     <div className={styles.home}>
@@ -85,25 +94,12 @@ export default function HomePage() {
             <Link className="button button-secondary" href="/contact/">Contact <ContactRound size={17} aria-hidden="true" /></Link>
           </div>
           <ul className={styles.profiles} aria-label="Professional profiles">
-            {site.profiles.slice(0, 5).map((profile) => (
+            {site.profiles.slice(0, 4).map((profile) => (
               <li key={profile.href}><ProfileLink profile={profile} /></li>
             ))}
           </ul>
         </div>
         <ProfessionalPortrait />
-      </section>
-
-      <section className="section-block" aria-labelledby="expertise-heading">
-        <div className="section-head"><h2 id="expertise-heading">Technical expertise</h2></div>
-        <div className={styles.expertise}>
-          {expertise.map(({ title, description, evidence, href }) => (
-            <article key={title}>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <Link href={href}>{evidence}</Link>
-            </article>
-          ))}
-        </div>
       </section>
 
       <section id="selected-work" className="section-block" aria-labelledby="selected-work-heading" tabIndex={-1}>
@@ -137,10 +133,27 @@ export default function HomePage() {
           })}
         </div>
         <ol className={styles.trajectory} aria-label="Research and engineering trajectory">
-          <li><span>2017–2020 · Institutional R&amp;D</span><Link href="/work/autonomo-mini/">autoNOMO Mini autonomous driving research</Link></li>
-          <li><span>2020–2023 · Doctoral Research</span><Link href="/research/traffic-sign-detection/">Efficient deep learning for traffic signs</Link></li>
-          <li><span>2026 · Industry R&amp;D</span><Link href={`/work/${physicalAiProject.slug}/`}>Physical AI pick-and-place prototype</Link></li>
+          {trajectory.map(({ period, title, href, image }) => (
+            <li key={href}>
+              <Image src={image.src} width={image.width} height={image.height} alt={image.alt} unoptimized />
+              <span>{period}</span>
+              <Link href={href}>{title}</Link>
+            </li>
+          ))}
         </ol>
+      </section>
+
+      <section className="section-block" aria-labelledby="expertise-heading">
+        <div className="section-head"><h2 id="expertise-heading">Technical expertise</h2></div>
+        <div className={styles.expertise}>
+          {expertise.map(({ title, description, evidence, href }) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <Link href={href}>{evidence}</Link>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="section-block" aria-labelledby="stack-heading">
