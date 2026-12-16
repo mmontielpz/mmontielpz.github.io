@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const title = "Vision-Guided Pick and Place System";
 const path = "/work/vision-guided-pick-and-place/";
-const canonical = `https://mmontielpz.github.io${path}`;
+const canonical = `https://miguelmontiel.com${path}`;
 const postUrl = "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536676745790394368/";
 const embedUrl = "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536676745790394368?compact=1";
 const coverAlt = "Prototype arm with exposed wiring next to a wooden receiving tray.";

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const origin = "https://mmontielpz.github.io";
+const origin = "https://miguelmontiel.com";
 const preview = `${origin}/og-card.png`;
 const identity = "Miguel López, Ph.D.";
 const specialization = "AI & Machine Learning Engineer";
@@ -192,7 +192,7 @@ test("ITJ teaching is attributed as shared and training is not presented as cert
 });
 
 test("search metadata names the published identity and every publication", async ({ page, request }) => {
-  const origin = "https://mmontielpz.github.io";
+  const origin = "https://miguelmontiel.com";
   const data = async (path: string) => {
     await page.goto(path);
     return (await page.locator('script[type="application/ld+json"]').allTextContents()).map((text) => JSON.parse(text));

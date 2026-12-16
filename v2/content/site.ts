@@ -2,7 +2,7 @@ export const site = {
   name: "Miguel López, Ph.D.",
   fullName: "Miguel Angel Lopez-Montiel",
   publishedName: "Miguel Lopez-Montiel",
-  url: "https://mmontielpz.github.io",
+  url: "https://miguelmontiel.com",
   specialization: "AI & Machine Learning Engineer",
   secondaryIdentity: "Researcher · Engineer · Open-Source Builder",
   summary:
