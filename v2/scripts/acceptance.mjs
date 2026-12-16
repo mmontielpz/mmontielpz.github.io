@@ -58,6 +58,12 @@ for (const [route, page] of Object.entries(manifest.pages)) {
   if (order(actual.sections, approved.sections) !== order(approved.sections, actual.sections)) problems.push(`${route} section order changed`);
 }
 
+// Files that must stay published byte for byte, such as search engine ownership proofs.
+for (const [path, hash] of Object.entries(manifest.files ?? {})) {
+  const actual = await read(path).then((body) => createHash("sha256").update(body).digest("hex"), () => "missing");
+  if (actual !== hash) problems.push(`${path} is missing or changed`);
+}
+
 if (record) writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`);
 if (problems.length) {
   console.error(`RELEASE_ACCEPTANCE=FAILED (${source})\n${problems.join("\n")}`);
