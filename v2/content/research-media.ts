@@ -58,19 +58,6 @@ const publishedMedia: Partial<Record<MediaSlot, readonly ResearchMedia[]>> = {
     { kind: "image", src: "/projects/autonomo-mini/sim-map.webp", width: 699, height: 406, fullSize: true, alt: "Occupancy map of a looped track with the vehicle model on it.", caption: "Hector SLAM map built under manual teleoperation in simulation, 2017." },
     { kind: "image", src: "/projects/autonomo-mini/sim-rviz.webp", width: 835, height: 801, fullSize: true, alt: "RViz view with red laser returns along the track and a camera image inset.", caption: "Simulated LiDAR and camera streams in RViz on a FormulaPi track world, 2017." },
   ],
-  doctoralExperiments: [
-    { kind: "image", src: `${folder}/predoctoral-presentation.webp`, width: 1156, height: 868, fullSize: true,
-      alt: "Six people standing in a presentation room, with another on a projected video call.",
-      caption: "Academic presentation, predoctoral period." },
-  ],
-  doctoralOutreach: [
-    { kind: "image", src: `${folder}/expo-poster.webp`, width: 720, height: 1280, fullSize: true,
-      alt: "Miguel López standing beside a research poster on traffic-sign detection.",
-      caption: "Poster on traffic-sign detection, EXPO Proyectos de Ingeniería 2023-1." },
-    { kind: "image", src: `${folder}/outreach-talk.webp`, width: 1600, height: 900, fullSize: true,
-      alt: "Miguel López presenting a slide to an audience.",
-      caption: "Academic outreach talk." },
-  ],
   doctoralPlots: [
     { kind: "image", src: `${folder}/loss-s1.webp`, width: 800, height: 400, fullSize: true,
       alt: "Training loss over 100 epochs for the MobileNet detector. Total loss ends at 0.3512.",

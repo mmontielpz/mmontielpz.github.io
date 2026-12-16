@@ -13,10 +13,6 @@ from the article pages and converted to WebP.
 | loss-s1.webp, loss-s2.webp | Figure 11, one panel each |
 | pr-s1.webp, pr-s2.webp | Figure 14, one panel each |
 
-Photographs `predoctoral-presentation.webp`, `expo-poster.webp` and
-`outreach-talk.webp` are published with the portfolio owner's approval. They are
-not covered by the repository's code license or by CC BY 4.0.
-
 ## autoNOMO
 
 Files under `public/projects/autonomo-mini/` are credited in their captions.
