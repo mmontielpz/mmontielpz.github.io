@@ -2,7 +2,7 @@ import Link from "next/link";
 import ArtifactLink from "../../components/ArtifactLink";
 import ResearchFeature from "../../components/research/Features";
 import { historicalResearch, orcidRecord } from "../../content/experience";
-import { egenetPublication, jetsegPublication, priorityPublications, publicationByDoi, publicationDateLabel, publications, publicationVerificationDate } from "../../content/publications";
+import { egenetPublication, jetsegPublication, priorityPublications, publicationByDoi, publicationDateLabel, publications, publicationVerificationDate, scholarMetrics } from "../../content/publications";
 import { site } from "../../content/site";
 import { pageMetadata } from "../metadata";
 
@@ -135,15 +135,19 @@ export default function ResearchPage() {
 
       <section className="section-block" aria-labelledby="publications-heading">
         <h2 id="publications-heading">Publications and preprints</h2>
-        <p className="page-intro">Bibliographic records checked on <time dateTime={publicationVerificationDate}>December 14, 2026</time>. <a href={orcidRecord.href}>ORCID profile</a>{site.academicProfiles.map((p) => <span key={p.href}> · <a href={p.href}>{p.label}</a></span>)}</p>
+        <p className="page-intro">Bibliographic records checked on <time dateTime={publicationVerificationDate}>December 15, 2026</time>. <a href={orcidRecord.href}>ORCID profile</a>{site.academicProfiles.map((p) => <span key={p.href}> · <a href={p.href}>{p.label}</a></span>)}</p>
+        <p>
+          <a href={site.profiles.find((p) => p.label === "Google Scholar")?.href}>Google Scholar</a>, {scholarMetrics.retrieved}:{" "}
+          {scholarMetrics.citations} citations, h-index {scholarMetrics.hIndex}, i10-index {scholarMetrics.i10Index}.
+        </p>
         <ul className="pub-list">
           {publications.map((publication) => (
-            <li key={publication.doi} className="pub-item">
+            <li key={publication.url} className="pub-item">
               <div className="pub-meta">
                 <span className="badge">{publication.type}</span>
                 <time dateTime={publication.published}>{publicationDateLabel(publication)}</time>
                 <span>{publication.venue}</span>
-                <code>DOI: {publication.doi}</code>
+                <code>{publication.doi ? `DOI: ${publication.doi}` : publication.reference}</code>
               </div>
               <div className="pub-title"><a href={publication.url}>{publication.title}</a></div>
               <div className="pub-authors">{publication.authors}</div>

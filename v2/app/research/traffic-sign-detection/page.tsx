@@ -58,6 +58,7 @@ export default function TrafficSignResearchPage() {
         <div className={base.copy}>
           <p>Accurate perception alone does not make a neural network suitable for a resource-constrained device. The research evaluated and designed vision models against compute, memory, latency, and predictive performance together.</p>
           <p>The work followed the <Link href="/work/autonomo-mini/">autoNOMO institutional research</Link>, shifting from robotics integration to the efficiency of the perception algorithms themselves.</p>
+          <p>Thesis advisors: Dr. Moisés Sánchez Adame and Dr. Ulises Orozco Rosas.</p>
         </div>
       </Section>
 
@@ -127,6 +128,7 @@ export default function TrafficSignResearchPage() {
             {classifierAccuracy.map((score) => <div key={score.label}><dt>{score.label}</dt><dd>{score.value}</dd></div>)}
           </dl>
           <p>On Jetson AGX Xavier, EGENet had the fewest parameters and FLOPs and the lowest model memory and latency of the four models compared. MobileNetV3 small had the lower memory access cost.</p>
+          <p>Accuracy and latency here are from the doctoral thesis test splits and device measurements. The <Link href="/research/egenet/">journal article</Link> reports 253 FPS on Xavier and 90 FPS on Nano.</p>
         </div>
         {[
           { label: "Jetson AGX Xavier results", caption: "Jetson AGX Xavier 32 GB, JetPack 5.0.2. Doctoral thesis, Table 4.9.", data: xavierResults },

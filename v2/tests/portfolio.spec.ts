@@ -61,7 +61,7 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await expect(page).toHaveURL(/\/experience\/$/);
   const timeline = main.getByRole("list", { name: "Career milestones", exact: true });
   await expect(timeline.getByRole("heading", { name: "Computer Engineer (B.Eng.)" })).toBeVisible();
-  await expect(timeline.getByRole("heading", { name: "Data Science Manager", exact: true })).toBeVisible();
+  await expect(timeline.getByRole("heading", { name: "AI Engineering Manager", exact: true })).toBeVisible();
   await expect(timeline.locator("#career-heading")).toContainText("April 15, 2024");
   await expect(timeline.getByRole("heading", { name: "Graduate Researcher", exact: true })).toBeVisible();
   await expect(timeline.getByRole("heading", { name: "Diploma in Cybersecurity" })).toBeVisible();
@@ -161,4 +161,24 @@ test("contact headings step down one level at a time", async ({ page }) => {
   await page.goto("/contact/");
   const levels = await page.getByRole("main").locator("h1, h2, h3").evaluateAll((nodes) => nodes.map((node) => Number(node.tagName[1])));
   expect(levels.every((level, index) => index === 0 || level - levels[index - 1] <= 1)).toBe(true);
+});
+
+test("publication record, advisors and metrics carry their source", async ({ page }) => {
+  await page.goto("/research/");
+  const list = page.getByRole("region", { name: "Publications and preprints" });
+  await expect(list.locator(".pub-item")).toHaveCount(22);
+  const aristas = list.locator(".pub-item").filter({ hasText: "Algoritmo de procesamiento de imágenes para señales de tránsito" });
+  await expect(aristas).toContainText("ISSN 2007-9478");
+  await expect(aristas.getByRole("link")).toHaveAttribute("href", "https://repositorio.cetys.mx/handle/60000/581");
+  for (const part of ["_1", "_2", "_4", "_18"]) await expect(list.getByText(`DOI: 10.1007/978-3-031-85614-3${part}`, { exact: true })).toHaveCount(1);
+  await expect(list).toContainText("December 15, 2026: 158 citations, h-index 6, i10-index 4.");
+  await page.goto("/research/traffic-sign-detection/");
+  await expect(page.getByRole("main")).toContainText("Thesis advisors: Dr. Moisés Sánchez Adame and Dr. Ulises Orozco Rosas.");
+  await page.goto("/research/egenet/");
+  await expect(page.getByRole("main")).toContainText("11.47 ms latency on that device, which converts to about 87 FPS");
+});
+
+test("unsupported supervision and committee claims are not published", async ({ page }) => {
+  await page.goto("/experience/");
+  await expect(page.getByRole("main")).not.toContainText(/thesis supervision|examination committee/i);
 });
