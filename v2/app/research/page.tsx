@@ -89,7 +89,7 @@ export default function ResearchPage() {
         </ul>
         <h3>Embedded and industrial computer vision</h3>
         <p>
-          The traffic-sign detection study evaluated models across hardware platforms. In industrial vision, a coauthored study compared
+          Doctoral research evaluated traffic-sign detectors across hardware platforms and designed EGENet, a compact classifier benchmarked on embedded GPUs. In industrial vision, a coauthored study compared
           vision transformers for classifying welding defects.
         </p>
       </section>

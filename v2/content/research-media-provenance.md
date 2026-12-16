@@ -13,6 +13,7 @@ from the article pages and converted to WebP.
 | loss-s1.webp, loss-s2.webp | Figure 11, one panel each |
 | pr-s1.webp, pr-s2.webp | Figure 14, one panel each |
 
+
 ## autoNOMO
 
 Files under `public/projects/autonomo-mini/` are credited in their captions.
@@ -30,3 +31,4 @@ by the repository's code license, and only the IEEE Access material is offered u
 | `autonomo-mini/parking-lidar.mp4`, `parking-lidar-poster.jpg` | CITEDI-IPN team recording, from the 2018 Expo Tracks presentation |
 | `traffic-sign-research/expo-poster.webp`, `predoctoral-presentation.webp`, `outreach-talk.webp` | Owner's academic photographs |
 | `traffic-sign-research/det-*.webp` | Figure 21 of Lopez-Montiel et al., IEEE Access 9, 2021, https://doi.org/10.1109/ACCESS.2021.3097969 (CC BY 4.0); road photographs from the LISA Traffic Sign Dataset (Møgelmose, Trivedi and Moeslund, IEEE T-ITS, 2012) |
+| `traffic-sign-research/confusion-gtsrb.webp`, `confusion-lisac.webp` | Figures 4.13 and 4.14 of M. A. López Montiel's doctoral thesis, CITEDI-IPN, 2023; the owner's own experimental results. Rendered from the thesis page, cropped and converted to WebP |

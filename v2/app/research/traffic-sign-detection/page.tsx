@@ -9,7 +9,7 @@ import base from "../../../components/physical-ai/PhysicalAi.module.css";
 import { publicationByDoi, publicationDateLabel } from "../../../content/publications";
 import { site } from "../../../content/site";
 import {
-  detectorResults, evaluationDiagram, researchArchitectures, researchContributions, researchDatasets, researchEvents, researchPublicationDois,
+  blockOperations, classifierAccuracy, nanoResults, xavierResults, detectorResults, evaluationDiagram, researchArchitectures, researchContributions, researchDatasets, researchEvents, researchPublicationDois,
   researchScopes, researchTechnologies, researchTimeline, trafficSignResearch,
 } from "../../../content/traffic-sign-research";
 import { pageMetadata } from "../../metadata";
@@ -77,12 +77,12 @@ export default function TrafficSignResearchPage() {
       <Section id="benchmarking" title="Detector benchmarking">
         <div className={base.copy}>
           <p>The IEEE Access study compared two single-shot detectors on CPU, GPU, TPU, and an embedded Jetson AGX Xavier. It used <a href={trafficSignResearch.tinyLisa}>Tiny LISA</a>, a balanced subset of 900 samples in three traffic-sign superclasses, split 90% for training and 10% for testing.</p>
-          <p>A companion Springer chapter evaluated Faster R-CNN and SSD with ResNet and MobileNet feature extractors on Jetson Nano. The two studies used different setups and their figures are not combined.</p>
+          <p>A companion Springer chapter evaluated Faster R-CNN and SSD with ResNet and MobileNet feature extractors on Jetson Nano. Each study is reported under its own hardware setup.</p>
         </div>
         <Diagram id="evaluation-diagram" diagram={evaluationDiagram} />
         <div className={styles.tableWrap} role="region" aria-label="Published detector results" tabIndex={0}>
           <table>
-            <caption>Selected results from the IEEE Access article, 2021. Small test split; values apply to this setup only.</caption>
+            <caption>Selected results from the IEEE Access article, 2021, on the 10% test split of Tiny LISA.</caption>
             <thead>
               <tr><th scope="col">Measurement</th>{detectorResults.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr>
             </thead>
@@ -115,6 +115,39 @@ export default function TrafficSignResearchPage() {
           <p><strong>JetSeg</strong> is a separate <em>semantic segmentation</em> study released as a preprint in May 2023, with a lightweight encoder, an adapted decoder, and a task-specific loss.</p>
           <p><Link href="/research/egenet/">EGENet project and published results</Link> · <Link href="/research/jetseg/">JetSeg project and preprint results</Link></p>
         </div>
+      </Section>
+
+      <Section id="classifier-results" title="Embedded classification benchmarks">
+        <div className={base.copy}>
+          <p>EGENet&apos;s proposed block chains asymmetric depthwise convolutions (ADDC) with growing kernel sizes between pointwise convolutions.</p>
+          <ol className="tag-list" aria-label="Operations in the proposed block">
+            {blockOperations.map((operation, index) => <li key={index}>{operation}</li>)}
+          </ol>
+          <dl className={styles.scores}>
+            {classifierAccuracy.map((score) => <div key={score.label}><dt>{score.label}</dt><dd>{score.value}</dd></div>)}
+          </dl>
+          <p>On Jetson AGX Xavier, EGENet had the fewest parameters and FLOPs and the lowest model memory and latency of the four models compared. MobileNetV3 small had the lower memory access cost.</p>
+        </div>
+        {[
+          { label: "Jetson AGX Xavier results", caption: "Jetson AGX Xavier 32 GB, JetPack 5.0.2. Doctoral thesis, Table 4.9.", data: xavierResults },
+          { label: "Jetson Nano results", caption: "Jetson Nano 4 GB, JetPack 4.6.1. Doctoral thesis, Table 4.10.", data: nanoResults },
+        ].map(({ label, caption, data }) => (
+          <div key={label} className={styles.tableWrap} role="region" aria-label={label} tabIndex={0}>
+            <table>
+              <caption>{caption} Input 3 × 224 × 224, 43 classes.</caption>
+              <thead><tr><th scope="col">Model</th>{data.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+              <tbody>
+                {data.rows.map((row) => (
+                  <tr key={row.label}><th scope="row">{row.label}</th>{row.values.map((value, index) => <td key={data.columns[index]}>{value}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+        <details className={styles.plots}>
+          <summary>Confusion matrices</summary>
+          <Gallery slot="doctoralMatrices" label="Confusion matrices" />
+        </details>
       </Section>
 
       <Section id="contributions" title="Technical contributions">
@@ -176,8 +209,8 @@ export default function TrafficSignResearchPage() {
 
       <Section id="limits" title="Research scope">
         <div className={base.copy}>
-          <p>Results are research evaluations on the stated hardware and datasets. Closed-loop driving, road deployment, and traffic safety are outside their scope.</p>
-          <p>Detection, classification, and segmentation are reported with their own metrics and are not compared across tasks.</p>
+          <p>Results are research evaluations on the stated hardware and datasets, ahead of any on-road or closed-loop driving study.</p>
+          <p>Detection, classification, and segmentation are each reported with their own metrics.</p>
         </div>
       </Section>
     </article>

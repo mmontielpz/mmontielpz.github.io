@@ -43,16 +43,19 @@ export const detectorResults = {
 export const researchTimeline = [
   { date: "2020", title: "From robotics integration to efficiency", detail: "Doctoral research began after the autoNOMO perception work, with a narrower question: how much model can an embedded device afford?", scope: "Doctoral research" },
   { date: "2020–2021", title: "Detectors and hardware, measured", detail: "A Springer chapter and an IEEE Access article compared detector and backbone choices across hardware.", scope: "Collaborative studies", links: [{ href: "#publications", label: "Publications" }] },
-  { date: "January 2022", title: "Predoctoral examination", detail: "Presented detector experiments and proposed further model search and optimization. Proposals are not reported here as results.", scope: "Doctoral milestone" },
-  { date: "2022–2023", title: "Efficient architecture design", detail: "Developed EGENet, a compact classifier for embedded GPUs. JetSeg followed as a separate segmentation study.", scope: "Doctoral research · Related study", links: [{ href: "/research/egenet/", label: "EGENet" }, { href: "/research/jetseg/", label: "JetSeg" }] },
+  { date: "January 2022", title: "Predoctoral examination", detail: "Presented hardware-aware detector benchmarks, published in IEEE Access and a Springer chapter, and set the next research directions: data generation, architecture search, training-parameter optimization, and model compression.", scope: "Doctoral milestone" },
+  { date: "2022–2023", title: "Efficient architecture design", detail: "Designed the ADDSC convolution, the EBlock, and EGENet, a compact classifier benchmarked on Jetson devices. JetSeg followed as a separate segmentation study.", scope: "Doctoral research · Related study", links: [{ href: "/research/egenet/", label: "EGENet" }, { href: "/research/jetseg/", label: "JetSeg" }] },
   { date: "July 24, 2023", title: "Doctoral examination", detail: "Doctorate in Digital Systems, CITEDI-IPN.", scope: "Doctoral milestone" },
   { date: "2025–2026", title: "EGENet journal publication", detail: "Accepted and published online in December 2025, in the 2026 issue of SN Computer Science, after the doctorate.", scope: "Later publication", links: [{ href: "https://doi.org/10.1007/s42979-025-04634-6", label: "Journal article" }] },
 ] as const;
 
 export const researchContributions = [
-  { title: "Benchmarking method", icon: "review", detail: "Detector and hardware trade-offs measured together: predictive quality, training time, latency, memory, and energy." },
-  { title: "Efficient architecture", icon: "compute", detail: "A compact convolutional classifier, EGENet, for resource-constrained traffic-sign perception." },
-  { title: "Segmentation study", icon: "vision", detail: "JetSeg, a separate first-author preprint with its implementation and coauthors." },
+  { title: "Hardware-aware evaluation", icon: "review", detail: "A four-stage method that measures detector quality, training time, latency, memory, and energy together." },
+  { title: "Efficient building blocks", icon: "vision", detail: "Asymmetric depth dilated separable convolution (ADDSC) and the Efficient Block (EBlock)." },
+  { title: "Efficient architecture", icon: "compute", detail: "EGENet, a compact traffic-sign classifier in four input-size variants, trained from scratch with class-balanced focal loss." },
+  { title: "Research datasets", icon: "camera", detail: "Tiny LISA for detection and LISAC for classification, both derived from the LISA database and published on Kaggle." },
+  { title: "Reproducible embedded experiments", icon: "controller", detail: "Docker environments on JetPack, with latency and memory profiled on Jetson AGX Xavier and Jetson Nano." },
+  { title: "Segmentation study", icon: "simulation", detail: "JetSeg, a separate first-author preprint with its implementation and coauthors." },
 ] as const;
 
 // Evidence: IEEE Access 2021 (TensorFlow, TPU, Jetson), EGENet article (Python, PyTorch), JetSeg preprint (PyTorch, JetPack).
@@ -98,3 +101,33 @@ export const researchPublicationDois = [
   "10.48550/arXiv.2305.11419",
   "10.1007/s42979-025-04634-6",
 ] as const;
+
+// Doctoral thesis (2023), Tables 4.8, 4.9 and 4.10. EGENet Medium, 3 × 224 × 224 input, 43 classes.
+// "Memory access cost" is the thesis's MAC metric, not multiply-accumulate operations.
+export const classifierAccuracy = [
+  { value: "99.26%", label: "GTSRB test accuracy" },
+  { value: "97.39%", label: "LISAC test accuracy" },
+] as const;
+
+export const xavierResults = {
+  columns: ["Parameters (M)", "FLOPs (G)", "Memory access cost (G)", "Model memory (MB)", "Latency (ms)"],
+  rows: [
+    { label: "EGENet Medium", values: ["0.49", "0.05", "0.86", "32.91", "3.95"] },
+    { label: "SqueezeNet 1.0", values: ["0.76", "0.75", "10.28", "76.38", "5.84"] },
+    { label: "MobileNetV3 small", values: ["1.56", "0.06", "0.57", "41", "13.85"] },
+    { label: "ShuffleNetV2 1.0×", values: ["1.3", "0.15", "1.36", "51.68", "16.67"] },
+  ],
+} as const;
+
+export const nanoResults = {
+  columns: ["Latency (ms)", "Total memory used (GB)"],
+  rows: [
+    { label: "EGENet Medium", values: ["11.47", "3.40"] },
+    { label: "SqueezeNet 1.0", values: ["23.82", "3.27"] },
+    { label: "MobileNetV3 small", values: ["33.70", "3.55"] },
+    { label: "ShuffleNetV2 1.0×", values: ["43.22", "3.42"] },
+  ],
+} as const;
+
+// Redrawn from panel (c) of thesis Figure 3.10, the proposed block.
+export const blockOperations = ["1×1 conv", "1×3 ADDC", "3×1 ADDC", "1×5 ADDC", "5×1 ADDC", "1×7 ADDC", "7×1 ADDC", "1×1 conv", "1×1 conv + LeakyReLU"] as const;

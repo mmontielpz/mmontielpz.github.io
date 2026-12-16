@@ -157,6 +157,12 @@ test("doctoral research keeps tasks, dates, publications and published results d
   await open.focus();
   await expect(open).toBeFocused();
 
+  const xavier = main.getByRole("region", { name: "Jetson AGX Xavier results" });
+  await expect(xavier.getByRole("row", { name: /EGENet/ })).toContainText("0.490.050.8632.913.95");
+  await expect(main.getByRole("region", { name: "Jetson Nano results" }).getByRole("row", { name: /EGENet/ })).toContainText("11.473.40");
+  await main.getByText("Confusion matrices", { exact: true }).click();
+  await expect(main.getByRole("list", { name: "Confusion matrices" }).getByRole("img")).toHaveCount(2);
+
   const datasets = main.getByRole("list", { name: "Published datasets" });
   await expect(datasets.getByRole("link")).toHaveCount(2);
   await expect(datasets).toContainText("Kaggle license: Not specified");
