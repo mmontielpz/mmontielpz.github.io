@@ -1,5 +1,5 @@
 export const site = {
-  name: "Miguel López, Ph.D.",
+  name: "Miguel López-Montiel, Ph.D.",
   fullName: "Miguel Angel Lopez-Montiel",
   publishedName: "Miguel Lopez-Montiel",
   url: "https://miguelmontiel.com",

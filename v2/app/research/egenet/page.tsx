@@ -6,7 +6,7 @@ import { egenet } from "../../../content/egenet";
 
 export const metadata = pageMetadata({
   title: "EGENet — Embedded Traffic-Sign Classification",
-  description: "EGENet research by Miguel López and collaborators: efficient traffic-sign classification, workstation and Jetson evaluation, and public implementation evidence.",
+  description: "EGENet research by Miguel López-Montiel and collaborators: efficient traffic-sign classification, workstation and Jetson evaluation, and public implementation evidence.",
   path: "/research/egenet/",
   type: "article",
 });

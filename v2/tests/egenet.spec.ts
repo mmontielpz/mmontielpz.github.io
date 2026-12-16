@@ -9,7 +9,7 @@ test("EGENet uses the shared pattern with qualified metrics and usable diagrams"
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
   page.on("response", (response) => { if (response.status() >= 400) errors.push(`${response.status()}: ${response.url()}`); });
   expect((await page.goto(route))?.status()).toBe(200);
-  await expect(page).toHaveTitle(/EGENet.*Miguel López/);
+  await expect(page).toHaveTitle(/EGENet.*Miguel López-Montiel/);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("h1")).toContainText("EGENet");
   const sections = page.locator("article > section");
@@ -128,7 +128,7 @@ test("research-specific visuals preserve publication, architecture and measureme
   await expect(publication).toContainText("SN Computer Science");
   await expect(publication).toContainText("Published by Springer Nature");
   await expect(publication).toContainText("Original Research · 2026");
-  await expect(page.locator("article > header")).toContainText("Miguel López, Ph.D.");
+  await expect(page.locator("article > header")).toContainText("Miguel López-Montiel, Ph.D.");
   await expect(page.locator("article > header")).toContainText("First author · research with five co-authors");
   await expect(publication.locator("img")).toHaveCount(0);
   await expect(publication.locator('[data-publication-glyph="generic-book"]')).toHaveAttribute("aria-hidden", "true");

@@ -7,7 +7,6 @@ import { ContactRound } from "lucide-react";
 import ArtifactLink from "../components/ArtifactLink";
 import JourneyTimeline from "../components/JourneyTimeline";
 import ProfileLink from "../components/ProfileLink";
-import ProfessionalPortrait from "../components/ProfessionalPortrait";
 import ProjectMark from "../components/ProjectMark";
 import FeaturedProject from "../components/physical-ai/FeaturedProject";
 import { physicalAiProject } from "../content/physical-ai";
@@ -99,7 +98,6 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
-        <ProfessionalPortrait />
       </section>
 
       <section id="selected-work" className="section-block" aria-labelledby="selected-work-heading" tabIndex={-1}>

@@ -10,7 +10,7 @@ import styles from "./ResearchVisuals.module.css";
 export function PublicationIdentity() {
   return <div className={styles.publicationIdentity}>
     <PublicationMark journal={egenetPublication.venue} publisher="Springer Nature" type="Original Research" year={String(egenetPublication.issueYear)} />
-    <p className={styles.authorLine}>Miguel López, Ph.D. <span>First author · research with five co-authors</span></p>
+    <p className={styles.authorLine}>Miguel López-Montiel, Ph.D. <span>First author · research with five co-authors</span></p>
   </div>;
 }
 

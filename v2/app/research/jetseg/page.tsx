@@ -5,7 +5,7 @@ import { jetseg } from "../../../content/jetseg";
 
 export const metadata = pageMetadata({
   title: "JetSeg — Embedded GPU Segmentation",
-  description: "JetSeg research by Miguel López and collaborators: efficient semantic segmentation, embedded GPU evaluation and a public PyTorch implementation.",
+  description: "JetSeg research by Miguel López-Montiel and collaborators: efficient semantic segmentation, embedded GPU evaluation and a public PyTorch implementation.",
   path: "/research/jetseg/",
   type: "article",
 });

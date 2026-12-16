@@ -5,7 +5,7 @@ import { site } from "../../content/site";
 
 export const metadata = pageMetadata({
   title: "Contact & Profiles",
-  description: "Verified public professional profiles and collaboration channels for Miguel López, Ph.D.",
+  description: "Verified public professional profiles and collaboration channels for Miguel López-Montiel, Ph.D.",
   path: "/contact/",
 });
 
