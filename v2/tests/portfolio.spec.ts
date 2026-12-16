@@ -182,3 +182,11 @@ test("unsupported supervision and committee claims are not published", async ({ 
   await page.goto("/experience/");
   await expect(page.getByRole("main")).not.toContainText(/thesis supervision|examination committee/i);
 });
+
+test("ITJ teaching is attributed as shared and training is not presented as certification", async ({ page }) => {
+  await page.goto("/experience/");
+  const talks = page.getByRole("region", { name: "Talks and workshops" });
+  await expect(talks.getByRole("listitem").filter({ hasText: "ITJ miCoach" })).toHaveCount(3);
+  await expect(talks).not.toContainText("Transformers with Hugging Face");
+  await expect(page.getByRole("region", { name: "Professional development" })).toContainText("preparation program, ITJ internal training");
+});
