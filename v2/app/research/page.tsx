@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ArtifactLink from "../../components/ArtifactLink";
+import ResearchFeature from "../../components/research/Features";
 import { historicalResearch, orcidRecord } from "../../content/experience";
 import { egenetPublication, jetsegPublication, priorityPublications, publicationDateLabel, publications, publicationVerificationDate } from "../../content/publications";
 import { pageMetadata } from "../metadata";
@@ -68,6 +69,13 @@ export default function ResearchPage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="section-block" aria-labelledby="trajectory-heading">
+        <h2 id="trajectory-heading">Autonomous systems research</h2>
+        <div className="card-grid">
+          <ResearchFeature />
         </div>
       </section>
 

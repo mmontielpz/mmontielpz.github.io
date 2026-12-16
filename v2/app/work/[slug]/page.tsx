@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import ArtifactLink from "../../../components/ArtifactLink";
 import CaseStudy from "../../../components/physical-ai/CaseStudy";
 import { physicalAiProject } from "../../../content/physical-ai";
+import AutonomoCaseStudy from "../../../components/research/AutonomoCaseStudy";
+import { autonomoMini } from "../../../content/autonomo-mini";
 import ProjectMark from "../../../components/ProjectMark";
 import { getProjectBySlug, projects } from "../../../content/projects";
 
@@ -21,7 +23,7 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
   return pageMetadata({
-    title: `${project.name} — Case Study`,
+    title: `${project.name} — ${slug === autonomoMini.slug ? "Autonomous Driving Research" : "Case Study"}`,
     description: project.tagline,
     path: `/work/${project.slug}/`,
   });
@@ -36,6 +38,7 @@ export default async function ProjectDetailPage({
   const project = getProjectBySlug(slug);
   if (!project) notFound();
   if (slug === physicalAiProject.slug) return <CaseStudy project={physicalAiProject} />;
+  if (slug === autonomoMini.slug) return <AutonomoCaseStudy />;
 
   return (
     <article className="prose">

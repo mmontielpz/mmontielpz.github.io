@@ -1,0 +1,58 @@
+.wide { grid-column: 1 / -1; min-width: 0; }
+.gallery {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+  gap: .9rem;
+  margin: .65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gallery > li { min-width: 0; }
+.gallery > li:only-child { width: min(100%, 45rem); }
+.image, .video { display: block; width: 100%; height: auto; }
+.image { max-height: 34rem; object-fit: contain; }
+.video { background: #000; }
+
+.timeline { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--border); }
+.timeline li { position: relative; padding: 0 0 .9rem 1.4rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: .45rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.timeline h3 { margin: 0; font-size: 1.06rem; }
+.timeline p { margin: .2rem 0 .45rem; color: var(--muted); max-width: 70ch; }
+
+p.date { margin: 0; color: var(--muted); font-size: .8rem; font-weight: 600; }
+
+.tableWrap { grid-column: 1 / -1; min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.tableWrap table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.tableWrap caption { padding: .65rem 1rem; text-align: left; color: var(--muted); font-size: .8rem; }
+.tableWrap th, .tableWrap td { padding: .55rem 1rem; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
+.tableWrap tbody th { font-weight: 500; }
+.tableWrap td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.line, .dashed, .faint { fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+.line { stroke: var(--foreground); }
+.dashed { stroke: var(--accent); stroke-dasharray: 5 6; }
+.faint { stroke: var(--border); }
+.field { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--accent); stroke-width: 1.4; }
+.body { fill: var(--surface); stroke: var(--foreground); stroke-width: 1.8; }
+.labels { fill: var(--muted); font: 15px ui-monospace, monospace; }
+
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 500px) {
+  .tableWrap th, .tableWrap td { padding-inline: .6rem; }
+  .tableWrap table { font-size: .8rem; }
+}
+
+.tableWrap .graph td { white-space: normal; overflow-wrap: anywhere; }
+.graph tbody th { overflow-wrap: anywhere; }

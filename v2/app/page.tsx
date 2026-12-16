@@ -133,6 +133,11 @@ export default function HomePage() {
             );
           })}
         </div>
+        <ol className={styles.trajectory} aria-label="Research and engineering trajectory">
+          <li><span>2017–2020 · Institutional R&amp;D</span><Link href="/work/autonomo-mini/">autoNOMO Mini autonomous driving research</Link></li>
+          <li><span>2020–2023 · Doctoral Research</span><Link href="/research/">Efficient deep learning for traffic signs</Link></li>
+          <li><span>2026 · Industry R&amp;D</span><Link href={`/work/${physicalAiProject.slug}/`}>Physical AI pick-and-place prototype</Link></li>
+        </ol>
       </section>
 
       <section className="section-block" aria-labelledby="stack-heading">

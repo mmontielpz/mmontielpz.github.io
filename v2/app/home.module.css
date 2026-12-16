@@ -123,6 +123,11 @@
 .entries h3 a { color: var(--foreground); }
 .entries h3 a:hover { color: var(--accent); }
 
+.trajectory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.trajectory li { display: grid; align-content: start; gap: .2rem; border-top: 2px solid var(--accent); padding-top: .65rem; }
+.trajectory span { color: var(--muted); font-size: .81rem; }
+.trajectory a { font-size: .925rem; }
+
 .srOnly {
   position: absolute;
   width: 1px;
@@ -139,7 +144,7 @@
 
 @media (max-width: 560px) {
   .hero:has([data-professional-portrait]) { grid-template-columns: 1fr; gap: 1rem; }
-  .expertise, .stack { grid-template-columns: 1fr; }
+  .expertise, .stack, .trajectory { grid-template-columns: 1fr; }
   .profiles { gap: .25rem .9rem; }
   .actions > a { padding-inline: .85rem; }
 }

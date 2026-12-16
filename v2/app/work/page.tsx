@@ -5,18 +5,21 @@ import ArtifactLink from "../../components/ArtifactLink";
 import FeaturedProject from "../../components/physical-ai/FeaturedProject";
 import { physicalAiProject } from "../../content/physical-ai";
 import ProjectMark from "../../components/ProjectMark";
+import ResearchFeature from "../../components/research/Features";
+import { autonomoMini } from "../../content/autonomo-mini";
 import TechnologyMark from "../../components/TechnologyMark";
 import { technologyMarks } from "../../content/technology";
 import { projects } from "../../content/projects";
 
 export const metadata = pageMetadata({
   title: "Work",
-  description: "Industry engineering projects in Physical AI, open-source software, agentic systems, computer vision research, and educational labs.",
+  description: "Physical AI industry work, institutional research in autonomous systems, open-source agentic tools, computer vision, and educational labs.",
   path: "/work/",
 });
 
 const domains = [
   "Industry Engineering Project",
+  "Institutional Research",
   "Agentic Systems",
   "Developer & Device Tools",
   "Efficient Computer Vision",
@@ -41,6 +44,8 @@ export default function WorkPage() {
             <div className="card-grid">
               {items.map((project) => project.slug === physicalAiProject.slug ? (
                 <FeaturedProject key={project.slug} placement="work" />
+              ) : project.slug === autonomoMini.slug ? (
+                <ResearchFeature key={project.slug} />
               ) : (
                 <article
                   key={project.slug}
