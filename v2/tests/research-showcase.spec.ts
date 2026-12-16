@@ -133,7 +133,10 @@ test("doctoral research keeps tasks, dates, publications and published results d
   await page.goto(doctoral.path);
   await expect(page.getByRole("list", { name: "Technologies used" }).getByRole("heading")).toHaveText(["NVIDIA Jetson", "TensorFlow", "PyTorch", "Python", "Cloud TPU", "Linux"]);
   await expect(page.getByRole("list", { name: "Model architectures" }).getByRole("listitem")).toHaveCount(5);
-  await expect(page.getByRole("figure", { name: "Inference latency by hardware" })).toContainText("MobileNet 4.38 ms · ResNet50 6.25 ms");
+  const benchmark = page.getByRole("figure", { name: "Inference latency by hardware" });
+  for (const value of ["1,440.94", "2,495.31", "70.63", "86.56", "4.38", "6.25", "≈329×", "≈399×", "not real-time driving validation"]) {
+    await expect(benchmark).toContainText(value);
+  }
   const main = page.getByRole("main");
   const scopes = main.getByRole("list", { name: "Research tasks" });
   await expect(scopes.getByRole("heading")).toHaveText(["Detection", "Classification", "Semantic segmentation"]);
@@ -146,14 +149,21 @@ test("doctoral research keeps tasks, dates, publications and published results d
   await expect(table.getByRole("row", { name: /mAP at IoU 0.5/ })).toContainText("88.31%87.30%");
   await expect(table.getByRole("row", { name: /Power, Jetson/ })).toContainText("2.38 W2.44 W");
 
-  const figures = main.getByRole("list", { name: "Published figures" });
-  await expect(figures.getByRole("img")).toHaveCount(3);
-  await expect(figures.getByText("CC BY 4.0")).toHaveCount(3);
+  await expect(main.getByRole("link", { name: "Figure 21 of the IEEE Access article" })).toHaveAttribute("href", "https://doi.org/10.1109/ACCESS.2021.3097969");
+  await main.getByText("Training loss and precision–recall").click();
+  const figures = main.getByRole("list", { name: "Published plots" });
+  await expect(figures.getByRole("img")).toHaveCount(4);
+  await expect(figures.getByText("CC BY 4.0")).toHaveCount(4);
   const open = figures.getByRole("link", { name: /Open full size/ }).first();
   await open.focus();
   await expect(open).toBeFocused();
 
+  const datasets = main.getByRole("list", { name: "Published datasets" });
+  await expect(datasets.getByRole("link")).toHaveCount(2);
+  await expect(datasets).toContainText("Kaggle license: Not specified");
+
   await expect(main.getByRole("list", { name: "Doctoral research milestones" })).toContainText("July 24, 2023");
+  await expect(main.getByRole("list", { name: "Doctoral research milestones" })).toContainText("January 2022");
   const publications = main.getByRole("region", { name: "Publications" });
   await expect(publications.getByRole("listitem")).toHaveCount(4);
   for (const doi of ["10.1109/ACCESS.2021.3097969", "10.1007/978-3-030-58728-4_5", "10.48550/arXiv.2305.11419", "10.1007/s42979-025-04634-6"]) {

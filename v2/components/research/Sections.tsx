@@ -123,3 +123,42 @@ export function Technologies({ items, secondary }: {
     </div>
   );
 }
+
+// Each scene `name.webp` has a matching enlarged crop `name-sign.webp`.
+export function Detections() {
+  const items = mediaFor("doctoralDetections").filter((item) => item.kind === "image");
+  // Without cleared images, point to the figure in the article instead.
+  if (items.length === 0) {
+    return (
+      <Section id="detections" title="Traffic Sign Detection Examples">
+        <div className={base.copy}>
+          <p>
+            Selected detections with bounding boxes and confidence scores appear in{" "}
+            <a href="https://doi.org/10.1109/ACCESS.2021.3097969">Figure 21 of the IEEE Access article</a> (Lopez-Montiel et al., 2021).
+          </p>
+        </div>
+      </Section>
+    );
+  }
+  return (
+    <Section id="detections" title="Traffic Sign Detection Examples">
+      <ul className={styles.detectionCards} aria-label="Detection examples">
+        {items.map((item) => (
+          <li key={item.src}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export of pre-sized derivatives */}
+            <img className={styles.image} src={item.src} width={item.width} height={item.height} alt={item.alt} loading="lazy" />
+            <div>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export of pre-sized derivatives */}
+              <img src={item.src.replace(".webp", "-sign.webp")} width={240} height={240} alt={`Enlarged crop: ${item.caption}`} loading="lazy" />
+              <p>{item.caption}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className={styles.detectionNote}>
+        Selected best detections from Figure 21 of Lopez-Montiel et al., IEEE Access 9, 2021 (CC BY 4.0), on road photographs from the LISA dataset.
+        Panels cropped from a low-resolution page render; sign crops enlarged. Boxes and scores are as published.
+      </p>
+    </Section>
+  );
+}

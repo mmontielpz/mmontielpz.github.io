@@ -10,9 +10,8 @@ from the article pages and converted to WebP.
 
 | File | Article figure |
 | --- | --- |
-| method.webp | Figure 9 |
-| training-loss.webp | Figure 11 |
-| precision-recall.webp | Figure 14 |
+| loss-s1.webp, loss-s2.webp | Figure 11, one panel each |
+| pr-s1.webp, pr-s2.webp | Figure 14, one panel each |
 
 Photographs `predoctoral-presentation.webp`, `expo-poster.webp` and
 `outreach-talk.webp` are published with the portfolio owner's approval. They are

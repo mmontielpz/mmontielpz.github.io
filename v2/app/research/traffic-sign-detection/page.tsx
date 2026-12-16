@@ -3,12 +3,13 @@ import Link from "next/link";
 import ArtifactLink from "../../../components/ArtifactLink";
 import { DoctoralCover } from "../../../components/research/Covers";
 import styles from "../../../components/research/Research.module.css";
-import { Contributions, Gallery, RecordCards, Section, Technologies, Timeline } from "../../../components/research/Sections";
+import { Contributions, Detections, Gallery, RecordCards, Section, Technologies, Timeline } from "../../../components/research/Sections";
 import Diagram from "../../../components/physical-ai/Diagram";
 import base from "../../../components/physical-ai/PhysicalAi.module.css";
 import { publicationByDoi, publicationDateLabel } from "../../../content/publications";
+import { site } from "../../../content/site";
 import {
-  detectorResults, evaluationDiagram, researchArchitectures, researchContributions, researchEvents, researchPublicationDois,
+  detectorResults, evaluationDiagram, researchArchitectures, researchContributions, researchDatasets, researchEvents, researchPublicationDois,
   researchScopes, researchTechnologies, researchTimeline, trafficSignResearch,
 } from "../../../content/traffic-sign-research";
 import { pageMetadata } from "../../metadata";
@@ -30,6 +31,8 @@ const datasets: Partial<Record<string, string>> = {
   "10.1007/s42979-025-04634-6": trafficSignResearch.lisac,
 };
 
+const kaggle = site.profiles.find((profile) => profile.label === "Kaggle")?.href;
+
 export default function TrafficSignResearchPage() {
   return (
     <article className={base.study}>
@@ -48,7 +51,7 @@ export default function TrafficSignResearchPage() {
             <a className="button button-secondary" href="#publications">Publications <ArrowRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
-        <DoctoralCover id="doctoral-hero" eager />
+        <DoctoralCover id="doctoral-hero" />
       </header>
 
       <Section id="problem" title="Research problem">
@@ -90,8 +93,16 @@ export default function TrafficSignResearchPage() {
             </tbody>
           </table>
         </div>
-        <Gallery slot="doctoralBenchmarking" label="Published figures" />
       </Section>
+
+      <Section id="plots" title="Experimental plots">
+        <details className={styles.plots}>
+          <summary>Training loss and precision–recall</summary>
+          <Gallery slot="doctoralPlots" label="Published plots" />
+        </details>
+      </Section>
+
+      <Detections />
 
       <Section id="trajectory" title="Research milestones">
         <div className={styles.wide}><Timeline label="Doctoral research milestones" items={researchTimeline} /></div>
@@ -135,6 +146,23 @@ export default function TrafficSignResearchPage() {
             );
           })}
         </ul>
+      </Section>
+
+      <Section id="datasets" title="Research Datasets">
+        <div className={styles.wide}>
+          <ul className={styles.datasets} aria-label="Published datasets">
+            {researchDatasets.map((dataset) => (
+              <li key={dataset.name}>
+                <h3><a href={dataset.href}>{dataset.name} on Kaggle</a></h3>
+                <p>{dataset.detail}</p>
+                <p className={styles.date}>{dataset.task} · Kaggle license: {dataset.license}</p>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.detectionNote}>
+            Both derive from the LISA database, whose own terms also apply. <a href={kaggle}>Kaggle profile</a>
+          </p>
+        </div>
       </Section>
 
       <Section id="talks" title="Talks and examinations">

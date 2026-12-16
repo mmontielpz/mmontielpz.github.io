@@ -43,7 +43,7 @@ export const detectorResults = {
 export const researchTimeline = [
   { date: "2020", title: "From robotics integration to efficiency", detail: "Doctoral research began after the autoNOMO perception work, with a narrower question: how much model can an embedded device afford?", scope: "Doctoral research" },
   { date: "2020–2021", title: "Detectors and hardware, measured", detail: "A Springer chapter and an IEEE Access article compared detector and backbone choices across hardware.", scope: "Collaborative studies", links: [{ href: "#publications", label: "Publications" }] },
-  { date: "January 24, 2022", title: "Predoctoral examination", detail: "Presented detector experiments and proposed further model search and optimization. Proposals are not reported here as results.", scope: "Doctoral milestone" },
+  { date: "January 2022", title: "Predoctoral examination", detail: "Presented detector experiments and proposed further model search and optimization. Proposals are not reported here as results.", scope: "Doctoral milestone" },
   { date: "2022–2023", title: "Efficient architecture design", detail: "Developed EGENet, a compact classifier for embedded GPUs. JetSeg followed as a separate segmentation study.", scope: "Doctoral research · Related study", links: [{ href: "/research/egenet/", label: "EGENet" }, { href: "/research/jetseg/", label: "JetSeg" }] },
   { date: "July 24, 2023", title: "Doctoral examination", detail: "Doctorate in Digital Systems, CITEDI-IPN.", scope: "Doctoral milestone" },
   { date: "2025–2026", title: "EGENet journal publication", detail: "Accepted and published online in December 2025, in the 2026 issue of SN Computer Science, after the doctorate.", scope: "Later publication", links: [{ href: "https://doi.org/10.1007/s42979-025-04634-6", label: "Journal article" }] },
@@ -69,9 +69,27 @@ export const researchArchitectures = ["SSD", "Faster R-CNN", "FPN", "MobileNet",
 
 export const researchEvents = [
   { date: "December 2, 2021", dateTime: "2021-12-02", type: "Talk", title: "Intelligent algorithms for autonomous vehicles", detail: "CITEDI-IPN Ciencia Abierta, listed in the archived event program.", href: "https://web.archive.org/web/20250714153247/https://citedi.mx/ciencia_abierta_computacion/files/Ciencia%20abierta_poster_Citedi_QR.pdf#page=2" },
-  { date: "January 24, 2022", dateTime: "2022-01-24", type: "Examination", title: "Predoctoral examination on traffic-sign detection", detail: "CITEDI-IPN." },
+  { date: "January 2022", dateTime: "2022-01", type: "Examination", title: "Predoctoral examination on traffic-sign detection", detail: "CITEDI-IPN." },
   { date: "May 17, 2023", dateTime: "2023-05-17", type: "Talk", title: "AI behind autonomous vehicle technology", detail: "CITEDI-IPN spring seminar, listed in the program." },
   { date: "July 24, 2023", dateTime: "2023-07-24", type: "Examination", title: "Doctoral examination", detail: "Doctorate in Digital Systems, CITEDI-IPN." },
+] as const;
+
+// Sizes and licenses as listed on Kaggle, checked 2026-12-15.
+export const researchDatasets = [
+  {
+    name: "Tiny LISA",
+    task: "Detection",
+    href: trafficSignResearch.tinyLisa,
+    detail: "900 annotated images in nine sign classes, a subset of the LISA database prepared for the IEEE Access study.",
+    license: "Not specified",
+  },
+  {
+    name: "LISAC",
+    task: "Classification",
+    href: trafficSignResearch.lisac,
+    detail: "Classification adaptation of LISA, used to evaluate EGENet.",
+    license: "CC BY-SA 4.0",
+  },
 ] as const;
 
 export const researchPublicationDois = [

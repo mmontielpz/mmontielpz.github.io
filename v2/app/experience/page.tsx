@@ -15,6 +15,7 @@ export default function ExperiencePage() {
       <p className="page-intro">
         From computer engineering and graduate research to embedded vision, university teaching, and applied AI engineering.
       </p>
+      <p>Public research datasets: <a href="https://www.kaggle.com/mmontiel">Kaggle profile</a>.</p>
       <section className="section-block" aria-labelledby="journey-heading">
         <div className="section-head"><h2 id="journey-heading">Professional journey</h2></div>
         <JourneyTimeline />

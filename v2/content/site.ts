@@ -13,6 +13,7 @@ export const site = {
     { label: "Google Scholar", href: "https://scholar.google.es/citations?user=ejQAKasAAAAJ", handle: "Miguel López-Montiel" },
     { label: "alphaXiv", href: "https://www.alphaxiv.org/@miguel-lopez-montiel", handle: "@miguel-lopez-montiel" },
     { label: "Hugging Face", href: "https://huggingface.co/mmontielpz", handle: "@mmontielpz" },
+    { label: "Kaggle", href: "https://www.kaggle.com/mmontiel", handle: "@mmontiel" },
     { label: "X / Twitter", href: "https://x.com/mmontielpz", handle: "@mmontielpz" },
   ],
   navigation: [

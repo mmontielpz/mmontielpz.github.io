@@ -34,7 +34,8 @@ export default function AboutPage() {
       <p>
         I’ve taught at Universidad Autónoma de Baja California and continue to write about{" "}
         <Link href="/writing/">machine learning fundamentals and coding-agent experiments</Link>. You can find my academic and
-        professional history on the <Link href="/experience/">Experience page</Link>.
+        professional history on the <Link href="/experience/">Experience page</Link>, and public research datasets on{" "}
+        <a href="https://www.kaggle.com/mmontiel">Kaggle</a>.
       </p>
     </article>
   );

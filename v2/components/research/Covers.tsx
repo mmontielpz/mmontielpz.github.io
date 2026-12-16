@@ -1,3 +1,4 @@
+import { Cpu, Gpu, Grid3x3 } from "lucide-react";
 import { mediaFor } from "../../content/research-media";
 import base from "../physical-ai/PhysicalAi.module.css";
 import styles from "./Research.module.css";
@@ -29,37 +30,39 @@ function VehicleConcept({ id }: { id: string }) {
   );
 }
 
-// IEEE Access 2021, Table 7. S1: SSD MobileNet v1 FPN. S2: SSD ResNet50 v1 FPN.
-const latency = [
-  { hardware: "CPU", values: [1440.94, 2495.31] },
-  { hardware: "GPU", values: [70.63, 86.56] },
-  { hardware: "TPU", values: [4.38, 6.25] },
+// IEEE Access 2021, Table 7 (latency) and Table 6 (devices). Speedups are CPU latency / TPU latency.
+const hardware = [
+  { name: "CPU", device: "AMD Ryzen 5 3600", icon: Cpu, mobileNet: "1,440.94", resNet: "2,495.31" },
+  { name: "GPU", device: "RTX 2060 SUPER", icon: Gpu, mobileNet: "70.63", resNet: "86.56" },
+  { name: "TPU", device: "Cloud TPU v2-8", icon: Grid3x3, mobileNet: "4.38", resNet: "6.25" },
 ];
-const ticks = [1, 10, 100, 1000, 10000];
-const position = (value: number) => `${(Math.log10(value) / 4) * 100}%`;
-const format = (value: number) => value.toLocaleString("en-US", { minimumFractionDigits: 2 });
+const speedups = [{ model: "MobileNet v1", factor: 329 }, { model: "ResNet50 v1", factor: 399 }];
 
-function LatencyChart({ id }: { id: string }) {
+function HardwareBenchmark({ id }: { id: string }) {
   return (
     <figure className={base.cover} aria-labelledby={`${id}-title`}>
-      <div className={styles.chart}>
-        <p className={styles.chartTitle} id={`${id}-title`}>Inference latency by hardware</p>
-        <p className={styles.legend}><span><i className={styles.s1} />MobileNet v1</span><span><i className={styles.s2} />ResNet50 v1</span></p>
-        <ul>
-          {latency.map(({ hardware, values }) => (
-            <li key={hardware}>
-              <span className={styles.hardware}>{hardware}</span>
-              <span className={styles.track} aria-hidden="true">
-                {values.map((value, index) => <i key={value} className={index ? styles.s2 : styles.s1} style={{ left: position(value) }} />)}
-              </span>
-              <span className={styles.values}>MobileNet {format(values[0])} ms · ResNet50 {format(values[1])} ms</span>
+      <div className={styles.bench}>
+        <p className={styles.benchTitle} id={`${id}-title`}>Inference latency by hardware</p>
+        <ul className={styles.devices} aria-label="Published inference latency">
+          {hardware.map(({ name, device, icon: Icon, mobileNet, resNet }) => (
+            <li key={name}>
+              <Icon size={28} aria-hidden="true" />
+              <p className={styles.device}><strong>{name}</strong><span>{device}</span></p>
+              <dl>
+                <div><dt>MobileNet v1</dt><dd>{mobileNet} <span>ms</span></dd></div>
+                <div><dt>ResNet50 v1</dt><dd>{resNet} <span>ms</span></dd></div>
+              </dl>
             </li>
           ))}
         </ul>
-        <div className={styles.axis} aria-hidden="true">{ticks.map((tick) => <span key={tick} style={{ left: position(tick) }}>{tick.toLocaleString("en-US")}</span>)}</div>
-        <p className={styles.axisLabel}>Milliseconds, logarithmic scale · lower is faster</p>
+        <div className={styles.speedups}>
+          <p>CPU to TPU speedup</p>
+          <ul>{speedups.map(({ model, factor }) => <li key={model}><strong>≈{factor}×</strong> <span>{model}</span></li>)}</ul>
+        </div>
       </div>
-      <figcaption>SSD detectors with FPN. Data: Table 7, Lopez-Montiel et al., IEEE Access 9, 2021.</figcaption>
+      <figcaption>
+        SSD detectors with FPN, Table 7. Cloud TPU is a cloud service, not an embedded target. Research benchmark, not real-time driving validation.
+      </figcaption>
     </figure>
   );
 }
@@ -69,7 +72,6 @@ export function AutonomoCover({ id, eager }: { id: string; eager?: boolean }) {
   return photo ? <MediaFigure media={photo} eager={eager} /> : <VehicleConcept id={id} />;
 }
 
-export function DoctoralCover({ id, eager }: { id: string; eager?: boolean }) {
-  const [photo] = mediaFor("doctoralCover");
-  return photo ? <MediaFigure media={photo} eager={eager} /> : <LatencyChart id={id} />;
+export function DoctoralCover({ id }: { id: string }) {
+  return <HardwareBenchmark id={id} />;
 }

@@ -38,8 +38,9 @@ export type MediaSlot =
   | "autonomoPerception"
   | "autonomoEvents"
   | "doctoralCover"
-  | "doctoralBenchmarking"
   | "doctoralExperiments"
+  | "doctoralPlots"
+  | "doctoralDetections"
   | "doctoralOutreach";
 
 // Publication-cleared media only. Record provenance and clearance in
@@ -70,22 +71,19 @@ const publishedMedia: Partial<Record<MediaSlot, readonly ResearchMedia[]>> = {
       alt: "Miguel López presenting a slide to an audience.",
       caption: "Academic outreach talk." },
   ],
-  doctoralBenchmarking: [
-    {
-      kind: "image", src: `${folder}/method.webp`, width: 1637, height: 366, fullSize: true,
-      alt: "Four stages in sequence: data selection, hardware selection, model selection, and embedded application.",
-      caption: `The published evaluation methodology. Figure 9, cropped. ${access}.`,
-    },
-    {
-      kind: "image", src: `${folder}/training-loss.webp`, width: 660, height: 770, fullSize: true,
-      alt: "Training loss over 100 epochs for the MobileNet and ResNet50 detectors. Classification, localization, and total loss fall steeply and then level off.",
-      caption: `Training loss on the workstation GPU. Figure 11, cropped. ${access}.`,
-    },
-    {
-      kind: "image", src: `${folder}/precision-recall.webp`, width: 800, height: 805, fullSize: true,
-      alt: "Precision and recall curves on GPU. Mean average precision is 88.31 percent for MobileNet and 87.30 percent for ResNet50.",
-      caption: `Precision–recall on the workstation GPU. Figure 14, cropped. ${access}.`,
-    },
+  doctoralPlots: [
+    { kind: "image", src: `${folder}/loss-s1.webp`, width: 800, height: 400, fullSize: true,
+      alt: "Training loss over 100 epochs for the MobileNet detector. Total loss ends at 0.3512.",
+      caption: `MobileNet v1 training loss. Figure 11(a), cropped to one panel. ${access}.` },
+    { kind: "image", src: `${folder}/loss-s2.webp`, width: 800, height: 400, fullSize: true,
+      alt: "Training loss over 100 epochs for the ResNet50 detector. Total loss ends at 0.1607.",
+      caption: `ResNet50 v1 training loss. Figure 11(b), cropped to one panel. ${access}.` },
+    { kind: "image", src: `${folder}/pr-s1.webp`, width: 800, height: 400, fullSize: true,
+      alt: "Precision and recall curves for MobileNet on GPU. Mean average precision 88.31 percent.",
+      caption: `MobileNet v1 precision–recall. Figure 14(a), cropped to one panel. ${access}.` },
+    { kind: "image", src: `${folder}/pr-s2.webp`, width: 800, height: 400, fullSize: true,
+      alt: "Precision and recall curves for ResNet50 on GPU. Mean average precision 87.30 percent.",
+      caption: `ResNet50 v1 precision–recall. Figure 14(b), cropped to one panel. ${access}.` },
   ],
 };
 
