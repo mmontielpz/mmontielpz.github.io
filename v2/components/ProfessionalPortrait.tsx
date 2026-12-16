@@ -1,15 +1,11 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import Image from "next/image";
 import styles from "./ProfessionalPortrait.module.css";
+import { portrait } from "../content/portrait";
 
-const asset = "portraits/miguel-lopez.jpg";
-
-export default function ProfessionalPortrait({ about = false }: { about?: boolean }) {
-  if (!existsSync(join(process.cwd(), "public", asset))) return null;
+export default function ProfessionalPortrait() {
   return (
-    <div className={`${styles.frame}${about ? ` ${styles.about}` : ""}`} data-professional-portrait>
-      <Image src={`/${asset}`} alt="Miguel López" fill unoptimized sizes="(max-width: 650px) 220px, 264px" />
+    <div className={styles.frame} data-professional-portrait>
+      <Image src={portrait.src} alt={portrait.alt} width={portrait.size} height={portrait.size} unoptimized />
     </div>
   );
 }

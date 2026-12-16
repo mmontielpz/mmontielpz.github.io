@@ -2,12 +2,6 @@
   padding-block: clamp(0rem, 2vw, 1.5rem) 0;
 }
 
-.hero:has([data-professional-portrait]) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(12rem, 16.5rem);
-  align-items: center;
-  gap: 2rem;
-}
 
 .name {
   margin: 0 0 .65rem;
@@ -133,8 +127,7 @@
 }
 
 @media (max-width: 560px) {
-  .hero:has([data-professional-portrait]) { grid-template-columns: 1fr; gap: 1rem; }
-  .expertise, .stack, .trajectory { grid-template-columns: 1fr; }
+    .expertise, .stack, .trajectory { grid-template-columns: 1fr; }
   .profiles { gap: .25rem .9rem; }
   .actions > a { padding-inline: .85rem; }
 }

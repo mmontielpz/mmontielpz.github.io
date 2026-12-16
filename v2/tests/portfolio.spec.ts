@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const origin = "https://miguelmontiel.com";
 const preview = `${origin}/og-card.png`;
-const identity = "Miguel López, Ph.D.";
+const identity = "Miguel López-Montiel, Ph.D.";
 const specialization = "AI & Machine Learning Engineer";
 
 test("homepage gives readers a keyboard-accessible path from expertise to work and contact", async ({ page }) => {
@@ -242,4 +242,18 @@ test("design: no page scrolls sideways at any target width", async ({ page }, in
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${path} at ${width}`).toBeLessThanOrEqual(0);
     }
   }
+});
+
+test("the portrait is on About only, described, loaded and referenced for the person", async ({ page, request }) => {
+  await page.goto("/about/");
+  const image = page.locator("[data-professional-portrait] img");
+  await expect(image).toHaveAttribute("alt", /Portrait of Miguel López-Montiel/);
+  await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(660);
+  const box = (await image.boundingBox())!;
+  expect(Math.abs(box.width - box.height)).toBeLessThan(1);
+  await page.goto("/");
+  await expect(page.locator("[data-professional-portrait]")).toHaveCount(0);
+  const data = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(data.join(" ")).toContain("https://miguelmontiel.com/portraits/miguel-lopez.jpg");
+  expect((await request.get("/portraits/miguel-lopez.jpg")).status()).toBe(200);
 });

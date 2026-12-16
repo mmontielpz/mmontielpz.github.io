@@ -8,7 +8,7 @@ import { pageMetadata } from "../metadata";
 
 export const metadata = pageMetadata({
   title: "About",
-  description: "Miguel López (Miguel Lopez-Montiel) on his Ph.D. research, applied AI engineering, Physical AI, and open-source agentic systems.",
+  description: "Miguel López-Montiel on his Ph.D. research, applied AI engineering, Physical AI, and open-source agentic systems.",
   path: "/about/",
 });
 
@@ -16,10 +16,10 @@ export default function AboutPage() {
   return (
     <article className="prose">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", url: `${site.url}/about/`, mainEntity: personRef }} />
-      <ProfessionalPortrait about />
+      <ProfessionalPortrait />
       <h1>About</h1>
       <p className="page-intro">
-        I’m Miguel López (published as {site.publishedName}), an AI and machine learning engineer with a Ph.D. in Digital Systems from CITEDI-IPN.
+        I’m Miguel López-Montiel (published as {site.publishedName}), an AI and machine learning engineer with a Ph.D. in Digital Systems from CITEDI-IPN.
         I started in <Link href="/research/#autonomous-systems">autonomous vehicle perception and robotics</Link>, where working with limited compute shaped the questions I ask about vision models.
         That path runs from the <Link href="/work/autonomo-mini/">autoNOMO Mini institutional research</Link> (2017–2020) to my{" "}
         <Link href="/research/traffic-sign-detection/">doctoral research on efficient deep learning for traffic-sign detection and classification</Link> (2020–2023).

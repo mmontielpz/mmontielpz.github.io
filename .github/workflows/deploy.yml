@@ -36,6 +36,15 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm run acceptance
+      # Compare with the live site before it is replaced. Never blocks the deployment.
+      - name: List changed URLs for IndexNow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs detect out "$RUNNER_TEMP/indexnow-urls.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        continue-on-error: true
+        with:
+          name: indexnow-urls
+          path: ${{ runner.temp }}/indexnow-urls.txt
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v5
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v3
         with:
@@ -50,3 +59,22 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v4
+
+  # Runs only after a successful deployment. A failure here leaves the deployment in place.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: indexnow-urls
+          path: indexnow
+      - run: node v2/scripts/indexnow.mjs submit indexnow/indexnow-urls.txt
