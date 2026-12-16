@@ -11,6 +11,7 @@ export type JourneyMilestone = {
   description?: string;
   evidence: readonly { label: string; href: string }[];
   featured?: boolean;
+  kind?: "role" | "education";
 };
 
 const roles = experience.map((entry): JourneyMilestone => ({
@@ -22,6 +23,7 @@ const roles = experience.map((entry): JourneyMilestone => ({
   description: entry.summary,
   evidence: entry.evidence,
   featured: entry.featured,
+  kind: "role",
 }));
 
 const degrees = education.map((entry): JourneyMilestone => ({
@@ -32,6 +34,7 @@ const degrees = education.map((entry): JourneyMilestone => ({
   context: entry.institution,
   description: entry.description,
   evidence: entry.evidence,
+  kind: "education",
 }));
 
 const proceedings = talksAndProceedings.map((entry): JourneyMilestone => ({

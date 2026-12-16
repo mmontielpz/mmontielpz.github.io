@@ -36,7 +36,7 @@ export function ImplementationIdentity() {
 
 function Sign({ kind }: { kind: "speed" | "stop" | "yield" }) {
   return <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-    {kind === "speed" ? <><circle cx="50" cy="50" r="39" fill="#f4f4ef" stroke="#b94444" strokeWidth="9" /><text x="50" y="64" textAnchor="middle" fill="#1a2225" fontSize="40" fontWeight="700">50</text></> : kind === "stop" ? <><path d="M32 7H68L93 32V68L68 93H32L7 68V32Z" fill="#ac3c3c" stroke="#f4f4ef" strokeWidth="3" /><text x="50" y="58" textAnchor="middle" fill="#fff" fontSize="25" fontWeight="700">STOP</text></> : <path d="M9 16H91L50 88Z" fill="#f4f4ef" stroke="#b94444" strokeWidth="9" strokeLinejoin="round" />}
+    {kind === "speed" ? <><circle cx="50" cy="50" r="39" fill="#f4f4ef" stroke="#b94444" strokeWidth="9" /><text x="50" y="64" textAnchor="middle" fill="#151515" fontSize="40" fontWeight="700">50</text></> : kind === "stop" ? <><path d="M32 7H68L93 32V68L68 93H32L7 68V32Z" fill="#ac3c3c" stroke="#f4f4ef" strokeWidth="3" /><text x="50" y="58" textAnchor="middle" fill="#fff" fontSize="25" fontWeight="700">STOP</text></> : <path d="M9 16H91L50 88Z" fill="#f4f4ef" stroke="#b94444" strokeWidth="9" strokeLinejoin="round" />}
   </svg>;
 }
 
@@ -51,7 +51,7 @@ export function TrafficSignDomain() {
 
 function FeatureVolume({ size, depth }: { size: number; depth: number }) {
   return <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-    {Array.from({ length: depth }, (_, index) => <g key={index}><rect x={8 + index * 4} y={20 - index * 2} width={size} height={size} fill="#20383f" fillOpacity=".8" stroke="#80baca" strokeWidth="1" />{index === depth - 1 && <path d={`M${8 + index * 4 + size / 2} ${20 - index * 2}v${size}`} stroke="#80baca" opacity=".35" />}</g>)}
+    {Array.from({ length: depth }, (_, index) => <g key={index}><rect x={8 + index * 4} y={20 - index * 2} width={size} height={size} fill="#1c1c1c" fillOpacity=".8" stroke="#80baca" strokeWidth="1" />{index === depth - 1 && <path d={`M${8 + index * 4 + size / 2} ${20 - index * 2}v${size}`} stroke="#80baca" opacity=".35" />}</g>)}
   </svg>;
 }
 
@@ -87,7 +87,7 @@ function Kernel({ axis = "square", dilated = false }: { axis?: "square" | "horiz
   return <svg viewBox="0 0 70 70" aria-hidden="true" focusable="false">{Array.from({ length: 49 }, (_, i) => {
     const x = i % 7, y = Math.floor(i / 7), positions = dilated ? [1, 3, 5] : [2, 3, 4];
     const active = axis === "horizontal" ? y === 3 && positions.includes(x) : axis === "vertical" ? x === 3 && positions.includes(y) : positions.includes(x) && positions.includes(y);
-    return <rect key={i} x={3 + x * 9} y={3 + y * 9} width="7" height="7" rx="1" fill={active ? "#83c5d2" : "#253239"} />;
+    return <rect key={i} x={3 + x * 9} y={3 + y * 9} width="7" height="7" rx="1" fill={active ? "#83c5d2" : "#2c2c2c"} />;
   })}</svg>;
 }
 

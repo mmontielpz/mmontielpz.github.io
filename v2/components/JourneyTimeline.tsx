@@ -2,10 +2,14 @@ import Link from "next/link";
 import { journey } from "../content/journey";
 import styles from "./JourneyTimeline.module.css";
 
-export default function JourneyTimeline({ compact = false }: { compact?: boolean }) {
-  const milestones = compact ? journey.filter(({ featured }) => featured) : journey;
+type Group = "role" | "education" | "milestone";
+
+export default function JourneyTimeline({ compact = false, group, label = "Career milestones" }: { compact?: boolean; group?: Group; label?: string }) {
+  const milestones = compact
+    ? journey.filter(({ featured }) => featured)
+    : journey.filter(({ kind }) => !group || (kind ?? "milestone") === group);
   return (
-    <ol className={styles.timeline} aria-label="Career milestones">
+    <ol className={styles.timeline} aria-label={label}>
       {milestones.map(({ id, period, title, context, description, evidence }) => (
         <li key={id} id={compact ? undefined : id}>
           <p className={styles.period}>{period}</p>

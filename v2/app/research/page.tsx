@@ -78,6 +78,15 @@ export default function ResearchPage() {
         efficient semantic segmentation, and collaborative research on industrial welding inspection.
       </p>
 
+      <nav className="jump-links" aria-label="On this page">
+        <ul>
+          <li><a href="#case-studies-heading">Case studies</a></li>
+          <li><a href="#areas-heading">Applied research</a></li>
+          <li><a href="#autonomous-systems">Autonomous systems</a></li>
+          <li><a href="#publications-heading">Publications</a></li>
+        </ul>
+      </nav>
+
       <section className="section-block" aria-labelledby="case-studies-heading" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
         <h2 id="case-studies-heading">Interactive Research Case Studies</h2>
         <div className="card-grid">

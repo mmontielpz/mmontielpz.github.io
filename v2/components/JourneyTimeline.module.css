@@ -31,14 +31,14 @@
   left: calc(var(--rail) - .25rem);
   width: .6rem;
   height: .6rem;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--line);
   border-radius: 50%;
   background: var(--background);
   content: "";
 }
 
 .timeline > li:last-child { padding-bottom: 0; }
-.period { margin: 0; padding-right: .65rem; color: var(--accent); font: .82rem/1.6 ui-monospace, monospace; }
+.period { margin: 0; padding-right: .65rem; color: var(--muted); font: .8125rem/1.7 var(--font-mono), ui-monospace, monospace; }
 .entry h3 { margin: 0 0 .15rem; font-size: 1.06rem; }
 .entry p { max-width: 43rem; margin: .2rem 0 .45rem; color: var(--muted); }
 .entry .context { color: var(--foreground); font-size: .87rem; font-weight: 600; }

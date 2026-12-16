@@ -108,7 +108,7 @@
 .coverSight { stroke-dasharray: 4 5; }
 .coverCameraField, .coverPick { fill: color-mix(in srgb, var(--accent) 12%, transparent); }
 .coverMachine { stroke: var(--foreground); stroke-width: 1.9; stroke-linejoin: round; }
-.coverLabels { fill: var(--muted); font: 15px ui-monospace, monospace; }
+.coverLabels { fill: var(--muted); font: 15px var(--font-mono), ui-monospace, monospace; }
 
 .gallery, .engineeringCards {
   display: grid;
