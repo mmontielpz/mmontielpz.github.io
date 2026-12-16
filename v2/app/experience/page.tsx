@@ -1,5 +1,5 @@
 import JourneyTimeline from "../../components/JourneyTimeline";
-import { academicService, appliedAIFocus, conferencePresentations, honors, itjRole, languageAssessment, selectedTalks, technicalExperience, workshops } from "../../content/experience";
+import { academicService, appliedAIFocus, conferencePresentations, honors, itjRole, languageAssessment, professionalDevelopment, selectedTalks, technicalExperience, workshops } from "../../content/experience";
 import { pageMetadata } from "../metadata";
 
 export const metadata = pageMetadata({
@@ -24,6 +24,13 @@ export default function ExperiencePage() {
         <h2 id="applied-ai-heading">Applied AI at {itjRole.organization}</h2>
         <p className="page-intro">{appliedAIFocus}</p>
       </section>
+      <section className="section-block prose" aria-labelledby="department-site-heading">
+        <h2 id="department-site-heading">ITJ Labs department website</h2>
+        <p>
+          I built the <a href="https://itj-labs.github.io/department-site/">ITJ Labs department website</a> with Hugo, shared design tokens, and
+          GitHub Actions deployment (<a href="https://github.com/ITJ-Labs/department-site">source</a>).
+        </p>
+      </section>
       <section className="section-block prose" aria-labelledby="technical-experience-heading">
         <h2 id="technical-experience-heading">Collaborative technical experience</h2>
         <ul>{technicalExperience.map(({ area, detail }) => <li key={area}><strong>{area}:</strong> {detail}</li>)}</ul>
@@ -40,6 +47,10 @@ export default function ExperiencePage() {
         <ul>{selectedTalks.map((item) => <li key={item.title}><strong>{item.title}.</strong> {item.venue}, {item.date}.</li>)}</ul>
         <h3>Conference presentations</h3>
         <ul>{conferencePresentations.map((item) => <li key={item.title}><strong>{item.title}.</strong> {item.venue}, {item.date}. {item.role}.</li>)}</ul>
+      </section>
+      <section className="section-block prose" aria-labelledby="development-heading">
+        <h2 id="development-heading">Professional development</h2>
+        <ul>{professionalDevelopment.map((item) => <li key={item}>{item}</li>)}</ul>
       </section>
       <section className="section-block prose" aria-labelledby="academic-service-heading">
         <h2 id="academic-service-heading">Academic service</h2>

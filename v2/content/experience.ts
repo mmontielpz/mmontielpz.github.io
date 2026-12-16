@@ -129,6 +129,12 @@ export const technicalExperience = [
   { area: "Technical training", detail: "PyTorch, convolutional neural networks (CNNs), Claude, and GitHub Copilot" },
 ] as const;
 
+export const professionalDevelopment = [
+  "Claude Certified Architect preparation program, ITJ internal training (2026)",
+  "ITJ Leadership University (2024–2026)",
+  "Performance evaluation and improvement plan training for managers, ITJ (2025–2026)",
+] as const;
+
 export const academicService = [
   "Peer reviewer for Neural Computing and Applications and Cybernetics and Systems (2024)",
   "External research collaboration",
@@ -143,11 +149,14 @@ export const honors = [
 ] as const;
 
 export const workshops = [
+  { date: "March 5–6, 2025", title: "Build and train CNNs for image classification with PyTorch", venue: "ITJ miCoach, online, co-instructor" },
+  { date: "November 19–20, 2024", title: "Practical deep learning with PyTorch bootcamp", venue: "ITJ miCoach, online, co-instructor" },
   { date: "December 3, 2022", title: "Introduction to artificial intelligence and deep learning", venue: "Universidad de Tijuana" },
   { date: "November 9, 2022", title: "Applications of machine learning and data science", venue: "CITEDI-IPN" },
 ] as const;
 
 export const selectedTalks = [
+  { date: "September 5, 2024", title: "Deep understanding of deep learning", venue: "ITJ miCoach Tech Talk, online, co-speaker" },
   { date: "February 14, 2023", title: "The science behind autonomous vehicles", venue: "Universidad Politécnica de Baja California" },
   { date: "December 3, 2022", title: "Artificial intelligence and autonomous vehicles", venue: "Universidad de Tijuana" },
   { date: "November 2022", title: "Autumn Seminar on Digital Systems", venue: "Universidad Tecnológica de Tijuana" },
