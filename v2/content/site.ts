@@ -16,6 +16,11 @@ export const site = {
     { label: "Kaggle", href: "https://www.kaggle.com/mmontiel", handle: "@mmontiel" },
     { label: "X / Twitter", href: "https://x.com/mmontielpz", handle: "@mmontielpz" },
   ],
+  academicProfiles: [
+    { label: "OpenAlex", href: "https://openalex.org/A5065191681" },
+    { label: "DBLP", href: "https://dblp.org/pid/298/2846.html" },
+    { label: "ResearchGate", href: "https://www.researchgate.net/profile/Miguel-Lopez-Montiel-3" },
+  ],
   navigation: [
     { label: "Work", href: "/work/" },
     { label: "Research", href: "/research/" },

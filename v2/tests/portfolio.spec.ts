@@ -145,3 +145,20 @@ test("static pages have page-specific social metadata and a shared 1200 × 630 P
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
   expect((await request.get("/favicon.svg")).ok()).toBeTruthy();
 });
+
+test("experience and research list verified service, honors and roles", async ({ page }) => {
+  await page.goto("/experience/");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("region", { name: "Academic service" })).toContainText("Neural Computing and Applications and Cybernetics and Systems");
+  await expect(main.getByRole("region", { name: "Honors and awards" }).getByRole("listitem")).toHaveCount(4);
+  await expect(main.getByRole("listitem").filter({ hasText: "Quantum computing meets skin cancer diagnosis. SPIE" })).toContainText("Coauthor.");
+  await page.goto("/research/");
+  await expect(page.getByRole("region", { name: "Applied and collaborative research" }).getByRole("heading", { level: 3 })).toHaveCount(3);
+  await expect(page.getByRole("main").getByRole("link", { name: "DBLP" })).toHaveAttribute("href", "https://dblp.org/pid/298/2846.html");
+});
+
+test("contact headings step down one level at a time", async ({ page }) => {
+  await page.goto("/contact/");
+  const levels = await page.getByRole("main").locator("h1, h2, h3").evaluateAll((nodes) => nodes.map((node) => Number(node.tagName[1])));
+  expect(levels.every((level, index) => index === 0 || level - levels[index - 1] <= 1)).toBe(true);
+});

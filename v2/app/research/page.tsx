@@ -2,7 +2,8 @@ import Link from "next/link";
 import ArtifactLink from "../../components/ArtifactLink";
 import ResearchFeature from "../../components/research/Features";
 import { historicalResearch, orcidRecord } from "../../content/experience";
-import { egenetPublication, jetsegPublication, priorityPublications, publicationDateLabel, publications, publicationVerificationDate } from "../../content/publications";
+import { egenetPublication, jetsegPublication, priorityPublications, publicationByDoi, publicationDateLabel, publications, publicationVerificationDate } from "../../content/publications";
+import { site } from "../../content/site";
 import { pageMetadata } from "../metadata";
 
 export const metadata = pageMetadata({
@@ -21,6 +22,24 @@ const caseStudies = [
     publication: jetsegPublication,
     title: "JetSeg — Real-Time Semantic Segmentation",
     summary: "An arXiv preprint on efficient road-scene segmentation, with a public PyTorch implementation and documented limits on historical measurements.",
+  },
+];
+
+const researchAreas = [
+  {
+    title: "Industrial computer vision",
+    summary: "Vision transformers for aluminum TIG weld inspection, developed with ITJ Labs coauthors, reporting 98–99% accuracy across binary and multiclass tasks on datasets of 2,400 to 8,000 images. I was corresponding author, led project administration, and shared methodology, supervision, and review.",
+    works: [["Journal article", "10.3390/mca30020024"], ["Conference paper", "10.1117/12.3063965"]],
+  },
+  {
+    title: "Biomedical imaging",
+    summary: "Coauthored studies applying deep learning to skin cancer, COVID-19, and spine lesion images.",
+    works: [["Skin cancer", "10.1007/978-3-031-88279-1_1"], ["COVID-19", "10.1007/978-3-031-55684-5_6"], ["Spine lesions", "10.1117/12.3064112"]],
+  },
+  {
+    title: "Quantum machine learning",
+    summary: "Collaborative work on quanvolutional, hybrid, and continuous-variable quantum neural networks for image classification.",
+    works: [["MedMNIST", "10.1088/1402-4896/ae7bd1"], ["Hybrid quantum layer", "10.1117/12.3027860"], ["Quanvolution", "10.1007/978-3-031-28999-6_4"]],
   },
 ];
 
@@ -72,6 +91,21 @@ export default function ResearchPage() {
         </div>
       </section>
 
+      <section className="section-block" aria-labelledby="areas-heading">
+        <h2 id="areas-heading">Applied and collaborative research</h2>
+        <div className="card-grid">
+          {researchAreas.map(({ title, summary, works }) => (
+            <article key={title} className="card">
+              <h3>{title}</h3>
+              <p>{summary}</p>
+              <div className="card-links">
+                {works.map(([label, doi]) => <a key={doi} href={publicationByDoi(doi).url}>{label}</a>)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="section-block" aria-labelledby="trajectory-heading">
         <h2 id="trajectory-heading">Autonomous systems research</h2>
         <div className="card-grid">
@@ -101,7 +135,7 @@ export default function ResearchPage() {
 
       <section className="section-block" aria-labelledby="publications-heading">
         <h2 id="publications-heading">Publications and preprints</h2>
-        <p className="page-intro">Bibliographic records checked on <time dateTime={publicationVerificationDate}>December 14, 2026</time>. <a href={orcidRecord.href}>ORCID profile</a></p>
+        <p className="page-intro">Bibliographic records checked on <time dateTime={publicationVerificationDate}>December 14, 2026</time>. <a href={orcidRecord.href}>ORCID profile</a>{site.academicProfiles.map((p) => <span key={p.href}> · <a href={p.href}>{p.label}</a></span>)}</p>
         <ul className="pub-list">
           {publications.map((publication) => (
             <li key={publication.doi} className="pub-item">

@@ -18,6 +18,7 @@ export default function ContactPage() {
         For applied AI or machine learning engineering roles, research inquiries, and open-source collaboration, use the public profiles below.
       </p>
 
+      <h2 className="visually-hidden">Professional profiles</h2>
       <div className="card-grid" style={{ marginBottom: "2rem" }}>
         {site.profiles.map((p) => (
           <article key={p.href} className="card">
@@ -26,6 +27,9 @@ export default function ContactPage() {
           </article>
         ))}
       </div>
+
+      <h2>Academic indexes</h2>
+      <ul>{site.academicProfiles.map((p) => <li key={p.href}><a href={p.href}>{p.label}</a></li>)}</ul>
 
       <div className="notice-box">
         <strong>CV &amp; Direct Email:</strong> A public downloadable CV PDF and direct email address are omitted

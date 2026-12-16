@@ -1,5 +1,5 @@
 import JourneyTimeline from "../../components/JourneyTimeline";
-import { academicService, appliedAIFocus, itjRole, languageAssessment, technicalExperience } from "../../content/experience";
+import { academicService, appliedAIFocus, conferencePresentations, honors, itjRole, languageAssessment, selectedTalks, technicalExperience, workshops } from "../../content/experience";
 import { pageMetadata } from "../metadata";
 
 export const metadata = pageMetadata({
@@ -27,6 +27,19 @@ export default function ExperiencePage() {
       <section className="section-block prose" aria-labelledby="technical-experience-heading">
         <h2 id="technical-experience-heading">Collaborative technical experience</h2>
         <ul>{technicalExperience.map(({ area, detail }) => <li key={area}><strong>{area}:</strong> {detail}</li>)}</ul>
+      </section>
+      <section className="section-block prose" aria-labelledby="honors-heading">
+        <h2 id="honors-heading">Honors and awards</h2>
+        <ul>{honors.map((honor) => <li key={honor.title}><strong>{honor.year} · {honor.title}.</strong> {honor.detail}</li>)}</ul>
+      </section>
+      <section className="section-block prose" aria-labelledby="talks-heading">
+        <h2 id="talks-heading">Talks and workshops</h2>
+        <h3>Workshops taught</h3>
+        <ul>{workshops.map((item) => <li key={item.title}><strong>{item.title}.</strong> {item.venue}, {item.date}.</li>)}</ul>
+        <h3>Selected talks</h3>
+        <ul>{selectedTalks.map((item) => <li key={item.title}><strong>{item.title}.</strong> {item.venue}, {item.date}.</li>)}</ul>
+        <h3>Conference presentations</h3>
+        <ul>{conferencePresentations.map((item) => <li key={item.title}><strong>{item.title}.</strong> {item.venue}, {item.date}. {item.role}.</li>)}</ul>
       </section>
       <section className="section-block prose" aria-labelledby="academic-service-heading">
         <h2 id="academic-service-heading">Academic service</h2>
