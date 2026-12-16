@@ -11,7 +11,8 @@
     "build": "next build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "playwright test"
+    "test": "playwright test",
+    "acceptance": "node scripts/acceptance.mjs"
   },
   "dependencies": {
     "lucide-react": "1.52.0",
