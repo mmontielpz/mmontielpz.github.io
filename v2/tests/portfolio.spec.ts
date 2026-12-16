@@ -107,7 +107,7 @@ test("static pages have page-specific social metadata and a shared 1200 × 630 P
     ["/research/egenet/", `EGENet — Embedded Traffic-Sign Classification | ${identity}`],
     ["/writing/", `Writing | ${identity}`],
     ["/writing/ai-coding-agents-token-optimization/", `AI Coding Agents: Resource-Aware Engineering Workshop | ${identity}`],
-    ["/writing/mle-from-scratch-01-linear-regression/", `MLE from scratch #1 - Linear regression beyond the textbook | ${identity}`],
+    ["/writing/mle-from-scratch-01-linear-regression/", `MLE #1: Linear regression | ${identity}`],
   ];
   const descriptions = new Set<string>();
   for (const [path, title] of pages) {
@@ -189,4 +189,36 @@ test("ITJ teaching is attributed as shared and training is not presented as cert
   await expect(talks.getByRole("listitem").filter({ hasText: "ITJ miCoach" })).toHaveCount(3);
   await expect(talks).not.toContainText("Transformers with Hugging Face");
   await expect(page.getByRole("region", { name: "Professional development" })).toContainText("preparation program, ITJ internal training");
+});
+
+test("search metadata names the published identity and every publication", async ({ page, request }) => {
+  const origin = "https://mmontielpz.github.io";
+  const data = async (path: string) => {
+    await page.goto(path);
+    return (await page.locator('script[type="application/ld+json"]').allTextContents()).map((text) => JSON.parse(text));
+  };
+
+  const [person, website] = await data("/");
+  expect(person.alternateName).toContain("Miguel Lopez-Montiel");
+  expect(person.sameAs).toContain("https://openalex.org/A5065191681");
+  expect(website).toMatchObject({ "@type": "WebSite", publisher: { "@id": person["@id"] } });
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Miguel Lopez-Montiel/);
+
+  const [, profile] = await data("/about/");
+  expect(profile).toMatchObject({ "@type": "ProfilePage", mainEntity: { "@id": person["@id"] } });
+  await expect(page.getByRole("main")).toContainText("published as Miguel Lopez-Montiel");
+
+  const [, list] = await data("/research/");
+  expect(list.itemListElement).toHaveLength(22);
+  expect(list.itemListElement.filter((entry: { item: { identifier?: unknown } }) => entry.item.identifier)).toHaveLength(21);
+
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const slug of ["egenet", "jetseg"]) {
+    await page.goto(`/work/${slug}/`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${origin}/research/${slug}/`);
+    expect(sitemap).not.toContain(`<loc>${origin}/work/${slug}/</loc>`);
+  }
+
+  await page.goto("/experience/");
+  await expect(page.getByRole("main")).not.toContainText("department website");
 });

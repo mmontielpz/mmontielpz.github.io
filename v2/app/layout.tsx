@@ -1,42 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import JsonLd from "../components/JsonLd";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { homeDescription, person } from "../content/structured-data";
 import { site } from "../content/site";
 import { pageMetadata } from "./metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  ...pageMetadata({ title: site.specialization, description: site.summary, path: "/" }),
+  ...pageMetadata({ title: site.specialization, description: homeDescription, path: "/" }),
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | ${site.specialization}`, template: `%s | ${site.name}` },
   authors: [{ name: site.fullName, url: site.url }],
   icons: { icon: "/favicon.svg" },
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.fullName,
-  alternateName: site.name,
-  url: site.url,
-  jobTitle: site.specialization,
-  honorificSuffix: "Ph.D.",
-  alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "Instituto Politécnico Nacional" },
-    { "@type": "CollegeOrUniversity", name: "Autonomous University of Baja California" },
-  ],
-  sameAs: site.profiles.map((p) => p.href),
-};
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={person} />
       </head>
       <body>
         <a className="skip-link" href="#main-content">

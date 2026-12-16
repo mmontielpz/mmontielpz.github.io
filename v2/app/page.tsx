@@ -13,10 +13,12 @@ import { priorityPublications, publicationDateLabel } from "../content/publicati
 import { site } from "../content/site";
 import { migratedArticles } from "../content/writing";
 import { technicalStack, technologyMarks } from "../content/technology";
+import JsonLd from "../components/JsonLd";
+import { homeDescription, personId } from "../content/structured-data";
 import { pageMetadata } from "./metadata";
 import styles from "./home.module.css";
 
-export const metadata = pageMetadata({ title: site.specialization, description: site.summary, path: "/" });
+export const metadata = pageMetadata({ title: site.specialization, description: homeDescription, path: "/" });
 
 const expertise = [
   {
@@ -71,6 +73,7 @@ const featuredProjects = selectedWork.flatMap((highlight) => {
 export default function HomePage() {
   return (
     <div className={styles.home}>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: `${site.url}/`, publisher: { "@id": personId } }} />
       <section className={styles.hero} aria-labelledby="hero-title">
         <div>
           <p className={styles.name}>{site.name}</p>

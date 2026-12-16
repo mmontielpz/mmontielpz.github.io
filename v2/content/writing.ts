@@ -4,6 +4,8 @@ import { join, resolve } from "node:path";
 export interface ArticleSummary {
   slug: string;
   title: string;
+  /** Shorter browser and search title; the page keeps the full heading. */
+  seoTitle?: string;
   date: string;
   tags: string[];
   summary: string;
@@ -26,6 +28,7 @@ export const migratedArticles: readonly ArticleSummary[] = [
   {
     slug: "mle-from-scratch-03-optimization-and-gradient-descent",
     title: "MLE from scratch #3 – Optimization, Gradient Descent, and why convergence is not enough",
+    seoTitle: "MLE #3: Optimization and gradient descent",
     date: "2026-01-01",
     tags: ["mle-from-scratch", "machine-learning", "optimization", "gradient-descent"],
     summary:
@@ -37,6 +40,7 @@ export const migratedArticles: readonly ArticleSummary[] = [
   {
     slug: "mle-from-scratch-02-bias-variance-and-regularization",
     title: "MLE from scratch #2 – Bias, variance, and why training accuracy lies",
+    seoTitle: "MLE #2: Bias, variance, and accuracy",
     date: "2025-12-26",
     tags: ["mle-from-scratch", "machine-learning", "bias-variance", "regularization"],
     summary:
@@ -48,6 +52,7 @@ export const migratedArticles: readonly ArticleSummary[] = [
   {
     slug: "mle-from-scratch-01-linear-regression",
     title: "MLE from scratch #1 - Linear regression beyond the textbook",
+    seoTitle: "MLE #1: Linear regression",
     date: "2025-12-20",
     tags: ["mle-from-scratch", "machine-learning", "linear-regression"],
     summary:

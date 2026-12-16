@@ -1,8 +1,10 @@
 import Link from "next/link";
 import ArtifactLink from "../../components/ArtifactLink";
+import JsonLd from "../../components/JsonLd";
+import { personRef } from "../../content/structured-data";
 import ResearchFeature from "../../components/research/Features";
 import { historicalResearch, orcidRecord } from "../../content/experience";
-import { egenetPublication, jetsegPublication, priorityPublications, publicationByDoi, publicationDateLabel, publications, publicationVerificationDate, scholarMetrics } from "../../content/publications";
+import { egenetPublication, jetsegPublication, publicationByDoi, publicationDateLabel, publications, publicationVerificationDate, scholarMetrics } from "../../content/publications";
 import { site } from "../../content/site";
 import { pageMetadata } from "../metadata";
 
@@ -43,29 +45,32 @@ const researchAreas = [
   },
 ];
 
-export default function ResearchPage() {
-  const scholarlyJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Selected publications and preprints — Miguel Lopez-Montiel",
-    itemListElement: priorityPublications.map((publication, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "ScholarlyArticle",
-        headline: publication.title,
-        author: publication.authors.split(", ").map((name) => ({ "@type": "Person", name })),
-        datePublished: publication.published,
-        isPartOf: { "@type": publication.type === "Peer-reviewed journal" ? "Periodical" : "CreativeWork", name: publication.venue },
-        url: publication.url,
+const publicationList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: `Publications and preprints — ${site.publishedName}`,
+  itemListElement: publications.map((publication, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "ScholarlyArticle",
+      headline: publication.title,
+      author: publication.authors.split(", ").map((name) => (/^Miguel (Angel )?L[oó]pez/.test(name) ? { ...personRef, name } : { "@type": "Person", name })),
+      datePublished: publication.published,
+      isPartOf: { "@type": publication.type.includes("ournal") ? "Periodical" : "CreativeWork", name: publication.venue },
+      url: publication.url,
+      ...(publication.doi && {
+        identifier: { "@type": "PropertyValue", propertyID: "DOI", value: publication.doi },
         sameAs: `https://doi.org/${publication.doi}`,
-      },
-    })),
-  };
+      }),
+    },
+  })),
+};
 
+export default function ResearchPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(scholarlyJsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={publicationList} />
       <p className="hero-eyebrow">Publications, preprints &amp; research artifacts</p>
       <h1>Research</h1>
       <p className="page-intro">

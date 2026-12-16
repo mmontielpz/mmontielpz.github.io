@@ -280,6 +280,11 @@ export const projects: readonly ProjectEntry[] = [
   },
 ];
 
+/** The research page that supersedes a project summary, if there is one. */
+export function researchPage(project: ProjectEntry) {
+  return project.caseStudyHref?.startsWith("/research/") ? project.caseStudyHref : undefined;
+}
+
 export function getProjectBySlug(slug: string): ProjectEntry | undefined {
   return projects.find((p) => p.slug === slug);
 }

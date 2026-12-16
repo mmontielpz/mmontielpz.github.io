@@ -9,7 +9,7 @@ import AutonomoCaseStudy from "../../../components/research/AutonomoCaseStudy";
 import { autonomoMini } from "../../../content/autonomo-mini";
 import { trafficSignResearch } from "../../../content/traffic-sign-research";
 import ProjectMark from "../../../components/ProjectMark";
-import { getProjectBySlug, projects } from "../../../content/projects";
+import { getProjectBySlug, projects, researchPage } from "../../../content/projects";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -27,6 +27,7 @@ export async function generateMetadata({
     title: `${project.name} — ${slug === autonomoMini.slug ? "Autonomous Driving Research" : "Case Study"}`,
     description: project.tagline,
     path: `/work/${project.slug}/`,
+    canonical: researchPage(project),
   });
 }
 
