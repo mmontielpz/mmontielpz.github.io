@@ -18,3 +18,15 @@ from the article pages and converted to WebP.
 Files under `public/projects/autonomo-mini/` are credited in their captions.
 They are not covered by the repository's code license. Logo sources are in
 `public/brands/SOURCES.md`.
+
+## Owner authorization — 2026-12-15
+
+The portfolio owner confirmed publication and reuse authorization for the files below. They are not covered
+by the repository's code license, and only the IEEE Access material is offered under CC BY 4.0.
+
+| Files | Source and attribution |
+| --- | --- |
+| `autonomo-mini/vehicle.webp`, `team-interview.webp` | CITEDI-IPN team presentation at CONATIC 8.0 |
+| `autonomo-mini/parking-lidar.mp4`, `parking-lidar-poster.jpg` | CITEDI-IPN team recording, from the 2018 Expo Tracks presentation |
+| `traffic-sign-research/expo-poster.webp`, `predoctoral-presentation.webp`, `outreach-talk.webp` | Owner's academic photographs |
+| `traffic-sign-research/det-*.webp` | Figure 21 of Lopez-Montiel et al., IEEE Access 9, 2021, https://doi.org/10.1109/ACCESS.2021.3097969 (CC BY 4.0); road photographs from the LISA Traffic Sign Dataset (Møgelmose, Trivedi and Moeslund, IEEE T-ITS, 2012) |

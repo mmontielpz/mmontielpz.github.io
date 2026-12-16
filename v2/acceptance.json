@@ -22,23 +22,6 @@
           "/projects/autonomo-mini/sim-map.webp": "3698e5b656e1b059",
           "/projects/autonomo-mini/sim-rviz.webp": "86e2c8f66d3bf9f4"
         }
-      },
-      "accepted": {
-        "by": "Owner",
-        "date": "2026-12-15",
-        "basis": "Temporary deviation for the 2026-12-15 release. The approved design remains the target (PORTFOLIO-006).",
-        "missingSections": [
-          "Demonstration"
-        ],
-        "extraSections": [
-          "Experiments"
-        ],
-        "missingMedia": [
-          "/projects/autonomo-mini/vehicle.webp",
-          "/projects/autonomo-mini/parking-lidar-poster.jpg",
-          "/projects/autonomo-mini/parking-lidar.mp4",
-          "/projects/autonomo-mini/team-interview.webp"
-        ]
       }
     },
     "/research/traffic-sign-detection/": {
@@ -73,22 +56,6 @@
           "/projects/traffic-sign-research/expo-poster.webp": "c7de5ad412202ea8",
           "/projects/traffic-sign-research/outreach-talk.webp": "d8d68465eda36f9d"
         }
-      },
-      "accepted": {
-        "by": "Owner",
-        "date": "2026-12-15",
-        "basis": "Temporary deviation for the 2026-12-15 release. The approved design remains the target (PORTFOLIO-006).",
-        "missingMedia": [
-          "/projects/traffic-sign-research/det-mandatory.webp",
-          "/projects/traffic-sign-research/det-mandatory-sign.webp",
-          "/projects/traffic-sign-research/det-warning.webp",
-          "/projects/traffic-sign-research/det-warning-sign.webp",
-          "/projects/traffic-sign-research/det-prohibitory.webp",
-          "/projects/traffic-sign-research/det-prohibitory-sign.webp",
-          "/projects/traffic-sign-research/predoctoral-presentation.webp",
-          "/projects/traffic-sign-research/expo-poster.webp",
-          "/projects/traffic-sign-research/outreach-talk.webp"
-        ]
       }
     }
   }

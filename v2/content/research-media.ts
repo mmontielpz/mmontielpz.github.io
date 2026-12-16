@@ -58,6 +58,39 @@ const publishedMedia: Partial<Record<MediaSlot, readonly ResearchMedia[]>> = {
     { kind: "image", src: "/projects/autonomo-mini/sim-map.webp", width: 699, height: 406, fullSize: true, alt: "Occupancy map of a looped track with the vehicle model on it.", caption: "Hector SLAM map built under manual teleoperation in simulation, 2017." },
     { kind: "image", src: "/projects/autonomo-mini/sim-rviz.webp", width: 835, height: 801, fullSize: true, alt: "RViz view with red laser returns along the track and a camera image inset.", caption: "Simulated LiDAR and camera streams in RViz on a FormulaPi track world, 2017." },
   ],
+  autonomoCover: [
+    { kind: "image", src: "/projects/autonomo-mini/vehicle.webp", width: 700, height: 369, fullSize: false, alt: "The autoNOMO Mini, a 1:10-scale car with a depth camera on top.", caption: "The autoNOMO Mini. From the team’s CONATIC 8.0 presentation." },
+  ],
+  autonomoFeatured: [
+    { kind: "video", src: "/projects/autonomo-mini/parking-lidar.mp4", poster: "/projects/autonomo-mini/parking-lidar-poster.jpg", width: 960, height: 540, label: "Scale vehicle performing a parking run between two boxes", caption: "LiDAR-based parking experiment on the physical vehicle. CITEDI-IPN team research; no sound." },
+  ],
+  autonomoTeam: [
+    { kind: "image", src: "/projects/autonomo-mini/team-interview.webp", width: 1600, height: 900, fullSize: true, alt: "Research team members being interviewed in a large institute hall.", caption: "Research team interview, including Miguel López. From the team’s CONATIC 8.0 presentation." },
+  ],
+  doctoralExperiments: [
+    { kind: "image", src: `${folder}/predoctoral-presentation.webp`, width: 1156, height: 868, fullSize: true,
+      alt: "Six people standing in a presentation room, with another on a projected video call.",
+      caption: "Academic presentation, predoctoral period." },
+  ],
+  doctoralOutreach: [
+    { kind: "image", src: `${folder}/expo-poster.webp`, width: 720, height: 1280, fullSize: true,
+      alt: "Miguel López standing beside a research poster on traffic-sign detection.",
+      caption: "Poster on traffic-sign detection, EXPO Proyectos de Ingeniería 2023-1." },
+    { kind: "image", src: `${folder}/outreach-talk.webp`, width: 1600, height: 900, fullSize: true,
+      alt: "Miguel López presenting a slide to an audience.",
+      caption: "Academic outreach talk." },
+  ],
+  doctoralDetections: [
+    { kind: "image", src: `${folder}/det-mandatory.webp`, width: 494, height: 340,
+      alt: "A road with a mandatory-direction sign detected at 96.86 percent.",
+      caption: "mandatory: 96.86%" },
+    { kind: "image", src: `${folder}/det-warning.webp`, width: 494, height: 340,
+      alt: "A highway with a warning sign detected at 98.84 percent.",
+      caption: "warning: 98.84%" },
+    { kind: "image", src: `${folder}/det-prohibitory.webp`, width: 494, height: 340,
+      alt: "A street corner with a stop sign detected as prohibitory at 96.23 percent.",
+      caption: "prohibitory: 96.23%" },
+  ],
   doctoralPlots: [
     { kind: "image", src: `${folder}/loss-s1.webp`, width: 800, height: 400, fullSize: true,
       alt: "Training loss over 100 epochs for the MobileNet detector. Total loss ends at 0.3512.",
