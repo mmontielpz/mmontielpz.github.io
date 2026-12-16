@@ -118,6 +118,10 @@ p.date, .records p.date { margin: 0; color: var(--muted); font-size: .8rem; font
 .techCredits { margin: .75rem 0 0; font-size: .75rem; color: var(--muted); }
 .track i.s2 { bottom: -10px; }
 .bench .devices svg { width: 30px; height: 30px; background: none; }
+.scores { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+.scores div { display: flex; flex-direction: column-reverse; padding: .75rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.scores dt { color: var(--muted); font-size: .8rem; }
+.scores dd { margin: 0; font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .plots { grid-column: 1 / -1; }
 .plots summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
 .plots ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); margin-top: .75rem; }

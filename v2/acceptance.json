@@ -34,6 +34,7 @@
           "Traffic Sign Detection Examples",
           "Research milestones",
           "Efficient architectures",
+          "Embedded classification benchmarks",
           "Technical contributions",
           "Publications",
           "Research Datasets",
@@ -53,6 +54,8 @@
           "/projects/traffic-sign-research/det-prohibitory.webp": "564676d4c84b0775",
           "/projects/traffic-sign-research/det-prohibitory-sign.webp": "aaa27216fe77e767",
           "/projects/traffic-sign-research/predoctoral-presentation.webp": "af9ef901b606dff3",
+          "/projects/traffic-sign-research/confusion-gtsrb.webp": "2250b1a50c03e17e",
+          "/projects/traffic-sign-research/confusion-lisac.webp": "d8e7cd6b52aef2c8",
           "/projects/traffic-sign-research/expo-poster.webp": "c7de5ad412202ea8",
           "/projects/traffic-sign-research/outreach-talk.webp": "d8d68465eda36f9d"
         }

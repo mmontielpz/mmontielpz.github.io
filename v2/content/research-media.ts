@@ -40,6 +40,7 @@ export type MediaSlot =
   | "doctoralCover"
   | "doctoralExperiments"
   | "doctoralPlots"
+  | "doctoralMatrices"
   | "doctoralDetections"
   | "doctoralOutreach";
 
@@ -90,6 +91,14 @@ const publishedMedia: Partial<Record<MediaSlot, readonly ResearchMedia[]>> = {
     { kind: "image", src: `${folder}/det-prohibitory.webp`, width: 494, height: 340,
       alt: "A street corner with a stop sign detected as prohibitory at 96.23 percent.",
       caption: "prohibitory: 96.23%" },
+  ],
+  doctoralMatrices: [
+    { kind: "image", src: `${folder}/confusion-gtsrb.webp`, width: 1309, height: 1165, fullSize: true,
+      alt: "Normalized confusion matrix for EGENet Medium across the 43 GTSRB classes, concentrated on the diagonal.",
+      caption: "GTSRB, EGENet Medium. Doctoral thesis, Figure 4.13. Axes: actual and predicted class." },
+    { kind: "image", src: `${folder}/confusion-lisac.webp`, width: 993, height: 887, fullSize: true,
+      alt: "Normalized confusion matrix for EGENet Medium across the 15 LISAC classes, mostly diagonal with a few confused classes.",
+      caption: "LISAC, EGENet Medium. Doctoral thesis, Figure 4.14. Axes: actual and predicted class." },
   ],
   doctoralPlots: [
     { kind: "image", src: `${folder}/loss-s1.webp`, width: 800, height: 400, fullSize: true,
