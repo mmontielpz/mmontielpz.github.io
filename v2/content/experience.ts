@@ -128,10 +128,42 @@ export const technicalExperience = [
 ] as const;
 
 export const academicService = [
-  "Scientific peer review",
+  "Peer reviewer for Neural Computing and Applications and Cybernetics and Systems (2024)",
   "Graduate thesis supervision and external research collaboration",
   "M.Sc. and Ph.D. examination committee participation",
   "University teaching and technical workshops",
+] as const;
+
+export const honors = [
+  { year: "2019", title: "Best Paper Award, CI2T", detail: "Traffic-sign image preprocessing. Shared with coauthors." },
+  { year: "2019", title: "Top-ten prize, Digital Baja Online Hackathon", detail: "Awarded in my field at the healthcare-access hackathon certified by UC San Diego." },
+  { year: "2018", title: "Second place, category D, BajaBot", detail: "Creative robotics tournament, Tijuana." },
+  { year: "2017", title: "Fourth place, national scale autonomous vehicle competition", detail: "Team result with CITEDI-IPN AutoNOMOS." },
+] as const;
+
+export const workshops = [
+  { date: "December 3, 2022", title: "Introduction to artificial intelligence and deep learning", venue: "Universidad de Tijuana" },
+  { date: "November 9, 2022", title: "Applications of machine learning and data science", venue: "CITEDI-IPN" },
+] as const;
+
+export const selectedTalks = [
+  { date: "February 14, 2023", title: "The science behind autonomous vehicles", venue: "Universidad Politécnica de Baja California" },
+  { date: "December 3, 2022", title: "Artificial intelligence and autonomous vehicles", venue: "Universidad de Tijuana" },
+  { date: "November 2022", title: "Autumn Seminar on Digital Systems", venue: "Universidad Tecnológica de Tijuana" },
+  { date: "October 2022", title: "Advances in autonomous vehicles", venue: "El Trompo interactive museum" },
+  { date: "May 17, 2021", title: "Deep learning object detection for autonomous vehicles", venue: "CETYS Universidad" },
+  { date: "November 24, 2020", title: "Deep learning hardware accelerators for autonomous vehicle tasks", venue: "CITEDI-IPN" },
+] as const;
+
+// "Listed presenter" only where the slides or certificate name Miguel as presenting; otherwise "Coauthor".
+export const conferencePresentations = [
+  { date: "2023", title: "Computer-aided diagnosis for COVID-19 with quantum computing and transfer learning", venue: "ISCI", role: "Coauthor" },
+  { date: "2023", title: "Quantum computing meets skin cancer diagnosis", venue: "SPIE Optics and Photonics", role: "Coauthor" },
+  { date: "2022", title: "Quanvolutional neural network LeNet5 applied to MNIST", venue: "ISCI", role: "Coauthor" },
+  { date: "2019", title: "Deep learning for traffic-sign detection in embedded systems", venue: "Workshop on Computational Intelligence", role: "Coauthor" },
+  { date: "2019", title: "Evaluation of algorithms for traffic sign detection", venue: "SPIE Optics and Photonics", role: "Listed presenter with coauthors" },
+  { date: "2019", title: "Image preprocessing for traffic signs", venue: "CI2T", role: "Listed presenter with coauthors" },
+  { date: "2017", title: "Motion simulation for AutoNOMOS Mini with Gazebo", venue: "Congreso Vértice", role: "Presenter" },
 ] as const;
 
 export const languageAssessment = "English · B2+ on a formal assessment";

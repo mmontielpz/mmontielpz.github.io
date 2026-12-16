@@ -119,7 +119,7 @@ export default function TrafficSignResearchPage() {
 
       <Section id="classifier-results" title="Embedded classification benchmarks">
         <div className={base.copy}>
-          <p>EGENet&apos;s proposed block chains asymmetric depthwise convolutions (ADDC) with growing kernel sizes between pointwise convolutions.</p>
+          <p>EGENet&apos;s proposed block chains asymmetric dilated depthwise convolutions (ADDC) with growing kernel sizes between pointwise convolutions.</p>
           <ol className="tag-list" aria-label="Operations in the proposed block">
             {blockOperations.map((operation, index) => <li key={index}>{operation}</li>)}
           </ol>
