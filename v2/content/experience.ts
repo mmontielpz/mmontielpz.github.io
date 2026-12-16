@@ -50,11 +50,11 @@ export const experience: readonly ExperienceEntry[] = [
   {
     id: "citedi-internship",
     start: "2017-01",
-    period: "January 2017 – January 2018",
+    period: "January – May 2017",
     role: "Research Intern",
     organization: "CITEDI-IPN",
     summary: "Contributed C++ software development and Gazebo simulation to the team’s AutoNOMO Mini research platform.",
-    evidence: [{ label: "Autonomous systems research background", href: "/research/#autonomous-systems" }],
+    evidence: [{ label: "autoNOMO Mini case study", href: "/work/autonomo-mini/" }],
   },
   {
     id: "open-source-research",

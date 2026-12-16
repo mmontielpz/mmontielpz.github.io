@@ -1,3 +1,4 @@
+import { autonomoMini } from "./autonomo-mini";
 import { physicalAiProject } from "./physical-ai";
 
 export type ProjectMaturity =
@@ -8,13 +9,14 @@ export type ProjectMaturity =
   | "Peer-Reviewed Research"
   | "Research Preprint"
   | "R&D Prototype"
+  | "Institutional R&D"
   | "Educational Lab";
 
 export interface ProjectEntry {
   slug: string;
   name: string;
   tagline: string;
-  domain: "Industry Engineering Project" | "Agentic Systems" | "Developer & Device Tools" | "Efficient Computer Vision" | "Education & Applied ML";
+  domain: "Industry Engineering Project" | "Institutional Research" | "Agentic Systems" | "Developer & Device Tools" | "Efficient Computer Vision" | "Education & Applied ML";
   maturity: ProjectMaturity;
   accent: string;
   featured: boolean;
@@ -42,6 +44,22 @@ export interface ProjectEntry {
 
 export const projects: readonly ProjectEntry[] = [
   physicalAiProject,
+  {
+    slug: autonomoMini.slug,
+    name: autonomoMini.name,
+    tagline: autonomoMini.tagline,
+    domain: "Institutional Research",
+    maturity: "Institutional R&D",
+    accent: "#85cddb",
+    featured: true,
+    problem: "A scale autonomous vehicle needs a safe, repeatable environment for testing software before and alongside work on hardware.",
+    motivation: "Build a simulation foundation for the autoNOMO Mini and study perception and driver assistance on the platform.",
+    role: "Individual simulation engineering in 2017; team and coauthored research afterwards.",
+    architecture: "ROS and Gazebo simulation with a C++ command interface, simulated LiDAR and camera, Hector SLAM, and RViz.",
+    technologies: [...autonomoMini.technologies],
+    decisions: ["Keep manual teleoperation and simulated sensing as separate, inspectable paths."],
+    resultsAndLimitations: ["Simulation and research experiments; no validated autonomous driving."],
+  },
   {
     slug: "kuwaken",
     name: "KUWAKEN",
