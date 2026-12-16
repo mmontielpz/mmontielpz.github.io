@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const origin = "https://miguelmontiel.com";
-const preview = `${origin}/og-card.png`;
+const preview = `${origin}/og-image.png`;
 const identity = "Miguel López-Montiel, Ph.D.";
 const specialization = "AI & Machine Learning Engineer";
 
@@ -118,16 +118,23 @@ test("static pages have page-specific social metadata and a shared 1200 × 630 P
     const description = await head.locator('meta[name="description"]').getAttribute("content");
     expect(description).toBeTruthy();
     descriptions.add(description!);
+    // Only the homepage is worded differently when shared.
+    const shared = path === "/" ? {
+      title: `${identity} | AI Research & Engineering`,
+      description: "Building efficient AI systems across machine learning, computer vision, edge computing and Physical AI.",
+    } : { title, description: description! };
     for (const [property, content] of Object.entries({
-      "og:title": title, "og:description": description!, "og:url": `${origin}${path}`,
+      "og:title": shared.title, "og:description": shared.description, "og:url": `${origin}${path}`,
       "og:image": preview, "og:image:width": "1200", "og:image:height": "630",
-      "og:image:alt": `${identity} · ${specialization}`,
+      "og:image:alt": `M monogram, the personal mark of ${identity}`,
     })) {
       await expect(head.locator(`meta[property="${property}"]`)).toHaveAttribute("content", content);
     }
     await expect(head.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
     await expect(head.locator('meta[name="twitter:image"]')).toHaveAttribute("content", preview);
-    await expect(head.locator('meta[name="twitter:title"]')).toHaveAttribute("content", title);
+    await expect(head.locator('meta[name="twitter:title"]')).toHaveAttribute("content", shared.title);
+    await expect(head.locator('meta[name="twitter:description"]')).toHaveAttribute("content", shared.description);
+    await expect(head.locator('meta[name="twitter:image:alt"]')).toHaveAttribute("content", `M monogram, the personal mark of ${identity}`);
     await expect(head.locator('link[rel="canonical"]')).toHaveAttribute("href", `${origin}${path}`);
     await expect(head.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.svg");
   }
