@@ -149,7 +149,6 @@ test("doctoral research keeps tasks, dates, publications and published results d
   await expect(table.getByRole("row", { name: /mAP at IoU 0.5/ })).toContainText("88.31%87.30%");
   await expect(table.getByRole("row", { name: /Power, Jetson/ })).toContainText("2.38 W2.44 W");
 
-  await expect(main.getByRole("link", { name: "Figure 21 of the IEEE Access article" })).toHaveAttribute("href", "https://doi.org/10.1109/ACCESS.2021.3097969");
   await main.getByText("Training loss and precision–recall").click();
   const figures = main.getByRole("list", { name: "Published plots" });
   await expect(figures.getByRole("img")).toHaveCount(4);
@@ -164,6 +163,7 @@ test("doctoral research keeps tasks, dates, publications and published results d
 
   await expect(main.getByRole("list", { name: "Doctoral research milestones" })).toContainText("July 24, 2023");
   await expect(main.getByRole("list", { name: "Doctoral research milestones" })).toContainText("January 2022");
+  await expect(main.getByRole("list", { name: "Detection examples" }).getByRole("listitem")).toHaveCount(3);
   const publications = main.getByRole("region", { name: "Publications" });
   await expect(publications.getByRole("listitem")).toHaveCount(4);
   for (const doi of ["10.1109/ACCESS.2021.3097969", "10.1007/978-3-030-58728-4_5", "10.48550/arXiv.2305.11419", "10.1007/s42979-025-04634-6"]) {
