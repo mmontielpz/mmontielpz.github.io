@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const origin = "https://mmontielpz.github.io";
+const origin = "https://miguelmontiel.com";
 const autonomo = { path: "/work/autonomo-mini/", name: "autoNOMO Mini" };
 const doctoral = { path: "/research/traffic-sign-detection/", name: "Efficient Deep Learning for Traffic Sign Detection" };
 const logos = ["/brands/cplusplus.svg", "/brands/python.svg"];

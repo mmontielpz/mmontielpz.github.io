@@ -69,7 +69,7 @@ export const projects: readonly ProjectEntry[] = [
     accent: "#38bdf8",
     featured: true,
     repoUrl: "https://github.com/mmontielpz/kuwaken",
-    websiteUrl: "https://mmontielpz.github.io/kuwaken/",
+    websiteUrl: "https://miguelmontiel.com/kuwaken/",
     iconSrc: "/projects/kuwaken-dark.svg",
     lightIconSrc: "/projects/kuwaken-light.svg",
     problem:
@@ -98,7 +98,7 @@ export const projects: readonly ProjectEntry[] = [
     accent: "#e11d48",
     featured: true,
     repoUrl: "https://github.com/mmontielpz/karasu",
-    websiteUrl: "https://mmontielpz.github.io/karasu/",
+    websiteUrl: "https://miguelmontiel.com/karasu/",
     problem:
       "Developers coordinating multiple native CLI coding agents lack a clean local-first workspace that preserves human supervision without locking into one proprietary cloud vendor.",
     motivation:
@@ -112,7 +112,7 @@ export const projects: readonly ProjectEntry[] = [
       "Document current capabilities and planned integrations explicitly to avoid overclaiming.",
     ],
     resultsAndLimitations: [
-      "Published canonical repository and documentation site at mmontielpz.github.io/karasu/.",
+      "Published canonical repository and documentation site at miguelmontiel.com/karasu/.",
       "Under active development; not a production-certified enterprise IDE.",
     ],
   },
@@ -125,7 +125,7 @@ export const projects: readonly ProjectEntry[] = [
     accent: "#a666f5",
     featured: true,
     repoUrl: "https://github.com/mmontielpz/tako",
-    websiteUrl: "https://mmontielpz.github.io/tako/",
+    websiteUrl: "https://miguelmontiel.com/tako/",
     iconSrc: "/projects/tako-icon.svg",
     iconPixelated: true,
     problem:
@@ -154,7 +154,7 @@ export const projects: readonly ProjectEntry[] = [
     accent: "#ff6b00",
     featured: true,
     repoUrl: "https://github.com/mmontielpz/jack",
-    websiteUrl: "https://mmontielpz.github.io/jack/",
+    websiteUrl: "https://miguelmontiel.com/jack/",
     iconSrc: "/projects/jack-icon.svg",
     problem:
       "Connecting personal Linux, macOS, and Windows workstations often forces a choice between fragile manual SSH setup or heavyweight cloud remote-desktop agents.",

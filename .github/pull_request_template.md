@@ -9,4 +9,4 @@ Only for changes to a case study page (`v2/acceptance.json` lists them). Otherwi
 - [ ] The approved build is recorded: `node scripts/acceptance.mjs --record <approved out dir>`.
 - [ ] Owner compared this build with the approved screenshots (layout and styling are not checked by the script).
 - [ ] Every remaining difference is listed under `accepted`, marked temporary or permanent, with the owner's explicit acceptance. A restoration task stays open while temporary ones remain.
-- [ ] After deployment: `npm run acceptance -- https://mmontielpz.github.io` passes and the live page was viewed.
+- [ ] After deployment: `npm run acceptance -- https://miguelmontiel.com` passes and the live page was viewed.
