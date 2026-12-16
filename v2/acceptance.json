@@ -1,0 +1,95 @@
+{
+  "pages": {
+    "/work/autonomo-mini/": {
+      "approved": {
+        "sections": [
+          "Technical contributions",
+          "Demonstration",
+          "System architecture",
+          "Publications and recognition",
+          "Research evolution",
+          "Technical deep dive",
+          "Research credits"
+        ],
+        "media": {
+          "/projects/autonomo-mini/vehicle.webp": "d731abb6bc8914b9",
+          "/projects/autonomo-mini/parking-lidar-poster.jpg": "6548dd96c933568a",
+          "/projects/autonomo-mini/parking-lidar.mp4": "a07c3a865af81f32",
+          "/projects/autonomo-mini/team-interview.webp": "998299220e1d1bc3",
+          "/projects/autonomo-mini/certificate-fourth-place.webp": "bd2504d4d7ec90cb",
+          "/projects/autonomo-mini/sim-model.webp": "2e97120052554924",
+          "/projects/autonomo-mini/sim-lidar.webp": "6930f098afcf80d8",
+          "/projects/autonomo-mini/sim-map.webp": "3698e5b656e1b059",
+          "/projects/autonomo-mini/sim-rviz.webp": "86e2c8f66d3bf9f4"
+        }
+      },
+      "accepted": {
+        "by": "Owner",
+        "date": "2026-12-15",
+        "basis": "Temporary deviation for the 2026-12-15 release. The approved design remains the target (PORTFOLIO-006).",
+        "missingSections": [
+          "Demonstration"
+        ],
+        "extraSections": [
+          "Experiments"
+        ],
+        "missingMedia": [
+          "/projects/autonomo-mini/vehicle.webp",
+          "/projects/autonomo-mini/parking-lidar-poster.jpg",
+          "/projects/autonomo-mini/parking-lidar.mp4",
+          "/projects/autonomo-mini/team-interview.webp"
+        ]
+      }
+    },
+    "/research/traffic-sign-detection/": {
+      "approved": {
+        "sections": [
+          "Research problem",
+          "Three different tasks",
+          "Detector benchmarking",
+          "Experimental plots",
+          "Traffic Sign Detection Examples",
+          "Research milestones",
+          "Efficient architectures",
+          "Technical contributions",
+          "Publications",
+          "Research Datasets",
+          "Talks and examinations",
+          "Technologies",
+          "Research scope"
+        ],
+        "media": {
+          "/projects/traffic-sign-research/loss-s1.webp": "f69c78ef403cb127",
+          "/projects/traffic-sign-research/loss-s2.webp": "c1d477d8ef724f8e",
+          "/projects/traffic-sign-research/pr-s1.webp": "01b43b8f6958478f",
+          "/projects/traffic-sign-research/pr-s2.webp": "a54e94ebf56b083d",
+          "/projects/traffic-sign-research/det-mandatory.webp": "66348cd318a54fe7",
+          "/projects/traffic-sign-research/det-mandatory-sign.webp": "ca6985abebbf3c1e",
+          "/projects/traffic-sign-research/det-warning.webp": "7bf38217c957a03a",
+          "/projects/traffic-sign-research/det-warning-sign.webp": "f99bc4ca0f8d19b1",
+          "/projects/traffic-sign-research/det-prohibitory.webp": "564676d4c84b0775",
+          "/projects/traffic-sign-research/det-prohibitory-sign.webp": "aaa27216fe77e767",
+          "/projects/traffic-sign-research/predoctoral-presentation.webp": "af9ef901b606dff3",
+          "/projects/traffic-sign-research/expo-poster.webp": "c7de5ad412202ea8",
+          "/projects/traffic-sign-research/outreach-talk.webp": "d8d68465eda36f9d"
+        }
+      },
+      "accepted": {
+        "by": "Owner",
+        "date": "2026-12-15",
+        "basis": "Temporary deviation for the 2026-12-15 release. The approved design remains the target (PORTFOLIO-006).",
+        "missingMedia": [
+          "/projects/traffic-sign-research/det-mandatory.webp",
+          "/projects/traffic-sign-research/det-mandatory-sign.webp",
+          "/projects/traffic-sign-research/det-warning.webp",
+          "/projects/traffic-sign-research/det-warning-sign.webp",
+          "/projects/traffic-sign-research/det-prohibitory.webp",
+          "/projects/traffic-sign-research/det-prohibitory-sign.webp",
+          "/projects/traffic-sign-research/predoctoral-presentation.webp",
+          "/projects/traffic-sign-research/expo-poster.webp",
+          "/projects/traffic-sign-research/outreach-talk.webp"
+        ]
+      }
+    }
+  }
+}
