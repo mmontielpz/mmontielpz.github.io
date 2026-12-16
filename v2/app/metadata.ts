@@ -13,12 +13,14 @@ type PageMetadata = {
   description: string;
   path: string;
   type?: "website" | "article";
+  /** Path of the fuller page when this one only summarizes it. */
+  canonical?: string;
 };
 
-export function pageMetadata({ title, description, path, type = "website" }: PageMetadata): Metadata {
+export function pageMetadata({ title, description, path, type = "website", canonical }: PageMetadata): Metadata {
   const isHome = path === "/";
   const socialTitle = isHome ? `${site.name} | ${site.specialization}` : `${title} | ${site.name}`;
-  const url = new URL(path, site.url).href;
+  const url = new URL(canonical ?? path, site.url).href;
 
   return {
     title: isHome ? { absolute: socialTitle } : title,

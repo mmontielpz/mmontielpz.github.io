@@ -17,7 +17,7 @@ export async function generateMetadata({
   const article = markdownArticles.find((a) => a.slug === slug);
   if (!article) return { title: "Article Not Found" };
   return pageMetadata({
-    title: article.title,
+    title: article.seoTitle ?? article.title,
     description: article.summary,
     path: article.href,
     type: "article",

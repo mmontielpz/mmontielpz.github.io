@@ -24,13 +24,6 @@ export default function ExperiencePage() {
         <h2 id="applied-ai-heading">Applied AI at {itjRole.organization}</h2>
         <p className="page-intro">{appliedAIFocus}</p>
       </section>
-      <section className="section-block prose" aria-labelledby="department-site-heading">
-        <h2 id="department-site-heading">ITJ Labs department website</h2>
-        <p>
-          I built the <a href="https://itj-labs.github.io/department-site/">ITJ Labs department website</a> with Hugo, shared design tokens, and
-          GitHub Actions deployment (<a href="https://github.com/ITJ-Labs/department-site">source</a>).
-        </p>
-      </section>
       <section className="section-block prose" aria-labelledby="technical-experience-heading">
         <h2 id="technical-experience-heading">Collaborative technical experience</h2>
         <ul>{technicalExperience.map(({ area, detail }) => <li key={area}><strong>{area}:</strong> {detail}</li>)}</ul>
