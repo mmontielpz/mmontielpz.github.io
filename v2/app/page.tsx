@@ -51,6 +51,11 @@ const expertise = [
 
 const selectedWork = [
   {
+    slug: "egenet",
+    title: "Efficient traffic-sign classification",
+    detail: "I am first author of this collaborative study. We used asymmetric dilated separable convolutions to limit compute and evaluated classification accuracy and inference throughput in separate experiments.",
+  },
+  {
     slug: "kuwaken",
     title: "Agentic engineering framework",
     detail: "I created KUWAKEN to keep AI coding agents within scope and make changes reviewable. It defines bounded workflows, human approval gates, and automated checks.",
@@ -59,11 +64,6 @@ const selectedWork = [
     slug: "jetseg",
     title: "Semantic segmentation on embedded GPUs",
     detail: "I contributed to the model development, PyTorch implementation, and experiments. The encoder–decoder uses JetNet features and a RegSeg-derived decoder for pixel labeling under a compute budget.",
-  },
-  {
-    slug: "egenet",
-    title: "Efficient traffic-sign classification",
-    detail: "I am first author of this collaborative study. We used asymmetric dilated separable convolutions to limit compute and evaluated classification accuracy and inference throughput in separate experiments.",
   },
 ] as const;
 
@@ -106,7 +106,6 @@ export default function HomePage() {
           <Link href="/work/">All projects <span aria-hidden="true">→</span></Link>
         </div>
         <div className={styles.work}>
-          <FeaturedProject placement="home" />
           {featuredProjects.map(({ slug, title, detail, project }) => {
             const caseStudy = project.caseStudyHref ?? `/work/${slug}/`;
             return (
@@ -129,6 +128,7 @@ export default function HomePage() {
               </article>
             );
           })}
+          <FeaturedProject placement="home" />
         </div>
         <ol className={styles.trajectory} aria-label="Research and engineering trajectory">
           {trajectory.map(({ period, title, href, image }) => (

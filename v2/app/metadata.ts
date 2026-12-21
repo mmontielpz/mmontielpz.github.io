@@ -8,10 +8,10 @@ const preview = {
   alt: `M monogram, the personal mark of ${site.name}`,
 };
 
-// How a shared link to the homepage reads. Its page title and search description are separate.
+// Canonical social preview metadata aligned with the homepage title and positioning.
 const homeSocial = {
-  title: `${site.name} | AI Research & Engineering`,
-  description: "Building efficient AI systems across machine learning, computer vision, edge computing and Physical AI.",
+  title: `${site.name} | ${site.specialization}`,
+  description: "Hands-on Machine Learning Engineer focused on Applied AI, Computer Vision, and Efficient ML — peer-reviewed research and open-source PyTorch and Python AI systems.",
 };
 
 type PageMetadata = {

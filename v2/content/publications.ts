@@ -236,6 +236,24 @@ export function publicationByDoi(doi: string): PublicationEntry {
 
 export const egenetPublication = publicationByDoi("10.1007/s42979-025-04634-6");
 export const jetsegPublication = publicationByDoi("10.48550/arXiv.2305.11419");
+export const peerReviewedHighlights = [
+  {
+    publication: egenetPublication,
+    role: "First author",
+    focus: "Hardware-aware traffic-sign classification on embedded GPUs.",
+  },
+  {
+    publication: publicationByDoi("10.3390/mca30020024"),
+    role: "Corresponding author",
+    focus: "Multiclass Vision Transformer evaluation for industrial aluminum TIG weld defect detection.",
+  },
+  {
+    publication: publicationByDoi("10.1109/ACCESS.2021.3097969"),
+    role: "First author",
+    focus: "Deep learning evaluation methodology for traffic-sign detection across embedded hardware platforms.",
+  },
+] as const;
+
 export const priorityPublications = [
   egenetPublication,
   jetsegPublication,

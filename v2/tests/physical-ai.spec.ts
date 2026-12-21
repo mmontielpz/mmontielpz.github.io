@@ -11,7 +11,7 @@ test("the Physical AI feature and Work index link to the attributed case study",
   const main = page.getByRole("main");
   await page.goto("/");
   const selectedWork = main.getByRole("region", { name: "Selected work" });
-  const feature = selectedWork.getByRole("article").first();
+  const feature = selectedWork.getByRole("article").filter({ hasText: title });
   await expect(feature.getByRole("heading")).toHaveText(title);
   await expect(feature).toContainText("Industry Engineering Project · ITJ Labs · 2026");
   await expect(feature).toContainText("Project Lead");

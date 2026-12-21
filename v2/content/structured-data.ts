@@ -25,4 +25,4 @@ export const person = {
   sameAs: [...site.profiles, ...site.academicProfiles].map((profile) => profile.href),
 };
 
-export const homeDescription = "Miguel López-Montiel (Miguel Lopez-Montiel), Ph.D., builds applied AI systems: efficient computer vision on edge hardware, Physical AI prototypes, and agent testing.";
+export const homeDescription = "Miguel López-Montiel (Miguel Lopez-Montiel), Ph.D., is a hands-on Machine Learning Engineer focused on Applied AI, Computer Vision, and Efficient ML — peer-reviewed research and open-source PyTorch and Python AI systems.";

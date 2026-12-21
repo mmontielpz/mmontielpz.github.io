@@ -3,15 +3,15 @@ export const site = {
   fullName: "Miguel Angel Lopez-Montiel",
   publishedName: "Miguel Lopez-Montiel",
   url: "https://miguelmontiel.com",
-  specialization: "AI & Machine Learning Engineer",
-  secondaryIdentity: "Researcher · Engineer · Open-Source Builder",
+  specialization: "Machine Learning Engineer",
+  secondaryIdentity: "Applied AI · Computer Vision · Efficient ML",
   summary:
     "I build applied AI systems, from efficient computer vision on edge hardware and Physical AI prototypes to tools for testing and reviewing agentic systems.",
   profiles: [
     { label: "GitHub", href: "https://github.com/mmontielpz", handle: "@mmontielpz" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/miguel-angel-lopez-montiel/", handle: "miguel-angel-lopez-montiel" },
     { label: "ORCID", href: "https://orcid.org/0000-0001-5367-9801", handle: "0000-0001-5367-9801" },
-    { label: "Google Scholar", href: "https://scholar.google.es/citations?user=ejQAKasAAAAJ", handle: "Miguel López-Montiel" },
+    { label: "Google Scholar", href: "https://scholar.google.com/citations?user=ejQAKasAAAAJ", handle: "Miguel López-Montiel" },
     { label: "alphaXiv", href: "https://www.alphaxiv.org/@miguel-lopez-montiel", handle: "@miguel-lopez-montiel" },
     { label: "Hugging Face", href: "https://huggingface.co/mmontielpz", handle: "@mmontielpz" },
     { label: "Kaggle", href: "https://www.kaggle.com/mmontiel", handle: "@mmontiel" },

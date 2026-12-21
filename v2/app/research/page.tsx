@@ -4,7 +4,7 @@ import JsonLd from "../../components/JsonLd";
 import { personRef } from "../../content/structured-data";
 import ResearchFeature from "../../components/research/Features";
 import { historicalResearch, orcidRecord } from "../../content/experience";
-import { egenetPublication, jetsegPublication, publicationByDoi, publicationDateLabel, publications, publicationVerificationDate, scholarMetrics } from "../../content/publications";
+import { egenetPublication, jetsegPublication, peerReviewedHighlights, publicationByDoi, publicationDateLabel, publications, publicationVerificationDate, scholarMetrics } from "../../content/publications";
 import { site } from "../../content/site";
 import { pageMetadata } from "../metadata";
 
@@ -80,6 +80,7 @@ export default function ResearchPage() {
 
       <nav className="jump-links" aria-label="On this page">
         <ul>
+          <li><a href="#peer-reviewed-highlights-heading">Peer-reviewed highlights</a></li>
           <li><a href="#case-studies-heading">Case studies</a></li>
           <li><a href="#areas-heading">Applied research</a></li>
           <li><a href="#autonomous-systems">Autonomous systems</a></li>
@@ -87,7 +88,28 @@ export default function ResearchPage() {
         </ul>
       </nav>
 
-      <section className="section-block" aria-labelledby="case-studies-heading" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
+      <section className="section-block" aria-labelledby="peer-reviewed-highlights-heading" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
+        <h2 id="peer-reviewed-highlights-heading">Peer-reviewed publication highlights</h2>
+        <div className="card-grid">
+          {peerReviewedHighlights.map(({ publication, role, focus }) => (
+            <article key={publication.doi} className="card">
+              <p className="pub-meta">{publication.type} · {role} · {publication.venue}</p>
+              <h3><a href={publication.url}>{publication.title}</a></h3>
+              <p>{focus}</p>
+              <p className="pub-meta">
+                <time dateTime={publication.published}>{publicationDateLabel(publication)}</time> · <code>DOI: {publication.doi}</code>
+              </p>
+              <div className="card-links">
+                <ArtifactLink href={publication.url} type="publication">Journal article</ArtifactLink>
+                {publication.caseStudyHref && <Link href={publication.caseStudyHref}>Case Study</Link>}
+                {publication.repoUrl && <ArtifactLink href={publication.repoUrl} type="repository">Code</ArtifactLink>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section-block" aria-labelledby="case-studies-heading">
         <h2 id="case-studies-heading">Interactive Research Case Studies</h2>
         <div className="card-grid">
           {caseStudies.map(({ publication, title, summary }) => (
