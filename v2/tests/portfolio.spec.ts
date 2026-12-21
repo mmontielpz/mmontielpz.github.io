@@ -3,14 +3,14 @@ import { expect, test } from "@playwright/test";
 const origin = "https://miguelmontiel.com";
 const preview = `${origin}/og-image.png`;
 const identity = "Miguel López-Montiel, Ph.D.";
-const specialization = "AI & Machine Learning Engineer";
+const specialization = "Machine Learning Engineer";
 
 test("homepage gives readers a keyboard-accessible path from expertise to work and contact", async ({ page }) => {
   await page.goto("/");
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1, name: specialization })).toBeVisible();
   await expect(main.getByText(identity, { exact: true })).toBeVisible();
-  await expect(main.getByRole("link", { name: "Google Scholar" })).toHaveAttribute("href", /citations\?user=ejQAKasAAAAJ$/);
+  await expect(main.getByRole("link", { name: "Google Scholar" })).toHaveAttribute("href", "https://scholar.google.com/citations?user=ejQAKasAAAAJ");
   await expect(main.getByRole("heading", { level: 2 })).toHaveText([
     "Selected work", "Technical expertise", "Technology stack", "Research & publications",
     "Professional experience", "Technical writing", "Contact",
@@ -22,7 +22,7 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await expect(page.getByRole("region", { name: "Selected work" })).toBeFocused();
 
   const work = main.getByRole("region", { name: "Selected work" });
-  await expect(work.getByRole("heading", { level: 3 })).toHaveText(["Vision-Guided Pick and Place System", "KUWAKEN", "JetSeg", "EGENet"]);
+  await expect(work.getByRole("heading", { level: 3 })).toHaveText(["EGENet", "KUWAKEN", "JetSeg", "Vision-Guided Pick and Place System"]);
   await expect(work.getByRole("link", { name: "Case study for KUWAKEN" })).toHaveAttribute("href", "/work/kuwaken/");
   await expect(work.getByRole("link", { name: "Case study for JetSeg" })).toHaveAttribute("href", "/research/jetseg/");
   await expect(work.getByRole("link", { name: "Case study for EGENet" })).toHaveAttribute("href", "/research/egenet/");
@@ -118,10 +118,9 @@ test("static pages have page-specific social metadata and a shared 1200 × 630 P
     const description = await head.locator('meta[name="description"]').getAttribute("content");
     expect(description).toBeTruthy();
     descriptions.add(description!);
-    // Only the homepage is worded differently when shared.
     const shared = path === "/" ? {
-      title: `${identity} | AI Research & Engineering`,
-      description: "Building efficient AI systems across machine learning, computer vision, edge computing and Physical AI.",
+      title: `${identity} | ${specialization}`,
+      description: "Hands-on Machine Learning Engineer focused on Applied AI, Computer Vision, and Efficient ML — peer-reviewed research and open-source PyTorch and Python AI systems.",
     } : { title, description: description! };
     for (const [property, content] of Object.entries({
       "og:title": shared.title, "og:description": shared.description, "og:url": `${origin}${path}`,
@@ -160,6 +159,11 @@ test("experience and research list verified service, honors and roles", async ({
   await expect(main.getByRole("region", { name: "Honors and awards" }).getByRole("listitem")).toHaveCount(4);
   await expect(main.getByRole("listitem").filter({ hasText: "Quantum computing meets skin cancer diagnosis. SPIE" })).toContainText("Coauthor.");
   await page.goto("/research/");
+  const highlights = page.getByRole("region", { name: "Peer-reviewed publication highlights" });
+  await expect(highlights.getByRole("heading", { level: 3 })).toHaveCount(3);
+  for (const doi of ["10.1007/s42979-025-04634-6", "10.3390/mca30020024", "10.1109/ACCESS.2021.3097969"]) {
+    await expect(highlights).toContainText(`DOI: ${doi}`);
+  }
   await expect(page.getByRole("region", { name: "Applied and collaborative research" }).getByRole("heading", { level: 3 })).toHaveCount(3);
   await expect(page.getByRole("main").getByRole("link", { name: "DBLP" })).toHaveAttribute("href", "https://dblp.org/pid/298/2846.html");
 });
