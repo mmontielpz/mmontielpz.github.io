@@ -9,7 +9,8 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await page.goto("/");
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1, name: specialization })).toBeVisible();
-  await expect(main.getByText(identity, { exact: true })).toBeVisible();
+  await expect(page.locator(".site-header").getByText(identity, { exact: true })).toBeVisible();
+  await expect(main.getByText(identity, { exact: true })).toHaveCount(0);
   await expect(main.getByRole("link", { name: "Google Scholar" })).toHaveAttribute("href", "https://scholar.google.com/citations?user=ejQAKasAAAAJ");
   await expect(main.getByRole("heading", { level: 2 })).toHaveText([
     "Selected work", "Research & publications", "Writing, teaching & speaking", "Expertise & collaboration",

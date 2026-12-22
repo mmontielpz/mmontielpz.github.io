@@ -86,7 +86,6 @@ export default function HomePage() {
 
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroCopy}>
-          <p className={styles.name}>{site.name}</p>
           <h1 id="hero-title">{site.specialization}</h1>
           <p className={styles.identityRole}>Engineer · Researcher · Builder</p>
           <p className={styles.secondaryIdentity}>{site.secondaryIdentity}</p>
