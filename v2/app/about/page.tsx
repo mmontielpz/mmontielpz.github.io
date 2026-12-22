@@ -19,7 +19,7 @@ export default function AboutPage() {
       <ProfessionalPortrait />
       <h1>About</h1>
       <p className="page-intro">
-        I’m Miguel López-Montiel (published as {site.publishedName}), an AI and machine learning engineer with a Ph.D. in Digital Systems from CITEDI-IPN.
+        I’m Miguel López-Montiel (published as {site.publishedName}), a hands-on Machine Learning Engineer with a Ph.D. in Digital Systems from CITEDI-IPN.
         I started in <Link href="/research/#autonomous-systems">autonomous vehicle perception and robotics</Link>, where working with limited compute shaped the questions I ask about vision models.
         That path runs from the <Link href="/work/autonomo-mini/">autoNOMO Mini institutional research</Link> (2017–2020) to my{" "}
         <Link href="/research/traffic-sign-detection/">doctoral research on efficient deep learning for traffic-sign detection and classification</Link> (2020–2023).
@@ -30,7 +30,7 @@ export default function AboutPage() {
         alongside hardware constraints and to document the conditions behind each result.
       </p>
       <p>
-        I’m an {itjRole.role} at {itjRole.organization}. At ITJ Labs, I led the project and assembled the robotic arm for a{" "}
+        I’m a {itjRole.role} at {itjRole.organization}. At ITJ Labs, I led the project and assembled the robotic arm for a{" "}
         <Link href="/work/vision-guided-pick-and-place/">vision-guided Physical AI prototype</Link> developed with the engineering team.
         In my independent work, I created{" "}
         <Link href="/work/kuwaken/">KUWAKEN</Link> to make coding-agent changes easier to scope, test, and review.
