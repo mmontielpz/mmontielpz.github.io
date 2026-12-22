@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:López-Montiel;Miguel;;;Ph.D.
+FN:Miguel López-Montiel, Ph.D.
+TITLE:Machine Learning Engineer
+NOTE:Applied AI, Computer Vision & Efficient ML. Data Science Manager at ITJ Solutions.
+EMAIL;TYPE=INTERNET,WORK:mmontielpz@gmail.com
+URL;TYPE=WORK:https://miguelmontiel.com/
+URL;TYPE=Digital Card:https://miguelmontiel.com/card/
+X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/in/miguel-angel-lopez-montiel/
+X-SOCIALPROFILE;type=github:https://github.com/mmontielpz
+ADR;TYPE=WORK:;;;Tijuana;Baja California;;Mexico
+END:VCARD
