@@ -254,10 +254,14 @@ test("design: featured work follows the hero and secondary pages stay reachable"
   await page.goto("/");
   const heading = page.getByRole("heading", { level: 2, name: "Selected work" });
   if (page.viewportSize()!.width >= 1280) expect((await heading.boundingBox())!.y).toBeLessThan(page.viewportSize()!.height);
+  const mainNav = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(mainNav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".site-footer")).toContainText("Build. Learn. Share.");
   const secondary = page.getByRole("navigation", { name: "Secondary navigation" });
   await expect(secondary.getByRole("link")).toHaveText(["Learn", "Expertise & Collaboration", "Contact & profiles", "Digital Card"]);
   await page.goto("/research/egenet/");
-  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Research" })).toHaveAttribute("aria-current", "page");
+  await expect(mainNav.getByRole("link", { name: "Research" })).toHaveAttribute("aria-current", "page");
+  await expect(mainNav.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current", "page");
 });
 
 test("design: no page scrolls sideways at any target width", async ({ page }, info) => {

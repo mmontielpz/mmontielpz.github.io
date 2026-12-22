@@ -5,6 +5,7 @@ export const site = {
   url: "https://miguelmontiel.com",
   specialization: "Machine Learning Engineer",
   secondaryIdentity: "Computer Vision · Efficient ML · Applied AI",
+  tagline: "Build. Learn. Share.",
   summary:
     "I build efficient AI systems for real-world applications.",
   profiles: [
@@ -21,6 +22,7 @@ export const site = {
     { label: "ResearchGate", href: "https://www.researchgate.net/profile/Miguel-Lopez-Montiel-3" },
   ],
   navigation: [
+    { label: "Home", href: "/" },
     { label: "Work", href: "/work/" },
     { label: "Research", href: "/research/" },
     { label: "Experience", href: "/experience/" },

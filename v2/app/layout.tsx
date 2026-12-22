@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="footer-inner">
             <div>
               <strong>{site.name}</strong>
-              <p className="footer-note">{site.specialization}</p>
+              <p className="footer-note">{site.specialization} · {site.tagline}</p>
             </div>
             <div>
               <nav className="footer-nav" aria-label="Secondary navigation">

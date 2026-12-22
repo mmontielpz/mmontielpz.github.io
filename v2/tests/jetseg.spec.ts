@@ -79,8 +79,8 @@ test("existing routes and discovery work without JavaScript", async ({ browser, 
   const page = await context.newPage();
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   const destinations = ["work", "research", "experience", "writing", "about"];
-  const navPaths = destinations.map((destination) => `/${destination}/`);
-  for (const path of ["/", ...navPaths, "/learn/", "/services/", "/contact/"]) {
+  const navPaths = ["/", ...destinations.map((destination) => `/${destination}/`)];
+  for (const path of [...navPaths, "/learn/", "/services/", "/contact/"]) {
     expect((await page.goto(baseURL + path))?.status()).toBe(200);
     const links = navigation.getByRole("link");
     await expect(links).toHaveCount(navPaths.length);
