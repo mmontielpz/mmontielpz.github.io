@@ -62,10 +62,10 @@ export default function LearnPage() {
       <section className="section-block" aria-labelledby="teaching-bg-heading">
         <h2 id="teaching-bg-heading">Academic Teaching &amp; Mentoring</h2>
         <div className="notice-box">
-          Served as <strong>Associate Professor</strong> at Universidad Autónoma de Baja California (UABC, 2023–2024;
+          Served as <strong>Assistant Professor</strong> at Universidad Autónoma de Baja California (UABC, 2023–2024;
           verified via ORCID) and mentor for engineering and applied research collaborations. No unverified student
           counts or institutional completion metrics are claimed here. See{" "}
-          <Link href="/experience/#talks">Conference Proceedings &amp; Workshops</Link>.
+          <Link href="/experience/#talks-heading">Talks &amp; Workshops</Link>.
         </div>
       </section>
     </>

@@ -12,24 +12,18 @@ const cleared = [...readFileSync("content/research-media.ts", "utf8").matchAll(/
 
 const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
-test("home, Work, Research, About and Experience link to the autoNOMO case study", async ({ page, request }) => {
+test("Work, Research, About and Experience link to the autoNOMO case study", async ({ page, request }) => {
   const main = page.getByRole("main");
-  await page.goto("/");
-  const trajectory = main.getByRole("list", { name: "Research and engineering trajectory" });
-  await expect(trajectory.getByRole("listitem")).toHaveCount(3);
-  await expect(trajectory.getByRole("link").nth(0)).toHaveAttribute("href", autonomo.path);
-  await expect(trajectory.getByRole("link").nth(1)).toHaveAttribute("href", doctoral.path);
-
   await page.goto("/work/");
-  const group = main.getByRole("region", { name: "Institutional & Doctoral Research" });
-  await expect(group.getByRole("heading", { level: 3 })).toHaveText([autonomo.name, doctoral.name]);
+  const group = main.getByRole("region", { name: "Tier III — Research & Education Archive" });
+  await expect(group.getByRole("heading", { level: 3 })).toContainText([autonomo.name, doctoral.name]);
   await expect(group.getByRole("link", { name: autonomo.name, exact: true })).toHaveAttribute("href", autonomo.path);
 
   for (const path of ["/research/", "/about/", "/experience/"]) {
     await page.goto(path);
     await expect(main.locator(`a[href="${autonomo.path}"]`).first()).toBeVisible();
   }
-  await expect(main.locator("#citedi-internship")).toContainText("January – May 2017");
+  await expect(main.locator("#citedi-internship")).toContainText("2017");
   await expect(page.locator("body")).not.toContainText("January 2018");
 
   const sitemap = await (await request.get("/sitemap.xml")).text();

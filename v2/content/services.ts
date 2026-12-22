@@ -12,7 +12,7 @@ export const services: readonly ServiceEntry[] = [
       "Moving machine learning models from notebooks into reliable, evaluable, and maintainable systems under real operational constraints.",
     deliverables: [
       "Problem framing, baseline design, and failure-mode evaluation suites",
-      "End-to-end training, inference, and observability pipelines",
+      "End-to-end training, evaluation, and inference pipelines",
     ],
     supportingProjects: [
       { label: "MLE Fundamentals Lab", href: "/work/mle-fundamentals-lab/" },
@@ -55,7 +55,6 @@ export const services: readonly ServiceEntry[] = [
     ],
     supportingProjects: [
       { label: "KUWAKEN", href: "/work/kuwaken/" },
-      { label: "KARASU", href: "/work/karasu/" },
       { label: "AICA005 Workshop", href: "/writing/ai-coding-agents-token-optimization/" },
     ],
   },

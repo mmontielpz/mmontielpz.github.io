@@ -12,8 +12,7 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await expect(main.getByText(identity, { exact: true })).toBeVisible();
   await expect(main.getByRole("link", { name: "Google Scholar" })).toHaveAttribute("href", "https://scholar.google.com/citations?user=ejQAKasAAAAJ");
   await expect(main.getByRole("heading", { level: 2 })).toHaveText([
-    "Selected work", "Technical expertise", "Technology stack", "Research & publications",
-    "Professional experience", "Technical writing", "Contact",
+    "Selected work", "Research & publications", "Writing, teaching & speaking", "Expertise & collaboration",
   ]);
   const selected = main.getByRole("link", { name: "Selected work", exact: true });
   await selected.focus();
@@ -22,7 +21,7 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await expect(page.getByRole("region", { name: "Selected work" })).toBeFocused();
 
   const work = main.getByRole("region", { name: "Selected work" });
-  await expect(work.getByRole("heading", { level: 3 })).toHaveText(["EGENet", "KUWAKEN", "JetSeg", "Vision-Guided Pick and Place System"]);
+  await expect(work.getByRole("heading", { level: 3 })).toHaveText(["EGENet", "JetSeg", "KUWAKEN", "Vision-Guided Pick and Place System"]);
   await expect(work.getByRole("link", { name: "Case study for KUWAKEN" })).toHaveAttribute("href", "/work/kuwaken/");
   await expect(work.getByRole("link", { name: "Case study for JetSeg" })).toHaveAttribute("href", "/research/jetseg/");
   await expect(work.getByRole("link", { name: "Case study for EGENet" })).toHaveAttribute("href", "/research/egenet/");
@@ -30,14 +29,6 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   const lightMark = work.locator('img[src="/projects/kuwaken-light.svg"]');
   await expect(darkMark).toBeVisible();
   await expect(lightMark).toBeHidden();
-
-  const stack = main.getByRole("region", { name: "Technology stack" });
-  await expect(stack.getByRole("link", { name: "MLE Fundamentals Lab" })).toHaveAttribute("href", "/work/mle-fundamentals-lab/");
-  for (const image of await stack.locator("img").all()) {
-    await expect(image).toHaveAttribute("alt", "");
-    await image.scrollIntoViewIfNeeded();
-    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
-  }
 
   const theme = page.getByRole("button", { name: "Switch to light theme" });
   await theme.click();
@@ -51,17 +42,20 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-  await main.getByRole("region", { name: "Contact" }).getByRole("link", { name: "Contact & profiles" }).click();
+  const collaboration = main.getByRole("region", { name: "Expertise & collaboration" });
+  await expect(collaboration.getByRole("link", { name: "Digital business card" })).toHaveAttribute("href", "/card/");
+  await collaboration.getByRole("link", { name: "Contact & profiles" }).click();
   await expect(page).toHaveURL(/\/contact\/$/);
 
   await page.goto("/");
-  const compactJourney = main.getByRole("list", { name: "Career milestones", exact: true });
-  await expect(compactJourney.locator(":scope > li")).toHaveCount(4);
   await main.getByRole("link", { name: "Full professional journey" }).click();
   await expect(page).toHaveURL(/\/experience\/$/);
   const timeline = main.getByRole("region", { name: "Professional roles" }).or(main.getByRole("region", { name: "Education" }));
   await expect(main.getByRole("list", { name: "Education" }).getByRole("heading", { name: "Computer Engineer (B.Eng.)" })).toBeVisible();
+  await expect(main.getByRole("list", { name: "Education" })).not.toContainText("MBA in Senior Management and Leadership");
   await expect(timeline.getByRole("heading", { name: "Data Science Manager", exact: true })).toBeVisible();
+  await expect(timeline.getByRole("heading", { name: "Assistant Professor", exact: true })).toBeVisible();
+  await expect(main).not.toContainText("Associate Professor");
   await expect(main.locator("#career-heading")).toContainText("April 15, 2024");
   await expect(timeline.getByRole("heading", { name: "Graduate Researcher", exact: true })).toBeVisible();
   await expect(main.getByRole("list", { name: "Education" }).getByRole("heading", { name: "Diploma in Cybersecurity" })).toBeVisible();
@@ -195,6 +189,19 @@ test("publication record, advisors and metrics carry their source", async ({ pag
 test("unsupported supervision and committee claims are not published", async ({ page }) => {
   await page.goto("/experience/");
   await expect(page.getByRole("main")).not.toContainText(/thesis supervision|examination committee/i);
+  await page.goto("/learn/");
+  await expect(page.getByRole("main")).toContainText("Assistant Professor");
+  await expect(page.getByRole("main")).not.toContainText("Associate Professor");
+  await expect(page.getByRole("main").locator('a[href="/experience/#talks-heading"]')).toBeVisible();
+  await page.goto("/services/");
+  await expect(page.getByRole("main")).not.toContainText("observability pipelines");
+  await expect(page.getByRole("main").locator('a[href="/work/karasu/"]')).toHaveCount(0);
+  await page.goto("/work/");
+  await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toHaveText([
+    "Tier I — Flagship Contributions",
+    "Tier II — Independent Engineering",
+    "Tier III — Research & Education Archive",
+  ]);
 });
 
 test("ITJ teaching is attributed as shared and training is not presented as certification", async ({ page }) => {
