@@ -46,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/",
     "/about/",
     "/contact/",
+    "/card/",
     ...projects.filter((p) => !researchPage(p)).map((p) => `/work/${p.slug}/`),
     ...markdownArticles.map((a) => a.href),
   ];

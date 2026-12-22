@@ -1,0 +1,381 @@
+/* Standalone /card/ experience: hide global site chrome without affecting other routes */
+:global(body:has([data-standalone-card]) .site-header),
+:global(body:has([data-standalone-card]) .site-footer) {
+  display: none !important;
+}
+
+:global(body:has([data-standalone-card]) main) {
+  width: 100%;
+  max-width: none;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+@media (min-width: 640px) {
+  :global(body:has([data-standalone-card]) main) {
+    padding: 2rem;
+  }
+}
+
+.stage {
+  width: min(100%, 540px);
+  perspective: 1500px;
+}
+
+.flipper {
+  position: relative;
+  display: grid;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flipper[data-face="qr"] {
+  transform: rotateY(0deg);
+}
+
+.flipper[data-face="info"] {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: relative;
+  grid-area: 1 / 1;
+  min-height: clamp(540px, 74dvh, 660px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(1.5rem, 4.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 200ms ease, box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .face:hover {
+    border-color: var(--line);
+    box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.frontFace {
+  transform: rotateY(0deg);
+  align-items: center;
+  text-align: center;
+}
+
+.backFace {
+  transform: rotateY(180deg);
+}
+
+/* Subtle circular flip button in upper-right corner of both faces */
+.cornerFlip {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.35rem;
+  height: 2.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.cornerFlip:hover {
+  border-color: var(--line);
+  color: var(--foreground);
+}
+
+.cornerFlipIcon {
+  animation: introSpin 700ms cubic-bezier(0.22, 1, 0.36, 1) 180ms 1 both;
+}
+
+@keyframes introSpin {
+  from {
+    transform: rotate(-180deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Front Face — QR Presentation */
+.frontBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.frontName {
+  margin: 0;
+  font-size: clamp(1.55rem, 4.8vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+}
+
+.frontRole {
+  margin: 0;
+  font-size: clamp(0.98rem, 2.8vw, 1.12rem);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.qrWrap {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 22px);
+  margin-block: 0.85rem;
+  line-height: 0;
+  cursor: default;
+}
+
+.qrImg {
+  display: block;
+  width: clamp(216px, 58vw, 268px);
+  height: clamp(216px, 58vw, 268px);
+}
+
+.scanLabel {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.domainLabel {
+  margin: -0.35rem 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Back Face — Professional Identity */
+.backBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  padding-top: 2rem;
+}
+
+@media (min-width: 520px) {
+  .backBody {
+    padding-top: 0.5rem;
+    gap: 1.35rem;
+  }
+}
+
+.backHeader {
+  text-align: center;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.backName {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.5rem, 4.5vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+}
+
+.backRole {
+  margin: 0 0 0.2rem;
+  font-size: clamp(0.98rem, 2.8vw, 1.08rem);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.backFocus {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.location {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Primary Content: Professional Channels */
+.channelList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channelLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--background);
+  text-decoration: none;
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+@media (min-width: 440px) {
+  .channelLink {
+    gap: 0.5rem;
+    min-height: 3.35rem;
+    padding: 0.7rem 0.95rem;
+    font-size: 0.92rem;
+  }
+}
+
+.channelLink:hover {
+  border-color: var(--foreground);
+}
+
+.channelLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.channelLeft svg,
+.channelLink > svg {
+  flex-shrink: 0;
+}
+
+.brandIcon {
+  transition: color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .channelLink:hover .brandIcon,
+  .channelLink:focus-visible .brandIcon {
+    color: var(--brand-color, var(--foreground));
+  }
+}
+
+@media (max-width: 420px) {
+  .channelLink > svg {
+    display: none;
+  }
+}
+
+/* Compact Utility Row: Save Contact, Share, Copy Link */
+.utilityRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@media (max-width: 380px) {
+  .utilityRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.utilityBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.55rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.utilityBtn:hover {
+  border-color: var(--line);
+  color: var(--foreground);
+}
+
+.status {
+  min-height: 1rem;
+  margin: -0.75rem 0 -0.25rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Discreet bottom hint without separator or dedicated section */
+.tapHint {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipper,
+  .face,
+  .cornerFlip {
+    transition: none;
+  }
+
+  .flipper {
+    transform: none !important;
+  }
+
+  .frontFace,
+  .backFace {
+    transform: none !important;
+  }
+
+  .cornerFlipIcon {
+    animation: none;
+  }
+
+  .flipper[data-face="qr"] .backFace {
+    display: none;
+  }
+
+  .flipper[data-face="info"] .frontFace {
+    display: none;
+  }
+}
