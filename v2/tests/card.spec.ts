@@ -79,6 +79,14 @@ test.describe("Interactive Digital Business Card (/card/)", () => {
     const naturalWidth = await qr.evaluate((el: HTMLImageElement) => el.naturalWidth);
     expect(naturalWidth).toBeGreaterThan(0);
 
+    // Verify 1:1 square QR layout box even at narrow 320x568 viewport
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expect
+      .poll(() =>
+        qr.evaluate((el: HTMLImageElement) => Math.abs(el.clientWidth - el.clientHeight)),
+      )
+      .toBeLessThan(2);
+
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
