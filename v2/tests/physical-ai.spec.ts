@@ -31,7 +31,7 @@ test("the Physical AI feature and Work index link to the attributed case study",
 
   await main.getByRole("link", { name: "Back to Work" }).click();
   await expect(page).toHaveURL("/work/");
-  const industry = main.getByRole("region", { name: "Industry Engineering Project" });
+  const industry = main.getByRole("region", { name: "Featured Projects" });
   await expect(industry.getByRole("link", { name: title })).toHaveAttribute("href", path);
   await expect(industry.getByRole("img", { name: coverAlt })).toBeVisible();
   await industry.getByRole("link", { name: "Project demonstration" }).click();

@@ -29,7 +29,8 @@ export const site = {
   ],
   secondaryNavigation: [
     { label: "Learn", href: "/learn/" },
-    { label: "Services", href: "/services/" },
+    { label: "Expertise & Collaboration", href: "/services/" },
     { label: "Contact & profiles", href: "/contact/" },
+    { label: "Digital Card", href: "/card/" },
   ],
 } as const;

@@ -33,7 +33,7 @@ export const experience: readonly ExperienceEntry[] = [
     id: "uabc-teaching",
     start: "2023-09",
     period: "September 2023 – June 2024",
-    role: "Associate Professor",
+    role: "Assistant Professor",
     organization: "Universidad Autónoma de Baja California (UABC)",
     summary: "Taught and mentored engineering students in algorithms, Python, and applied computing.",
     evidence: [orcidRecord, { label: "Teaching and workshops", href: "/learn/" }],
@@ -50,7 +50,7 @@ export const experience: readonly ExperienceEntry[] = [
   {
     id: "citedi-internship",
     start: "2017-01",
-    period: "January – May 2017",
+    period: "2017",
     role: "Research Intern",
     organization: "CITEDI-IPN",
     summary: "Contributed C++ software development and Gazebo simulation to the team’s AutoNOMO Mini research platform.",
@@ -78,14 +78,6 @@ export interface EducationEntry {
 }
 
 export const education: readonly EducationEntry[] = [
-  {
-    id: "mba",
-    sortDate: "2026",
-    period: "In progress",
-    degree: "MBA in Senior Management and Leadership",
-    institution: "CETYS Universidad",
-    evidence: [],
-  },
   {
     id: "cybersecurity-diploma",
     sortDate: "2026",
