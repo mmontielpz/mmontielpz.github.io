@@ -1,6 +1,9 @@
-// Owner's photograph, resized from the original with metadata removed.
+// Owner-provided professional portrait (AI-assisted studio styling; not represented as documentary photography).
+// Optimized to 660x660 WebP (with JPEG fallback for JSON-LD/crawlers) and stripped of EXIF/metadata.
+// Reusable branding banner is retained separately at /brands/miguel-lopez-banner.webp (not embedded as website hero).
 export const portrait = {
-  src: "/portraits/miguel-lopez.jpg",
+  src: "/portraits/miguel-lopez.webp",
+  fallbackSrc: "/portraits/miguel-lopez.jpg",
   size: 660,
-  alt: "Portrait of Miguel López-Montiel facing the camera, wearing a dark suit, white shirt and black tie.",
+  alt: "Professional portrait of Miguel López-Montiel wearing glasses, a dark blazer, and a white shirt.",
 } as const;

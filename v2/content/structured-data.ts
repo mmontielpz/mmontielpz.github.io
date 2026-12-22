@@ -12,7 +12,7 @@ export const person = {
   name: site.fullName,
   alternateName: [site.name, site.publishedName, "Miguel López, Ph.D."],
   url: site.url,
-  image: `${site.url}${portrait.src}`,
+  image: `${site.url}${portrait.fallbackSrc}`,
   jobTitle: site.specialization,
   hasOccupation: { "@type": "Occupation", name: itjRole.role },
   worksFor: { "@type": "Organization", name: itjRole.organization },

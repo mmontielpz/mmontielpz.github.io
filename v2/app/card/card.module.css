@@ -189,8 +189,19 @@
 
 .backHeader {
   text-align: center;
-  padding-bottom: 1.1rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--border);
+}
+
+.backAvatar {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  background: var(--background);
 }
 
 .backName {

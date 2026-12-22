@@ -274,12 +274,13 @@ test("the approved portrait is on Home and About, described, loaded and referenc
   for (const path of ["/about/", "/"]) {
     await page.goto(path);
     const image = page.locator("[data-professional-portrait] img");
-    await expect(image).toHaveAttribute("alt", /Portrait of Miguel López-Montiel/);
+    await expect(image).toHaveAttribute("alt", /portrait of Miguel López-Montiel/i);
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(660);
     const box = (await image.boundingBox())!;
     expect(Math.abs(box.width - box.height)).toBeLessThan(1);
   }
   const data = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(data.join(" ")).toContain("https://miguelmontiel.com/portraits/miguel-lopez.jpg");
+  expect((await request.get("/portraits/miguel-lopez.webp")).status()).toBe(200);
   expect((await request.get("/portraits/miguel-lopez.jpg")).status()).toBe(200);
 });

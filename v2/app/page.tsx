@@ -108,7 +108,7 @@ export default function HomePage() {
           </ul>
         </div>
         <div className={styles.heroPortrait} data-professional-portrait>
-          <Image src={portrait.src} alt={portrait.alt} width={portrait.size} height={portrait.size} unoptimized />
+          <Image src={portrait.src} alt={portrait.alt} width={portrait.size} height={portrait.size} priority unoptimized />
         </div>
       </section>
 

@@ -4,7 +4,7 @@ export const site = {
   publishedName: "Miguel Lopez-Montiel",
   url: "https://miguelmontiel.com",
   specialization: "Machine Learning Engineer",
-  secondaryIdentity: "Applied AI · Computer Vision · Efficient ML",
+  secondaryIdentity: "Computer Vision · Efficient ML · Applied AI",
   summary:
     "I build applied AI systems, from efficient computer vision on edge hardware and Physical AI prototypes to tools for testing and reviewing agentic systems.",
   profiles: [

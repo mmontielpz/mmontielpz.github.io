@@ -13,6 +13,7 @@ import {
   RotateCw,
   Share2,
 } from "lucide-react";
+import { portrait } from "../../content/portrait";
 import { site } from "../../content/site";
 import {
   GitHubIcon,
@@ -199,9 +200,17 @@ export default function InteractiveCard() {
 
           <div className={styles.backBody}>
             <div className={styles.backHeader}>
+              <img
+                src={portrait.src}
+                alt={portrait.alt}
+                width={64}
+                height={64}
+                className={styles.backAvatar}
+                decoding="async"
+              />
               <p className={styles.backName}>{site.name}</p>
               <p className={styles.backRole}>{site.specialization}</p>
-              <p className={styles.backFocus}>Applied AI, Computer Vision &amp; Efficient ML</p>
+              <p className={styles.backFocus}>Computer Vision, Efficient ML &amp; Applied AI</p>
               <p className={styles.location}>
                 <MapPin size={14} aria-hidden="true" />
                 Tijuana, Mexico

@@ -20,9 +20,12 @@ test.describe("Interactive Digital Business Card (/card/)", () => {
     await expect(qrFace).toHaveAttribute("aria-hidden", "true");
     await expect(qrFace).toHaveAttribute("inert", "");
 
+    const avatar = infoFace.locator('img[src="/portraits/miguel-lopez.webp"]');
+    await expect(avatar).toBeVisible();
+    await expect.poll(() => avatar.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(660);
     await expect(infoFace.getByText("Miguel López-Montiel, Ph.D.")).toBeVisible();
     await expect(infoFace.getByText("Machine Learning Engineer", { exact: true })).toBeVisible();
-    await expect(infoFace.getByText("Applied AI, Computer Vision & Efficient ML")).toBeVisible();
+    await expect(infoFace.getByText("Computer Vision, Efficient ML & Applied AI")).toBeVisible();
     await expect(infoFace.getByText("Tijuana, Mexico")).toBeVisible();
     await expect(infoFace.getByText("Tap to flip")).toBeVisible();
 
