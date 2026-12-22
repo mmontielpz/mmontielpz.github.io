@@ -3,9 +3,9 @@ import Link from "next/link";
 import { services } from "../../content/services";
 
 export const metadata = pageMetadata({
-  title: "Services",
+  title: "Expertise & Collaboration",
   description:
-    "Scoped areas of potential technical collaboration, advisory, research prototyping, and engineering workshops.",
+    "Scoped areas of machine learning engineering, computer vision, agentic workflows, research advisory, and technical workshops.",
   path: "/services/",
 });
 
@@ -13,7 +13,7 @@ export default function ServicesPage() {
   return (
     <>
       <p className="hero-eyebrow">Collaboration &amp; Technical Advisory Scope</p>
-      <h1>Services</h1>
+      <h1>Expertise &amp; Collaboration</h1>
       <p className="page-intro">
         Scoped areas where my background in machine learning engineering, embedded computer vision, agentic workflows,
         and scientific research can support engineering teams and research collaborations.

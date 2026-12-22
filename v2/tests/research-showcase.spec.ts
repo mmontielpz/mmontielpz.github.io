@@ -15,7 +15,7 @@ const fits = (page: Page) => page.evaluate(() => document.documentElement.scroll
 test("Work, Research, About and Experience link to the autoNOMO case study", async ({ page, request }) => {
   const main = page.getByRole("main");
   await page.goto("/work/");
-  const group = main.getByRole("region", { name: "Tier III — Research & Education Archive" });
+  const group = main.getByRole("region", { name: "Research & Educational Projects" });
   await expect(group.getByRole("heading", { level: 3 })).toContainText([autonomo.name, doctoral.name]);
   await expect(group.getByRole("link", { name: autonomo.name, exact: true })).toHaveAttribute("href", autonomo.path);
 

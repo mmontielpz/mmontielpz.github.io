@@ -20,19 +20,19 @@ export const metadata = pageMetadata({
 const tiers = [
   {
     id: "tier-flagship",
-    title: "Tier I — Flagship Contributions",
-    intro: "Peer-reviewed ML research, industry Physical AI prototyping, and flagship open-source agentic engineering.",
-    slugs: [physicalAiProject.slug, "egenet", "jetseg", "kuwaken"],
+    title: "Featured Projects",
+    intro: "Peer-reviewed ML research, flagship open-source agentic engineering, and industry Physical AI prototyping.",
+    slugs: ["egenet", "kuwaken", "jetseg", physicalAiProject.slug],
   },
   {
     id: "tier-independent",
-    title: "Tier II — Independent Engineering",
-    intro: "Open-source developer, research, and device connectivity tools with explicit maturity boundaries.",
+    title: "Open Source & Engineering",
+    intro: "Independent developer, research, and device connectivity tools with explicit maturity boundaries.",
     slugs: ["jack", "tako", "karasu"],
   },
   {
     id: "tier-archive",
-    title: "Tier III — Research & Education Archive",
+    title: "Research & Educational Projects",
     intro: "Institutional autonomous-vehicle R&D, doctoral detection research, and educational engineering labs.",
     slugs: [autonomoMini.slug, "mle-fundamentals-lab", "aica005-django-agent-workshop"],
   },

@@ -21,7 +21,7 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await expect(page.getByRole("region", { name: "Selected work" })).toBeFocused();
 
   const work = main.getByRole("region", { name: "Selected work" });
-  await expect(work.getByRole("heading", { level: 3 })).toHaveText(["EGENet", "JetSeg", "KUWAKEN", "Vision-Guided Pick and Place System"]);
+  await expect(work.getByRole("heading", { level: 3 })).toHaveText(["EGENet", "KUWAKEN", "JetSeg", "Vision-Guided Pick and Place System"]);
   await expect(work.getByRole("link", { name: "Case study for KUWAKEN" })).toHaveAttribute("href", "/work/kuwaken/");
   await expect(work.getByRole("link", { name: "Case study for JetSeg" })).toHaveAttribute("href", "/research/jetseg/");
   await expect(work.getByRole("link", { name: "Case study for EGENet" })).toHaveAttribute("href", "/research/egenet/");
@@ -192,15 +192,20 @@ test("unsupported supervision and committee claims are not published", async ({ 
   await page.goto("/learn/");
   await expect(page.getByRole("main")).toContainText("Assistant Professor");
   await expect(page.getByRole("main")).not.toContainText("Associate Professor");
-  await expect(page.getByRole("main").locator('a[href="/experience/#talks-heading"]')).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Talks & Workshops" })).toHaveAttribute("href", "/experience/#talks-heading");
   await page.goto("/services/");
+  await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toHaveText("Expertise & Collaboration");
   await expect(page.getByRole("main")).not.toContainText("observability pipelines");
   await expect(page.getByRole("main").locator('a[href="/work/karasu/"]')).toHaveCount(0);
+  await page.goto("/contact/");
+  await expect(page.getByRole("main").locator('a[href="mailto:mmontielpz@gmail.com"]')).toBeVisible();
+  await expect(page.getByRole("main").locator('a[href="/card/"]').first()).toBeVisible();
+  await expect(page.getByRole("main").locator('a[href="/card/?view=qr"]')).toBeVisible();
   await page.goto("/work/");
   await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toHaveText([
-    "Tier I — Flagship Contributions",
-    "Tier II — Independent Engineering",
-    "Tier III — Research & Education Archive",
+    "Featured Projects",
+    "Open Source & Engineering",
+    "Research & Educational Projects",
   ]);
 });
 
@@ -249,7 +254,7 @@ test("design: featured work follows the hero and secondary pages stay reachable"
   const heading = page.getByRole("heading", { level: 2, name: "Selected work" });
   if (page.viewportSize()!.width >= 1280) expect((await heading.boundingBox())!.y).toBeLessThan(page.viewportSize()!.height);
   const secondary = page.getByRole("navigation", { name: "Secondary navigation" });
-  await expect(secondary.getByRole("link")).toHaveText(["Learn", "Services", "Contact & profiles"]);
+  await expect(secondary.getByRole("link")).toHaveText(["Learn", "Expertise & Collaboration", "Contact & profiles", "Digital Card"]);
   await page.goto("/research/egenet/");
   await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Research" })).toHaveAttribute("aria-current", "page");
 });
@@ -265,15 +270,15 @@ test("design: no page scrolls sideways at any target width", async ({ page }, in
   }
 });
 
-test("the portrait is on About only, described, loaded and referenced for the person", async ({ page, request }) => {
-  await page.goto("/about/");
-  const image = page.locator("[data-professional-portrait] img");
-  await expect(image).toHaveAttribute("alt", /Portrait of Miguel López-Montiel/);
-  await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(660);
-  const box = (await image.boundingBox())!;
-  expect(Math.abs(box.width - box.height)).toBeLessThan(1);
-  await page.goto("/");
-  await expect(page.locator("[data-professional-portrait]")).toHaveCount(0);
+test("the approved portrait is on Home and About, described, loaded and referenced for the person", async ({ page, request }) => {
+  for (const path of ["/about/", "/"]) {
+    await page.goto(path);
+    const image = page.locator("[data-professional-portrait] img");
+    await expect(image).toHaveAttribute("alt", /Portrait of Miguel López-Montiel/);
+    await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(660);
+    const box = (await image.boundingBox())!;
+    expect(Math.abs(box.width - box.height)).toBeLessThan(1);
+  }
   const data = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(data.join(" ")).toContain("https://miguelmontiel.com/portraits/miguel-lopez.jpg");
   expect((await request.get("/portraits/miguel-lopez.jpg")).status()).toBe(200);
