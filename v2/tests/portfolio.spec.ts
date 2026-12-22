@@ -61,7 +61,7 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await expect(page).toHaveURL(/\/experience\/$/);
   const timeline = main.getByRole("region", { name: "Professional roles" }).or(main.getByRole("region", { name: "Education" }));
   await expect(main.getByRole("list", { name: "Education" }).getByRole("heading", { name: "Computer Engineer (B.Eng.)" })).toBeVisible();
-  await expect(timeline.getByRole("heading", { name: "AI Engineering Manager", exact: true })).toBeVisible();
+  await expect(timeline.getByRole("heading", { name: "Data Science Manager", exact: true })).toBeVisible();
   await expect(main.locator("#career-heading")).toContainText("April 15, 2024");
   await expect(timeline.getByRole("heading", { name: "Graduate Researcher", exact: true })).toBeVisible();
   await expect(main.getByRole("list", { name: "Education" }).getByRole("heading", { name: "Diploma in Cybersecurity" })).toBeVisible();
@@ -170,6 +170,9 @@ test("experience and research list verified service, honors and roles", async ({
 
 test("contact headings step down one level at a time", async ({ page }) => {
   await page.goto("/contact/");
+  await expect(page.locator('a[href*="x.com/mmontielpz"]')).toHaveCount(0);
+  await expect(page.locator('a[href*="huggingface.co/mmontielpz"]')).toHaveCount(0);
+  await expect(page.getByRole("main").getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/miguel-angel-lopez-montiel/");
   const levels = await page.getByRole("main").locator("h1, h2, h3").evaluateAll((nodes) => nodes.map((node) => Number(node.tagName[1])));
   expect(levels.every((level, index) => index === 0 || level - levels[index - 1] <= 1)).toBe(true);
 });

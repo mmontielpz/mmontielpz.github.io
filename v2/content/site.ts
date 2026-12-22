@@ -13,9 +13,7 @@ export const site = {
     { label: "ORCID", href: "https://orcid.org/0000-0001-5367-9801", handle: "0000-0001-5367-9801" },
     { label: "Google Scholar", href: "https://scholar.google.com/citations?user=ejQAKasAAAAJ", handle: "Miguel López-Montiel" },
     { label: "alphaXiv", href: "https://www.alphaxiv.org/@miguel-lopez-montiel", handle: "@miguel-lopez-montiel" },
-    { label: "Hugging Face", href: "https://huggingface.co/mmontielpz", handle: "@mmontielpz" },
     { label: "Kaggle", href: "https://www.kaggle.com/mmontiel", handle: "@mmontiel" },
-    { label: "X / Twitter", href: "https://x.com/mmontielpz", handle: "@mmontielpz" },
   ],
   academicProfiles: [
     { label: "OpenAlex", href: "https://openalex.org/A5065191681" },
