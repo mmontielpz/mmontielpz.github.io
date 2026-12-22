@@ -7,11 +7,14 @@ export default function NavLinks({ items }: { items: readonly { label: string; h
   const path = `${usePathname().replace(/\/$/, "")}/`;
   return (
     <ul>
-      {items.map(({ label, href }) => (
-        <li key={href}>
-          <Link href={href} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</Link>
-        </li>
-      ))}
+      {items.map(({ label, href }) => {
+        const active = href === "/" ? path === "/" : path.startsWith(href);
+        return (
+          <li key={href}>
+            <Link href={href} aria-current={active ? "page" : undefined}>{label}</Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }

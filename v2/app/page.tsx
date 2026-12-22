@@ -86,9 +86,8 @@ export default function HomePage() {
 
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroCopy}>
-          <p className={styles.name}>{site.name}</p>
           <h1 id="hero-title">{site.specialization}</h1>
-          <p className={styles.identityRole}>Engineer · Researcher · Builder</p>
+          <p className={styles.identityRole}>Engineer · Researcher · Mentor</p>
           <p className={styles.secondaryIdentity}>{site.secondaryIdentity}</p>
           <p className={styles.lede}>{site.summary}</p>
           <div className={styles.actions}>
@@ -108,7 +107,7 @@ export default function HomePage() {
           </ul>
         </div>
         <div className={styles.heroPortrait} data-professional-portrait>
-          <Image src={portrait.src} alt={portrait.alt} width={portrait.size} height={portrait.size} unoptimized />
+          <Image src={portrait.src} alt={portrait.alt} width={portrait.size} height={portrait.size} priority unoptimized />
         </div>
       </section>
 

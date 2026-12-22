@@ -20,9 +20,12 @@ test.describe("Interactive Digital Business Card (/card/)", () => {
     await expect(qrFace).toHaveAttribute("aria-hidden", "true");
     await expect(qrFace).toHaveAttribute("inert", "");
 
+    const avatar = infoFace.locator('img[src="/portraits/miguel-lopez.webp"]');
+    await expect(avatar).toBeVisible();
+    await expect.poll(() => avatar.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBe(660);
     await expect(infoFace.getByText("Miguel López-Montiel, Ph.D.")).toBeVisible();
     await expect(infoFace.getByText("Machine Learning Engineer", { exact: true })).toBeVisible();
-    await expect(infoFace.getByText("Applied AI, Computer Vision & Efficient ML")).toBeVisible();
+    await expect(infoFace.getByText("Computer Vision, Efficient ML & Applied AI")).toBeVisible();
     await expect(infoFace.getByText("Tijuana, Mexico")).toBeVisible();
     await expect(infoFace.getByText("Tap to flip")).toBeVisible();
 
@@ -75,6 +78,14 @@ test.describe("Interactive Digital Business Card (/card/)", () => {
     await expect(qr).toBeVisible();
     const naturalWidth = await qr.evaluate((el: HTMLImageElement) => el.naturalWidth);
     expect(naturalWidth).toBeGreaterThan(0);
+
+    // Verify 1:1 square QR layout box even at narrow 320x568 viewport
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expect
+      .poll(() =>
+        qr.evaluate((el: HTMLImageElement) => Math.abs(el.clientWidth - el.clientHeight)),
+      )
+      .toBeLessThan(2);
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,

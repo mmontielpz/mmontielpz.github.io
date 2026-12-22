@@ -9,7 +9,8 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await page.goto("/");
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1, name: specialization })).toBeVisible();
-  await expect(main.getByText(identity, { exact: true })).toBeVisible();
+  await expect(page.locator(".site-header").getByText(identity, { exact: true })).toBeVisible();
+  await expect(main.getByText(identity, { exact: true })).toHaveCount(0);
   await expect(main.getByRole("link", { name: "Google Scholar" })).toHaveAttribute("href", "https://scholar.google.com/citations?user=ejQAKasAAAAJ");
   await expect(main.getByRole("heading", { level: 2 })).toHaveText([
     "Selected work", "Research & publications", "Writing, teaching & speaking", "Expertise & collaboration",
@@ -253,10 +254,14 @@ test("design: featured work follows the hero and secondary pages stay reachable"
   await page.goto("/");
   const heading = page.getByRole("heading", { level: 2, name: "Selected work" });
   if (page.viewportSize()!.width >= 1280) expect((await heading.boundingBox())!.y).toBeLessThan(page.viewportSize()!.height);
+  const mainNav = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(mainNav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".site-footer")).toContainText("Build. Learn. Share.");
   const secondary = page.getByRole("navigation", { name: "Secondary navigation" });
   await expect(secondary.getByRole("link")).toHaveText(["Learn", "Expertise & Collaboration", "Contact & profiles", "Digital Card"]);
   await page.goto("/research/egenet/");
-  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Research" })).toHaveAttribute("aria-current", "page");
+  await expect(mainNav.getByRole("link", { name: "Research" })).toHaveAttribute("aria-current", "page");
+  await expect(mainNav.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current", "page");
 });
 
 test("design: no page scrolls sideways at any target width", async ({ page }, info) => {
@@ -274,12 +279,13 @@ test("the approved portrait is on Home and About, described, loaded and referenc
   for (const path of ["/about/", "/"]) {
     await page.goto(path);
     const image = page.locator("[data-professional-portrait] img");
-    await expect(image).toHaveAttribute("alt", /Portrait of Miguel López-Montiel/);
+    await expect(image).toHaveAttribute("alt", /portrait of Miguel López-Montiel/i);
     await expect.poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(660);
     const box = (await image.boundingBox())!;
     expect(Math.abs(box.width - box.height)).toBeLessThan(1);
   }
   const data = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(data.join(" ")).toContain("https://miguelmontiel.com/portraits/miguel-lopez.jpg");
+  expect((await request.get("/portraits/miguel-lopez.webp")).status()).toBe(200);
   expect((await request.get("/portraits/miguel-lopez.jpg")).status()).toBe(200);
 });

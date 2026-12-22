@@ -4,9 +4,10 @@ export const site = {
   publishedName: "Miguel Lopez-Montiel",
   url: "https://miguelmontiel.com",
   specialization: "Machine Learning Engineer",
-  secondaryIdentity: "Applied AI · Computer Vision · Efficient ML",
+  secondaryIdentity: "Computer Vision · Efficient ML · Applied AI",
+  tagline: "Build. Learn. Share.",
   summary:
-    "I build applied AI systems, from efficient computer vision on edge hardware and Physical AI prototypes to tools for testing and reviewing agentic systems.",
+    "I build efficient AI systems for real-world applications.",
   profiles: [
     { label: "GitHub", href: "https://github.com/mmontielpz", handle: "@mmontielpz" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/miguel-angel-lopez-montiel/", handle: "miguel-angel-lopez-montiel" },
@@ -21,6 +22,7 @@ export const site = {
     { label: "ResearchGate", href: "https://www.researchgate.net/profile/Miguel-Lopez-Montiel-3" },
   ],
   navigation: [
+    { label: "Home", href: "/" },
     { label: "Work", href: "/work/" },
     { label: "Research", href: "/research/" },
     { label: "Experience", href: "/experience/" },

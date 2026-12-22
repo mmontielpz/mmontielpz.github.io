@@ -12,7 +12,7 @@ export const person = {
   name: site.fullName,
   alternateName: [site.name, site.publishedName, "Miguel López, Ph.D."],
   url: site.url,
-  image: `${site.url}${portrait.src}`,
+  image: `${site.url}${portrait.fallbackSrc}`,
   jobTitle: site.specialization,
   hasOccupation: { "@type": "Occupation", name: itjRole.role },
   worksFor: { "@type": "Organization", name: itjRole.organization },
@@ -25,4 +25,4 @@ export const person = {
   sameAs: [...site.profiles, ...site.academicProfiles].map((profile) => profile.href),
 };
 
-export const homeDescription = "Miguel López-Montiel (Miguel Lopez-Montiel), Ph.D., is a hands-on Machine Learning Engineer focused on Applied AI, Computer Vision, and Efficient ML — peer-reviewed research and open-source PyTorch and Python AI systems.";
+export const homeDescription = "Miguel López-Montiel (Miguel Lopez-Montiel), Ph.D., is a Machine Learning Engineer focused on Computer Vision, Efficient ML, and Applied AI.";

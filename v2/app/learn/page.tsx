@@ -41,7 +41,7 @@ export default function LearnPage() {
       </p>
 
       <section aria-labelledby="aica005-heading">
-        <h2 id="aica005-heading">Engineering Workshop — AICA005</h2>
+        <h2 id="aica005-heading">AICA005 Engineering Workshop</h2>
         <article className="card card-accent">
           <span className="badge">Workshop Overview</span>
           <h3>
@@ -61,7 +61,7 @@ export default function LearnPage() {
       </section>
 
       <section className="section-block" aria-labelledby="mle-heading">
-        <h2 id="mle-heading">MLE from Scratch — Study Path &amp; Lab</h2>
+        <h2 id="mle-heading">MLE from Scratch: Study Path &amp; Lab</h2>
         <article className="card">
           <p>
             Self-contained Python/NumPy notebooks and first-principles articles hosted in the{" "}
@@ -106,9 +106,9 @@ export default function LearnPage() {
         <h2 id="teaching-bg-heading">Academic Teaching &amp; Mentoring</h2>
         <div className="notice-box">
           Served as <strong>Assistant Professor</strong> at Universidad Autónoma de Baja California (UABC, 2023–2024;
-          verified via ORCID) and mentor for engineering and applied research collaborations. No unverified student
-          counts or institutional completion metrics are claimed here. See{" "}
-          <Link href="/experience/#talks-heading">Talks &amp; Workshops</Link>.
+          verified via ORCID) and independently mentor aspiring engineers and researchers exploring data, software, AI,
+          science, and technology (see <Link href="/about/">About</Link>). No unverified student or mentee counts are
+          claimed here. See <Link href="/experience/#talks-heading">Talks &amp; Workshops</Link>.
         </div>
       </section>
     </>
