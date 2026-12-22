@@ -6,7 +6,7 @@ export const site = {
   specialization: "Machine Learning Engineer",
   secondaryIdentity: "Computer Vision · Efficient ML · Applied AI",
   summary:
-    "I build efficient, reliable AI systems — connecting machine learning research with real-world engineering.",
+    "I build efficient AI systems for real-world applications.",
   profiles: [
     { label: "GitHub", href: "https://github.com/mmontielpz", handle: "@mmontielpz" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/miguel-angel-lopez-montiel/", handle: "miguel-angel-lopez-montiel" },

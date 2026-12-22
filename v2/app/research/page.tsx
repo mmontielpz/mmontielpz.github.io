@@ -17,12 +17,12 @@ export const metadata = pageMetadata({
 const caseStudies = [
   {
     publication: egenetPublication,
-    title: "EGENet — Real-Time Traffic Sign Classification",
+    title: "EGENet: Real-Time Traffic Sign Classification",
     summary: "A hardware-aware neural architecture for traffic-sign classification, with separate reporting for classification and embedded GPU inference.",
   },
   {
     publication: jetsegPublication,
-    title: "JetSeg — Real-Time Semantic Segmentation",
+    title: "JetSeg: Real-Time Semantic Segmentation",
     summary: "An arXiv preprint on efficient road-scene segmentation, with a public PyTorch implementation and documented limits on historical measurements.",
   },
 ];
@@ -48,7 +48,7 @@ const researchAreas = [
 const publicationList = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: `Publications and preprints — ${site.publishedName}`,
+  name: `Publications and preprints by ${site.publishedName}`,
   itemListElement: publications.map((publication, index) => ({
     "@type": "ListItem",
     position: index + 1,

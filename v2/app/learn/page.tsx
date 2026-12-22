@@ -41,7 +41,7 @@ export default function LearnPage() {
       </p>
 
       <section aria-labelledby="aica005-heading">
-        <h2 id="aica005-heading">Engineering Workshop — AICA005</h2>
+        <h2 id="aica005-heading">AICA005 Engineering Workshop</h2>
         <article className="card card-accent">
           <span className="badge">Workshop Overview</span>
           <h3>
@@ -61,7 +61,7 @@ export default function LearnPage() {
       </section>
 
       <section className="section-block" aria-labelledby="mle-heading">
-        <h2 id="mle-heading">MLE from Scratch — Study Path &amp; Lab</h2>
+        <h2 id="mle-heading">MLE from Scratch: Study Path &amp; Lab</h2>
         <article className="card">
           <p>
             Self-contained Python/NumPy notebooks and first-principles articles hosted in the{" "}

@@ -76,7 +76,7 @@ export const projects: readonly ProjectEntry[] = [
       "AI coding agents frequently drift from scope, skip verification, and leave unreviewed changes without clear governance or reproducible audit trails.",
     motivation:
       "Establish a disciplined, evidence-grounded engineering standard (two-gate governance, bounded execution, deterministic verification) reusable across open-source and research repositories.",
-    role: "Creator & principal author — architecture, governance contracts, documentation, and verification workflows.",
+    role: "Creator and principal author: architecture, governance contracts, documentation, and verification workflows.",
     architecture:
       "A Python CLI with explicit approval boundaries and post-execution checks for Git changes and test evidence, paired with Astro/Starlight documentation.",
     technologies: ["GitHub Actions", "Python", "Git", "Astro", "Starlight", "TypeScript", "Markdown"],
@@ -103,7 +103,7 @@ export const projects: readonly ProjectEntry[] = [
       "Developers coordinating multiple native CLI coding agents lack a clean local-first workspace that preserves human supervision without locking into one proprietary cloud vendor.",
     motivation:
       "Provide a terminal-first, provider-agnostic workspace for planning, inspecting, and supervising coding-agent workflows locally.",
-    role: "Creator & principal engineer — product architecture, local workspace design, branding, and public documentation.",
+    role: "Creator and principal engineer: product architecture, local workspace design, branding, and public documentation.",
     architecture:
       "Local-first workspace architecture with terminal-native workflow integration, obsidian-rose visual identity, and static documentation portal.",
     technologies: ["TypeScript", "Astro", "Starlight", "Terminal CLI", "GitHub Actions"],
@@ -132,7 +132,7 @@ export const projects: readonly ProjectEntry[] = [
       "AI-assisted literature workflows often fabricate citations, blur verified sources with model guesses, and lock research state into opaque chat logs.",
     motivation:
       "Build a local-first Agentic Research Development Environment (ARDE) that enforces strict separation between verified bibliography and unverified candidates with explicit abstention.",
-    role: "Creator & principal researcher-engineer — Python CLI, integrity contracts, Rust/Tauri desktop foundation, and Tokyo Scientific Wizard V3 identity.",
+    role: "Creator and principal researcher-engineer: Python CLI, integrity contracts, Rust/Tauri desktop foundation, and Tokyo Scientific Wizard V3 identity.",
     architecture:
       "Two-layer repository: published zero-dependency Python CLI wheel (v0.1.0a3 on GitHub Releases) for bounded OpenAlex/arXiv/Crossref discovery and deterministic exports, plus an experimental Rust/Tauri/Preact desktop foundation on develop.",
     technologies: ["Python (stdlib)", "Rust", "Tauri 2", "Preact", "TypeScript", "OpenAlex / arXiv / Crossref"],
@@ -160,12 +160,12 @@ export const projects: readonly ProjectEntry[] = [
       "Connecting personal Linux, macOS, and Windows workstations often forces a choice between fragile manual SSH setup or heavyweight cloud remote-desktop agents.",
     motivation:
       "Provide an auditable, least-privilege connectivity toolkit combining a zero-daemon OpenSSH/Tailscale CLI with short-lived, read-only desktop pairing.",
-    role: "Creator & principal engineer — Bash CLI, Rust SPAKE2 + TLS 1.3 Easy Pairing crate, Tauri 2/React desktop preview, threat model, and qualification harness.",
+    role: "Creator and principal engineer: Bash CLI, Rust SPAKE2 + TLS 1.3 Easy Pairing crate, Tauri 2/React desktop preview, threat model, and qualification harness.",
     architecture:
       "Stable Bash CLI (v0.1.1) delegating to OpenSSH + optional Tailscale, paired with an experimental Rust/Tauri 2/React desktop app (v0.2.0-rc.1, bundle 0.1.0) using SPAKE2, RFC 9266 TLS 1.3 channel binding, 6-digit SAS, and explicit host approval.",
     technologies: ["Bash", "OpenSSH", "Tailscale", "Rust", "Tauri 2", "React", "SPAKE2", "TLS 1.3"],
     decisions: [
-      "Restrict Easy Pairing strictly to session-only status.read scope — never grants a remote shell or file access.",
+      "Restrict Easy Pairing strictly to session-only status.read scope. It never grants a remote shell or file access.",
       "Keep manual SSH as a separate, explicitly configured path with zero background daemon.",
     ],
     resultsAndLimitations: [
@@ -242,7 +242,7 @@ export const projects: readonly ProjectEntry[] = [
       "Learners often jump directly to high-level frameworks without understanding bias-variance trade-offs, regularization, and optimization failure modes.",
     motivation:
       "Provide reproducible code companions paired with first-principles technical articles.",
-    role: "Author & educator — curriculum design, code examples, and explanatory articles.",
+    role: "Author and educator: curriculum design, code examples, and explanatory articles.",
     architecture: "Self-contained Python/NumPy notebooks and scripts paired with the MLE from Scratch article series.",
     technologies: ["Python", "NumPy", "Machine Learning", "Technical Writing"],
     decisions: [
@@ -266,7 +266,7 @@ export const projects: readonly ProjectEntry[] = [
       "Unstructured prompting leads coding agents to over-read repositories, burn token budgets, and produce fragile patches.",
     motivation:
       "Teach engineers how to compare agent policies systematically using the same baseline, tests, measured tokens, and evidence.",
-    role: "Workshop designer & instructor — Django issue lab, A/B experiment protocol, and workshop page.",
+    role: "Workshop designer and instructor: Django issue lab, A/B experiment protocol, and workshop page.",
     architecture:
       "A workshop built around a private lab repository, with a public overview page on this site.",
     technologies: ["Python", "Django", "AI Coding Agents", "Next.js", "GitHub Codespaces"],
