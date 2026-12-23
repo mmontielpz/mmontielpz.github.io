@@ -1,11 +1,12 @@
 import { ArrowDown, ArrowRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { physicalAiContributions, physicalAiDemo, physicalAiDiagrams, physicalAiStatus, physicalAiTechnologies } from "../../content/physical-ai";
+import { physicalAiContributions, physicalAiDemo, physicalAiDiagrams, physicalAiStatus, physicalAiTechnologies, physicalAiWalkthrough } from "../../content/physical-ai";
 import { physicalAiMedia } from "../../content/physical-ai-media";
 import type { ProjectEntry } from "../../content/projects";
 import TechnologyCard from "../TechnologyCard";
 import Diagram from "./Diagram";
 import EngineeringIcon from "./EngineeringIcon";
+import WalkthroughPlayer from "./WalkthroughPlayer";
 import { MediaGallery, ProjectCover, ProjectPhoto } from "./ProjectMedia";
 import styles from "./PhysicalAi.module.css";
 
@@ -33,10 +34,23 @@ export default function CaseStudy({ project }: { project: ProjectEntry & { indus
         <ProjectCover id="physical-ai-hero" eager />
       </header>
 
+      <section className={styles.walkthrough} id="walkthrough" aria-labelledby="walkthrough-heading" tabIndex={-1}>
+        <div className={styles.walkIntro}>
+          <p className={styles.walkEyebrow}>Full technical walkthrough · {physicalAiWalkthrough.duration}</p>
+          <h2 id="walkthrough-heading">Technical walkthrough</h2>
+          <p>{physicalAiWalkthrough.description}</p>
+          <p>{physicalAiWalkthrough.evidenceNote}</p>
+          <p className={styles.walkCredits}>
+            Engineering team · {physicalAiWalkthrough.credits.map(({ name, role }) => `${name} (${role})`).join(", ")}.
+          </p>
+        </div>
+        <WalkthroughPlayer />
+      </section>
+
       <section className={styles.demo} id="demonstration" aria-labelledby="demo-heading" tabIndex={-1}>
         <div>
           <h2 id="demo-heading">Project demonstration</h2>
-          <p>The team’s {physicalAiDemo.duration} demonstration shows the robotic arm reaching, grasping, and releasing objects into a bin.</p>
+          <p>The team’s {physicalAiDemo.duration} demonstration shows the robotic arm reaching, grasping, and releasing objects into a bin. It is a short companion to the full technical walkthrough above.</p>
         </div>
         <div className={styles.demoActions}>
           <a className="button button-secondary" href={physicalAiDemo.url} target="_blank" rel="noopener noreferrer">

@@ -25,7 +25,7 @@ test("the Physical AI feature and Work index link to the attributed case study",
   await expect(main.getByRole("heading", { level: 1 })).toHaveText(title);
   await expect(main).toContainText("I assembled the robotic arm and experimented with its ESP32 controller");
   await expect(main).toContainText("The engineering team shared robotics development, computer vision work, and technical implementation.");
-  await expect(main).toContainText("Detector identity, NPU execution, and repeatable end-to-end performance remain independently unverified.");
+  await expect(main).toContainText("The specific detector version, NPU execution, and repeatable end-to-end performance have not been independently verified.");
   await expect(main).toContainText("Demonstration credits · Oliver Atondo, Miguel López, Ricardo Santiago.");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
 
@@ -121,4 +121,158 @@ test("visual evidence and technology cards preserve project scope", async ({ pag
   await expect(technologies.getByRole("listitem").filter({ hasText: "DART-MX8M-PLUS" })).toContainText("NPU execution remains unverified.");
   await expect(technologies.getByRole("link", { name: "MuJoCo official documentation" }))
     .toHaveAttribute("href", "https://mujoco.readthedocs.io/en/stable/overview.html");
+});
+
+const walk = {
+  id: "hZYzWbYBkwM",
+  embed: "https://www.youtube-nocookie.com/embed/hZYzWbYBkwM",
+  watch: "https://www.youtube.com/watch?v=hZYzWbYBkwM",
+};
+const youtubeHost = /(^|\.)(youtube\.com|youtube-nocookie\.com|ytimg\.com|googlevideo\.com|youtu\.be)$/;
+const chapterList = [
+  ["0:00", "Opening demonstration", 0], ["0:22", "Team and physical AI", 22], ["0:49", "Industrial context", 49],
+  ["1:08", "The pick-and-place challenge", 68], ["1:28", "Arm and hardware", 88], ["2:15", "Digital twin", 135],
+  ["2:31", "Coding agents", 151], ["2:47", "Training and detection", 167], ["3:19", "On-device pipeline", 199],
+  ["3:43", "Bench demonstration", 223], ["4:52", "Next steps", 292],
+] as const;
+
+// Mocked playback: the YouTube embed is stubbed, so these tests prove loading behavior, not video playback.
+async function stubEmbed(page: import("@playwright/test").Page) {
+  await page.route(/youtube-nocookie\.com\/embed\//, (route) => route.fulfill({ contentType: "text/html", body: "<!doctype html><title>stub</title>" }));
+}
+
+test("the homepage card links straight to the technical walkthrough", async ({ page }) => {
+  const main = page.getByRole("main");
+  await page.goto("/");
+  const feature = main.getByRole("region", { name: "Selected work" }).getByRole("article").filter({ hasText: title });
+  const action = feature.getByRole("link", { name: "Watch walkthrough · 5:10" });
+  await expect(action).toBeVisible();
+  await expect(action).toHaveAttribute("href", `${path}#walkthrough`);
+  await expect(feature.getByRole("link", { name: "Read case study" })).toBeVisible();
+  await expect(feature.locator("iframe")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  await action.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(`${path}#walkthrough`);
+  const section = main.getByRole("region", { name: "Technical walkthrough" });
+  await expect(section).toBeInViewport();
+  await expect(section).toBeFocused();
+});
+
+test("the 5:10 walkthrough and the 1:38 demonstration coexist with attribution and limits intact", async ({ page }) => {
+  await page.goto(path);
+  const main = page.getByRole("main");
+  const walkthrough = main.getByRole("region", { name: "Technical walkthrough" });
+  const demo = main.getByRole("region", { name: "Project demonstration" });
+  await expect(walkthrough).toContainText("5:10");
+  await expect(demo).toContainText("1:38");
+  const order = await page.evaluate(() => [...document.querySelectorAll("#walkthrough, #demonstration")].map((node) => node.id));
+  expect(order).toEqual(["walkthrough", "demonstration"]);
+  await expect(walkthrough).toContainText("a six-servo arm, MuJoCo simulation, a Variscite DART-MX8M-PLUS computing platform, and ESP32-based control");
+  await expect(walkthrough).toContainText("Engineering team · Miguel López-Montiel (Project Lead), Ricardo Santiago (Technical Lead), Oliver Atondo (AI & Robotics).");
+  await expect(walkthrough).toContainText("The technical walkthrough presents a YOLO-based object detection pipeline and a Variscite DART-MX8M-PLUS embedded computing platform. The specific detector version, NPU execution, and repeatable end-to-end performance have not been independently verified.");
+  await expect(walkthrough).toContainText("audiovisual evidence, not an independently reproduced benchmark");
+  await expect(main).toContainText("Demonstration credits · Oliver Atondo, Miguel López, Ricardo Santiago.");
+  await expect(demo.locator('iframe[title="Vision-Guided Pick and Place System demonstration on LinkedIn"]')).toHaveAttribute("src", embedUrl);
+  await expect(demo.getByRole("link", { name: "LinkedIn Post" })).toHaveAttribute("href", postUrl);
+  const text = (await main.innerText()).toLowerCase();
+  for (const claim of ["production-ready", "cobot", "collaborative robot", "speedup", "success rate"]) expect(text).not.toContain(claim);
+});
+
+test("the walkthrough facade loads nothing from YouTube until activated", async ({ page }) => {
+  const requested: string[] = [];
+  page.on("request", (request) => { const host = new URL(request.url()).hostname; if (youtubeHost.test(host)) requested.push(request.url()); });
+  await stubEmbed(page);
+  await page.goto(path);
+  const walkthrough = page.getByRole("main").getByRole("region", { name: "Technical walkthrough" });
+  await walkthrough.scrollIntoViewIfNeeded();
+  const play = walkthrough.getByRole("button", { name: /^Play video: Physical AI: Vision-Guided Pick and Place.*5:10$/ });
+  await expect(play).toBeVisible();
+  const poster = play.locator("img");
+  await expect.poll(() => poster.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBeTruthy();
+  await expect.poll(() => poster.evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname)).toBe(
+    (page.viewportSize()?.width ?? 0) <= 650 ? "/projects/physical-ai/walkthrough-poster-compact.webp" : "/projects/physical-ai/walkthrough-poster.webp");
+  await expect(walkthrough.locator('iframe[src*="youtube"]')).toHaveCount(0);
+  expect(requested).toEqual([]);
+  const before = await play.boundingBox();
+  expect(before!.width / before!.height).toBeCloseTo(16 / 9, 1);
+
+  await play.focus();
+  await expect(play).toBeFocused();
+  await page.keyboard.press("Enter");
+  const player = walkthrough.locator("iframe");
+  await expect(player).toHaveCount(1);
+  const src = (await player.getAttribute("src"))!;
+  expect(src.startsWith(`${walk.embed}?`)).toBeTruthy();
+  expect(new URL(src).searchParams.get("autoplay")).toBe("1");
+  expect(new URL(src).searchParams.has("start")).toBe(false);
+  await expect(player).toHaveAttribute("title", /Physical AI: Vision-Guided Pick and Place.*\(YouTube video player\)/);
+  await expect(player).toHaveAttribute("allowfullscreen", "");
+  await expect(player).toHaveAttribute("allow", /fullscreen/);
+  await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).toBe("IFRAME");
+  const after = await player.boundingBox();
+  expect(after!.width / after!.height).toBeCloseTo(16 / 9, 1);
+  expect(requested.every((url) => url.startsWith(walk.embed))).toBeTruthy();
+});
+
+test("walkthrough chapters, fallback links, and chapter seeking are correct", async ({ page }) => {
+  await stubEmbed(page);
+  await page.goto(path);
+  const walkthrough = page.getByRole("main").getByRole("region", { name: "Technical walkthrough" });
+  const chapters = walkthrough.getByRole("list", { name: "Technical walkthrough chapters" }).getByRole("link");
+  await expect(chapters).toHaveCount(11);
+  for (const [index, [time, name, seconds]] of chapterList.entries()) {
+    const link = chapters.nth(index);
+    await expect(link).toHaveText(`${time} ${name}`);
+    await expect(link).toHaveAttribute("href", seconds === 0 ? walk.watch : `${walk.watch}&t=${seconds}s`);
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  const fallback = walkthrough.getByRole("link", { name: "Watch on YouTube" });
+  await expect(fallback).toHaveAttribute("href", walk.watch);
+  await expect(fallback).toHaveAttribute("target", "_blank");
+  await expect(fallback).toHaveAttribute("rel", "noopener noreferrer");
+  await chapters.nth(8).click();
+  const src = (await walkthrough.locator("iframe").getAttribute("src"))!;
+  expect(src.startsWith(walk.embed)).toBeTruthy();
+  expect(new URL(src).searchParams.get("start")).toBe("199");
+  await expect(walkthrough.locator("iframe")).toHaveCount(1);
+});
+
+test("without JavaScript the walkthrough falls back to a YouTube link", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  const requested: string[] = [];
+  page.on("request", (request) => { if (youtubeHost.test(new URL(request.url()).hostname)) requested.push(request.url()); });
+  await page.goto(path);
+  const walkthrough = page.getByRole("main").getByRole("region", { name: "Technical walkthrough" });
+  await expect(walkthrough.getByRole("button")).toBeHidden();
+  const links = walkthrough.getByRole("link", { name: /Watch on YouTube/ });
+  await expect(links.first()).toHaveAttribute("href", walk.watch);
+  await expect(links.first()).toBeVisible();
+  await expect(walkthrough.locator("iframe")).toHaveCount(0);
+  expect(requested).toEqual([]);
+  await context.close();
+});
+
+test("the walkthrough stays inside the viewport in both themes", async ({ page }) => {
+  await page.goto(path);
+  const walkthrough = page.getByRole("main").getByRole("region", { name: "Technical walkthrough" });
+  await expect(walkthrough).toBeVisible();
+  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  expect(await fits()).toBeTruthy();
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(walkthrough.getByRole("button", { name: /Play video/ })).toBeVisible();
+  expect(await fits()).toBeTruthy();
+  const box = await walkthrough.boundingBox();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+});
+
+test("unrelated portfolio routes still render", async ({ page }) => {
+  for (const route of ["/", "/work/", "/work/autonomo-mini/", "/research/traffic-sign-detection/", "/about/"]) {
+    const response = await page.goto(route);
+    expect(response?.ok(), route).toBeTruthy();
+    await expect(page.getByRole("main").getByRole("heading", { level: 1 }).first()).toBeVisible();
+  }
 });
