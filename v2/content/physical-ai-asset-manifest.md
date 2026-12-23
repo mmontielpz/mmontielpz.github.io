@@ -17,6 +17,14 @@ The derivatives live in `public/projects/physical-ai/`. Each listed file has a m
 | `published-dart-detection.webp` | Team’s published demonstration, `dart-detection.png`, 00:20 | Computer vision gallery, scene captioned as object detection on DART |
 | `published-edge-compute.webp` | Team’s published demonstration, `edge-compute.png`, 01:15 | Hardware gallery, slow-motion release |
 
+## Technical walkthrough poster (G07)
+
+| Asset | Source and extraction time | Placement |
+| --- | --- | --- |
+| `walkthrough-poster.webp` and `walkthrough-poster-compact.webp` | Owner-approved thumbnail `01-primary.jpg`, extracted from the canonical 5:10 technical walkthrough at 4:28.0 (YouTube video `hZYzWbYBkwM`, Public); WebP derivatives at 1280×720 and 768×432 | Click-to-load poster of the Technical walkthrough section. The video itself loads from youtube-nocookie.com only after the visitor presses play. The source MP4 is not in the repository. |
+
+The walkthrough is audiovisual evidence from the team's own recording, not an independently reproduced benchmark.
+
 The earlier poster frame at 01:05 was superseded by the official video-only iframe in PHYSICAL-AI-007. It falls outside this approval set. The LinkedIn embed and permanent post link remain the public video references. The publication was retrieved by its permanent URL during PHYSICAL-AI-007, and the owner subsequently completed manual preview validation. [Team’s LinkedIn publication](https://www.linkedin.com/feed/update/urn:li:ugcPost:7536676745790394368/)
 
 ## Technology card artwork

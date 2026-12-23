@@ -7,6 +7,40 @@ export const physicalAiDemo = {
   credits: ["Oliver Atondo", "Miguel López", "Ricardo Santiago"],
 } as const;
 
+export const physicalAiWalkthrough = {
+  videoId: "hZYzWbYBkwM",
+  watchUrl: "https://www.youtube.com/watch?v=hZYzWbYBkwM",
+  embedUrl: "https://www.youtube-nocookie.com/embed/hZYzWbYBkwM",
+  title: "Physical AI: Vision-Guided Pick and Place | Edge AI, Computer Vision & Robotics",
+  duration: "5:10",
+  poster: {
+    src: "/projects/physical-ai/walkthrough-poster.webp",
+    compactSrc: "/projects/physical-ai/walkthrough-poster-compact.webp",
+    width: 1280,
+    height: 720,
+  },
+  description: "An ITJ Labs R&D prototype integrating camera-based object detection, embedded computing, robotic simulation and servo control. The technical walkthrough presents a six-servo arm, MuJoCo simulation, a Variscite DART-MX8M-PLUS computing platform, and ESP32-based control, culminating in a recorded vision-guided pick-and-place demonstration.",
+  evidenceNote: "The technical walkthrough presents a YOLO-based object detection pipeline and a Variscite DART-MX8M-PLUS embedded computing platform. The specific detector version, NPU execution, and repeatable end-to-end performance have not been independently verified. The video is audiovisual evidence, not an independently reproduced benchmark.",
+  chapters: [
+    { time: "0:00", seconds: 0, title: "Opening demonstration" },
+    { time: "0:22", seconds: 22, title: "Team and physical AI" },
+    { time: "0:49", seconds: 49, title: "Industrial context" },
+    { time: "1:08", seconds: 68, title: "The pick-and-place challenge" },
+    { time: "1:28", seconds: 88, title: "Arm and hardware" },
+    { time: "2:15", seconds: 135, title: "Digital twin" },
+    { time: "2:31", seconds: 151, title: "Coding agents" },
+    { time: "2:47", seconds: 167, title: "Training and detection" },
+    { time: "3:19", seconds: 199, title: "On-device pipeline" },
+    { time: "3:43", seconds: 223, title: "Bench demonstration" },
+    { time: "4:52", seconds: 292, title: "Next steps" },
+  ],
+  credits: [
+    { name: "Miguel López-Montiel", role: "Project Lead" },
+    { name: "Ricardo Santiago", role: "Technical Lead" },
+    { name: "Oliver Atondo", role: "AI & Robotics" },
+  ],
+} as const;
+
 export const physicalAiContributions = [
   { title: "Arm assembly and embedded control", icon: "arm", detail: "I assembled the robotic arm and experimented with its ESP32 controller during hardware prototyping." },
   { title: "Technical coordination", icon: "coordination", detail: "I planned the project, set technical priorities, and coordinated execution and delivery planning across robotics and computer vision." },
@@ -17,7 +51,7 @@ export const physicalAiStatus = [
   { label: "Simulation and tooling", description: "The team developed robotic simulation and motion-planning capabilities in MuJoCo and developed computer vision tooling." },
   { label: "Hardware prototyping", description: "Hardware work included robotic arm assembly and experiments with ESP32-based control." },
   { label: "Demonstration", description: "The video shows the prototype reaching, placing, and releasing objects. Its captions identify object detection on DART, vision-guided manipulation, and inverse kinematics for grasping." },
-  { label: "Validation", description: "The demonstration records prototype behavior. Detector identity, NPU execution, and repeatable end-to-end performance remain independently unverified." },
+  { label: "Validation", description: "The demonstrations record prototype behavior as audiovisual evidence, not an independently reproduced benchmark. The technical walkthrough presents a YOLO-based object detection pipeline and a Variscite DART-MX8M-PLUS embedded computing platform. The specific detector version, NPU execution, and repeatable end-to-end performance have not been independently verified." },
 ] as const;
 
 export const physicalAiProject = {
@@ -50,7 +84,7 @@ export const physicalAiProject = {
 export const physicalAiTechnologies = [
   { name: "MuJoCo", status: "Simulation", detail: "Physics simulation for exercising robotic motion plans.", icon: "simulation", resource: "https://mujoco.readthedocs.io/en/stable/overview.html" },
   { name: "Logitech C920", status: "Image capture", detail: "Webcam documented for capturing the pick-and-place workspace.", icon: "camera", resource: "https://support.logi.com/hc/en-150/articles/360023307294-C920-Technical-Specifications" },
-  { name: "Computer vision", status: "Demonstration", detail: "The video identifies edge object detection. The recorded detector model remains unverified.", icon: "vision" },
+  { name: "Computer vision", status: "Demonstration", detail: "The technical walkthrough presents a YOLO-based detection pipeline. The specific detector version remains unverified.", icon: "vision" },
   { name: "Motion planning", status: "Simulation", detail: "Planning movements for reaching, picking, and placing in a controlled workspace.", icon: "motion" },
   { name: "ESP32", status: "Hardware exploration", detail: "Microcontroller used in experiments with embedded arm control.", icon: "controller", resource: "https://www.espressif.com/en/products/socs/esp32" },
   { name: "Robotic manipulation", status: "Hardware exploration", detail: "Physical arm assembly and gripper integration scope.", icon: "arm" },

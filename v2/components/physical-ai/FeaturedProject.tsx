@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { physicalAiProject } from "../../content/physical-ai";
+import { physicalAiProject, physicalAiWalkthrough } from "../../content/physical-ai";
 import { ProjectCover } from "./ProjectMedia";
 import styles from "./PhysicalAi.module.css";
 
@@ -21,6 +21,7 @@ export default function FeaturedProject({ placement }: { placement: "home" | "wo
           <Link className="button button-secondary" href={path}>
             {placement === "home" ? "Read case study" : "Full Case Study"} <ArrowRight size={16} aria-hidden="true" />
           </Link>
+          {placement === "home" && <Link href={`${path}#walkthrough`}>Watch walkthrough · {physicalAiWalkthrough.duration}</Link>}
           {placement === "work" && <Link href={`${path}#demonstration`}>Project demonstration</Link>}
         </div>
       </div>

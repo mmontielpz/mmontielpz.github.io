@@ -179,3 +179,85 @@
   .feature { grid-template-columns: minmax(0, 1fr); }
   .engineeringCards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Technical walkthrough: click-to-load YouTube facade */
+.walkthrough {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: clamp(1.1rem, 4vw, 2.25rem);
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  scroll-margin-top: 1.25rem;
+}
+.walkIntro { max-width: 62ch; }
+.walkIntro h2 { font-size: clamp(1.35rem, 2.3vw, 1.75rem); margin: 0; text-wrap: balance; }
+.walkIntro p { margin: .5rem 0 0; color: var(--muted); }
+.walkIntro .walkEyebrow { margin: 0 0 .35rem; color: var(--foreground); font-size: .8rem; font-weight: 600; letter-spacing: .02em; }
+.walkIntro .walkCredits { font-size: .875rem; }
+.walkPlayer {
+  position: relative;
+  width: min(100%, 59rem);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--background);
+}
+.walkPlayer iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: inherit; }
+.walkPlay {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: inherit;
+  background: var(--background);
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+}
+.walkPlay img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.walkPlayIcon {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgb(8 8 8 / .82);
+  border: 2px solid #fff;
+  transition: transform .15s ease;
+}
+.walkPlayIcon svg { margin-left: .2rem; }
+.walkPlay:hover .walkPlayIcon { transform: translate(-50%, -50%) scale(1.07); }
+.walkPlayLabel {
+  position: absolute;
+  inset: auto .75rem .75rem auto;
+  padding: .25rem .6rem;
+  border-radius: 6px;
+  background: rgb(8 8 8 / .85);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.walkPlay:focus-visible { outline: 3px solid var(--foreground); outline-offset: 3px; }
+.walkNote { margin: 0; font-size: .875rem; color: var(--muted); }
+.walkNote a { display: inline-flex; align-items: center; gap: .3rem; }
+.chapters summary { cursor: pointer; font-weight: 600; font-size: .9rem; }
+.chapters ol {
+  columns: 2 18rem;
+  column-gap: 2rem;
+  margin: .6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+}
+.chapters li { break-inside: avoid; padding-block: .12rem; }
+.chapters a { display: inline-block; padding-block: .1rem; color: var(--foreground); }
+.chapters time { display: inline-block; min-width: 2.6rem; color: var(--muted); font-variant-numeric: tabular-nums; }
