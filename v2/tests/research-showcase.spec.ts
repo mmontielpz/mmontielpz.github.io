@@ -31,7 +31,7 @@ test("Work, Research, About and Experience link to the autoNOMO case study", asy
   expect(sitemap).toContain(`<loc>${origin}${doctoral.path}</loc>`);
 });
 
-test("autoNOMO has metadata, working anchors, images and no overflow in both themes", async ({ page }) => {
+test("autoNOMO has metadata, working anchors, images and no overflow", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
@@ -40,6 +40,13 @@ test("autoNOMO has metadata, working anchors, images and no overflow in both the
   await expect(main.getByRole("heading", { level: 1 })).toHaveText(autonomo.name);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${origin}${autonomo.path}`);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /\S{3,}/);
+  const hero = main.getByRole("img", { name: /The autoNOMO Mini, a 1:10-scale car/ });
+  await expect.poll(() => hero.evaluate(async (image: HTMLImageElement) => {
+    await image.decode();
+    return new URL(image.currentSrc).pathname;
+  })).toBe((page.viewportSize()?.width ?? 0) <= 650
+    ? "/projects/autonomo-mini/vehicle-hero.avif"
+    : "/projects/autonomo-mini/vehicle.webp");
 
   for (const summary of await main.locator("summary").all()) await summary.click();
   for (const anchor of await main.locator('a[href^="#"]').all()) {
@@ -54,9 +61,6 @@ test("autoNOMO has metadata, working anchors, images and no overflow in both the
     await expect(diagram).toHaveAccessibleName(/\S/);
     await expect(diagram).toHaveAccessibleDescription(/\S/);
   }
-  expect(await fits(page)).toBeTruthy();
-  await page.getByRole("button", { name: "Switch to light theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   expect(await fits(page)).toBeTruthy();
   await page.setViewportSize({ width: 320, height: 700 });
   expect(await fits(page)).toBeTruthy();

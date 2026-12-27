@@ -5,45 +5,53 @@ import { services } from "../../content/services";
 export const metadata = pageMetadata({
   title: "Expertise & Collaboration",
   description:
-    "Scoped areas of machine learning engineering, computer vision, agentic workflows, research advisory, and technical workshops.",
+    "Independent AI research and engineering services in applied AI, computer vision, efficient ML, Edge AI, and research prototyping.",
   path: "/services/",
 });
 
 export default function ServicesPage() {
   return (
     <>
-      <p className="hero-eyebrow">Collaboration &amp; Technical Advisory Scope</p>
+      <p className="hero-eyebrow">Independent AI research and engineering</p>
       <h1>Expertise &amp; Collaboration</h1>
       <p className="page-intro">
-        Scoped areas where my background in machine learning engineering, embedded computer vision, agentic workflows,
-        and scientific research can support engineering teams and research collaborations.
+        I help engineering and research teams investigate technical questions, assess feasibility, and build AI systems.
+        My focus is applied AI, Computer Vision, Efficient ML, Edge AI, and research prototyping.
       </p>
 
       <div className="notice-box">
-        <strong>Collaboration boundary:</strong> This page outlines potential technical collaboration areas and
-        typical deliverables grounded in public open-source work. It does not advertise fixed commercial availability,
-        pricing, client endorsements, or guaranteed outcomes, and any engagement is subject to employer and
-        conflict-of-interest boundaries.
+        <strong>Engagement boundaries.</strong> Independent engagements are subject to employer obligations and
+        conflict-of-interest review. The linked evidence comes from public research and open-source work, with
+        project roles, credits, and limitations documented in the case studies.
       </div>
 
       <div className="card-grid">
         {services.map((service) => (
           <article key={service.title} className="card">
             <h2>{service.title}</h2>
-            <p>{service.problems}</p>
+            <p>{service.problem}</p>
             <ul style={{ margin: ".35rem 0 0", paddingLeft: "1.15rem", color: "var(--muted)", fontSize: ".9rem" }}>
-              {service.deliverables.map((d) => (
-                <li key={d}>{d}</li>
+              {service.deliverables.map((deliverable) => (
+                <li key={deliverable}>{deliverable}</li>
               ))}
             </ul>
             <div className="card-links">
-              {service.supportingProjects.map((sp) => (
-                <Link key={sp.href} href={sp.href}>{sp.label} →</Link>
+              {service.supportingProjects.map(({ href, label }) => (
+                <Link key={href} href={href}>{label} <span aria-hidden="true">→</span></Link>
               ))}
             </div>
           </article>
         ))}
       </div>
+
+      <section className="section-block prose" aria-labelledby="engagement-heading">
+        <h2 id="engagement-heading">How engagements work</h2>
+        <p>
+          We agree on the objective, deliverables, and acceptance criteria before work starts. At each milestone,
+          we review the evidence and decide whether to continue, adjust scope, or close the engagement.
+        </p>
+        <a className="button button-primary" href="/contact/#project-inquiry">Discuss a project</a>
+      </section>
     </>
   );
 }

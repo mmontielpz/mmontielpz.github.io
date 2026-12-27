@@ -25,7 +25,6 @@ export interface ProjectEntry {
   paperUrl?: string;
   caseStudyHref?: string;
   iconSrc?: string;
-  lightIconSrc?: string;
   iconPixelated?: boolean;
   industry?: {
     organization: string;
@@ -71,7 +70,6 @@ export const projects: readonly ProjectEntry[] = [
     repoUrl: "https://github.com/mmontielpz/kuwaken",
     websiteUrl: "https://miguelmontiel.com/kuwaken/",
     iconSrc: "/projects/kuwaken-dark.svg",
-    lightIconSrc: "/projects/kuwaken-light.svg",
     problem:
       "AI coding agents frequently drift from scope, skip verification, and leave unreviewed changes without clear governance or reproducible audit trails.",
     motivation:

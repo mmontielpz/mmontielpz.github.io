@@ -36,6 +36,10 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm run acceptance
+      - name: Install release smoke browsers
+        run: npx --no-install playwright install --with-deps chromium firefox
+      - name: Run release smoke tests on the Pages export
+        run: npx --no-install playwright test --config playwright.release.config.ts
       # Compare with the live site before it is replaced. Never blocks the deployment.
       - name: List changed URLs for IndexNow
         continue-on-error: true

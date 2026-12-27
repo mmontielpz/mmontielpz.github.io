@@ -15,6 +15,11 @@ export function Section({ id, title, children }: { id: string; title: string; ch
 }
 
 export function MediaFigure({ media, eager }: { media: ResearchMedia; eager?: boolean }) {
+  const mobileHero = media.kind === "image" && eager ? media.mobileAvifSrc : undefined;
+  const image = media.kind === "image" ? (
+    // eslint-disable-next-line @next/next/no-img-element -- static export of pre-sized derivatives
+    <img className={styles.image} src={media.src} width={media.width} height={media.height} alt={media.alt} loading={eager ? "eager" : "lazy"} fetchPriority={mobileHero ? "high" : undefined} />
+  ) : null;
   return (
     <figure className={base.photo}>
       {media.kind === "video" ? (
@@ -22,10 +27,12 @@ export function MediaFigure({ media, eager }: { media: ResearchMedia; eager?: bo
           <source src={media.src} type="video/mp4" />
           <a href={media.src}>Download the video</a>
         </video>
-      ) : (
-        // eslint-disable-next-line @next/next/no-img-element -- static export of pre-sized derivatives
-        <img className={styles.image} src={media.src} width={media.width} height={media.height} alt={media.alt} loading={eager ? "eager" : "lazy"} />
-      )}
+      ) : mobileHero ? (
+        <picture>
+          <source media="(max-width: 650px)" type="image/avif" srcSet={mobileHero} />
+          {image}
+        </picture>
+      ) : image}
       <figcaption>
         {media.caption}
         {media.kind === "image" && media.fullSize && <> <a href={media.src}>Open full size<span className={styles.srOnly}>: {media.alt}</span></a></>}

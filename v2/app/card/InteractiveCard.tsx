@@ -25,13 +25,12 @@ import {
 import styles from "./card.module.css";
 
 const CARD_URL = "https://miguelmontiel.com/card/";
-const PROFESSIONAL_EMAIL = "mmontielpz@gmail.com";
 const FACE_EVENT = "card-face-change";
 
 type Face = "info" | "qr";
 
 const channels = [
-  { label: "Website", href: "https://miguelmontiel.com/", icon: Globe, external: false, brandColor: undefined },
+  { label: "Website", href: "/", icon: Globe, external: false, brandColor: undefined },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/miguel-angel-lopez-montiel/",
@@ -62,7 +61,7 @@ const channels = [
   },
   {
     label: "Email",
-    href: `mailto:${PROFESSIONAL_EMAIL}`,
+    href: `mailto:${site.contactEmail}`,
     icon: GmailIcon,
     external: false,
     brandColor: "#EA4335",

@@ -1,87 +1,57 @@
-export interface ServiceEntry {
+interface ServiceEntry {
   title: string;
-  problems: string;
+  problem: string;
   deliverables: string[];
   supportingProjects: { label: string; href: string }[];
 }
 
 export const services: readonly ServiceEntry[] = [
   {
-    title: "Applied AI Engineering",
-    problems:
-      "Moving machine learning models from notebooks into reliable, evaluable, and maintainable systems under real operational constraints.",
+    title: "Research / R&D",
+    problem: "Your team has a research question or model idea and needs experiments to determine whether it merits further investment.",
     deliverables: [
-      "Problem framing, baseline design, and failure-mode evaluation suites",
-      "End-to-end training, evaluation, and inference pipelines",
+      "Research brief with prior work, hypotheses, and baseline comparisons",
+      "Research prototype, reproducible experiment scripts, and a report on findings and limitations",
     ],
     supportingProjects: [
-      { label: "MLE Fundamentals Lab", href: "/work/mle-fundamentals-lab/" },
-      { label: "JACK", href: "/work/jack/" },
+      { label: "EGENet (peer-reviewed research)", href: "/research/egenet/" },
+      { label: "TAKO (experimental research tooling)", href: "/work/tako/" },
     ],
   },
   {
-    title: "AI Architecture & Technical Advisory",
-    problems:
-      "Evaluating model vs. system trade-offs, latency/cost budgets, and governance boundaries before committing engineering resources.",
+    title: "Advise / Audit",
+    problem: "Your team needs to choose an architecture or understand where an existing AI system is hard to evaluate or maintain.",
     deliverables: [
-      "Architecture Decision Records (ADRs) and threat/risk boundary reviews",
-      "Pragmatic build-vs-buy and evaluation strategy recommendations",
+      "Architecture and evaluation review with prioritized findings",
+      "Decision record with build-versus-buy trade-offs and recommended next steps",
     ],
     supportingProjects: [
-      { label: "KUWAKEN", href: "/work/kuwaken/" },
-      { label: "JACK", href: "/work/jack/" },
+      { label: "KUWAKEN (experimental workflow checks)", href: "/work/kuwaken/" },
+      { label: "Coding-agent evaluation workshop", href: "/writing/ai-coding-agents-token-optimization/" },
     ],
   },
   {
-    title: "Efficient Machine Learning & Computer Vision",
-    problems:
-      "Deploying real-time detection, classification, or segmentation models onto memory- and power-constrained edge GPUs.",
+    title: "Validate / De-Risk",
+    problem: "Your team needs to know whether a model meets quality, latency, or memory targets on specific Edge AI hardware before committing to a build.",
     deliverables: [
-      "Compact model architecture design and hardware-grounded benchmarking",
-      "Reproducible PyTorch/embedded inference evaluation protocols",
+      "Benchmark protocol, acceptance thresholds, and repeatable evaluation scripts",
+      "Results on agreed hardware, failure cases, and a recommendation on whether to proceed",
     ],
     supportingProjects: [
-      { label: "EGENet", href: "/research/egenet/" },
-      { label: "JetSeg", href: "/research/jetseg/" },
+      { label: "EGENet (paper-reported embedded benchmarks)", href: "/research/egenet/" },
+      { label: "JetSeg (embedded segmentation preprint)", href: "/research/jetseg/" },
     ],
   },
   {
-    title: "Agentic Engineering",
-    problems:
-      "Controlling scope drift, token cost, and verification quality when adopting AI coding agents in real software repositories.",
+    title: "Build / Engineer",
+    problem: "Your team has a defined use case or promising baseline and needs a working implementation it can test and maintain.",
     deliverables: [
-      "Two-gate governance workflows, repository contracts, and deterministic checks",
-      "Measured A/B agent evaluation harnesses and context-budget guidelines",
+      "Scoped implementation covering agreed training, evaluation, or inference stages",
+      "Verification tests, run instructions, and a documented handoff",
     ],
     supportingProjects: [
-      { label: "KUWAKEN", href: "/work/kuwaken/" },
-      { label: "AICA005 Workshop", href: "/writing/ai-coding-agents-token-optimization/" },
-    ],
-  },
-  {
-    title: "Research Prototyping",
-    problems:
-      "Turning emerging scientific ideas into reproducible, evidence-grounded prototypes without overclaiming maturity.",
-    deliverables: [
-      "Reproducible experimental repositories and bibliographic/evidence tooling",
-      "Clear separation of demonstrated results, fixtures, and limitations",
-    ],
-    supportingProjects: [
-      { label: "TAKO", href: "/work/tako/" },
-      { label: "Research Publications", href: "/research/" },
-    ],
-  },
-  {
-    title: "Technical Workshops & Mentoring",
-    problems:
-      "Upskilling engineering teams on ML fundamentals, evaluation rigor, and resource-aware AI coding agent workflows.",
-    deliverables: [
-      "Hands-on repository labs with reproducible baselines and tests",
-      "Structured mentoring for ML engineers and graduate researchers",
-    ],
-    supportingProjects: [
-      { label: "Learn Hub", href: "/learn/" },
-      { label: "AICA005 workshop", href: "/writing/ai-coding-agents-token-optimization/" },
+      { label: "MLE Fundamentals Lab (reproducible ML workflows)", href: "/work/mle-fundamentals-lab/" },
+      { label: "KUWAKEN (open-source Python CLI alpha)", href: "/work/kuwaken/" },
     ],
   },
 ];

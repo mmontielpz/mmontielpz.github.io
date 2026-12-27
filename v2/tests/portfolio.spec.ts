@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { site } from "../content/site";
 
 const origin = "https://miguelmontiel.com";
 const preview = `${origin}/og-image.png`;
@@ -27,21 +28,8 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   await expect(work.getByRole("link", { name: "Case study for JetSeg" })).toHaveAttribute("href", "/research/jetseg/");
   await expect(work.getByRole("link", { name: "Case study for EGENet" })).toHaveAttribute("href", "/research/egenet/");
   const darkMark = work.locator('img[src="/projects/kuwaken-dark.svg"]');
-  const lightMark = work.locator('img[src="/projects/kuwaken-light.svg"]');
   await expect(darkMark).toBeVisible();
-  await expect(lightMark).toBeHidden();
-
-  const theme = page.getByRole("button", { name: "Switch to light theme" });
-  await theme.click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(darkMark).toBeHidden();
-  await expect(lightMark).toBeVisible();
-  await expect.poll(() => lightMark.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.getByRole("button", { name: "Switch to dark theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect.poll(() => darkMark.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   const collaboration = main.getByRole("region", { name: "Expertise & collaboration" });
   await expect(collaboration.getByRole("link", { name: "Digital business card" })).toHaveAttribute("href", "/card/");
@@ -67,15 +55,13 @@ test("homepage gives readers a keyboard-accessible path from expertise to work a
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
 
-test("dark panels keep light text in the light theme and the journey reads newest first", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("ml-theme", "light"));
+test("dark panels keep light text and the journey reads newest first", async ({ page }) => {
   for (const [path, selector] of [
     ["/research/egenet/", "main [class*='_results'] dd"],
     ["/research/jetseg/", "main [class*='_results'] dd"],
     ["/writing/ai-coding-agents-token-optimization/", "main figcaption"],
   ]) {
     await page.goto(path);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(page.locator(selector).first()).toHaveCSS("color", "rgb(245, 245, 245)");
   }
   await page.goto("/experience/");
@@ -199,7 +185,7 @@ test("unsupported supervision and committee claims are not published", async ({ 
   await expect(page.getByRole("main")).not.toContainText("observability pipelines");
   await expect(page.getByRole("main").locator('a[href="/work/karasu/"]')).toHaveCount(0);
   await page.goto("/contact/");
-  await expect(page.getByRole("main").locator('a[href="mailto:mmontielpz@gmail.com"]')).toBeVisible();
+  await expect(page.getByRole("main").locator(`a[href="mailto:${site.contactEmail}"]`)).toBeVisible();
   await expect(page.getByRole("main").locator('a[href="/card/"]').first()).toBeVisible();
   await expect(page.getByRole("main").locator('a[href="/card/?view=qr"]')).toBeVisible();
   await page.goto("/work/");
@@ -255,13 +241,15 @@ test("design: featured work follows the hero and secondary pages stay reachable"
   const heading = page.getByRole("heading", { level: 2, name: "Selected work" });
   if (page.viewportSize()!.width >= 1280) expect((await heading.boundingBox())!.y).toBeLessThan(page.viewportSize()!.height);
   const mainNav = page.getByRole("navigation", { name: "Main navigation" });
-  await expect(mainNav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  const home = page.locator(".site-header").getByRole("link", { name: /— Home$/ });
+  await expect(home).toHaveAttribute("aria-current", "page");
   await expect(page.locator(".site-footer")).toContainText("Build. Learn. Share.");
   const secondary = page.getByRole("navigation", { name: "Secondary navigation" });
   await expect(secondary.getByRole("link")).toHaveText(["Learn", "Expertise & Collaboration", "Contact & profiles", "Digital Card"]);
   await page.goto("/research/egenet/");
-  await expect(mainNav.getByRole("link", { name: "Research" })).toHaveAttribute("aria-current", "page");
-  await expect(mainNav.getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current", "page");
+  await mainNav.locator("summary").click();
+  await expect(mainNav.getByRole("link", { name: "Research" })).toHaveAttribute("aria-current", "location");
+  await expect(home).not.toHaveAttribute("aria-current", /.+/);
 });
 
 test("design: no page scrolls sideways at any target width", async ({ page }, info) => {

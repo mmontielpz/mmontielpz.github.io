@@ -4,11 +4,20 @@ import { Mail, QrCode } from "lucide-react";
 import ProfileLink from "../../components/ProfileLink";
 import { site } from "../../content/site";
 
-const PUBLIC_EMAIL = "mmontielpz@gmail.com";
+const INQUIRY_FIELDS = [
+  "Organization or team",
+  "Technical problem",
+  "Desired outcome",
+  "Expected timeline",
+  "Constraints",
+];
+const inquirySubject = encodeURIComponent("Independent AI project inquiry");
+const inquiryBody = encodeURIComponent(INQUIRY_FIELDS.map((field) => `${field}: `).join("\r\n"));
+const inquiryEmail = `mailto:${site.contactEmail}?subject=${inquirySubject}&body=${inquiryBody}`;
 
 export const metadata = pageMetadata({
   title: "Contact & Profiles",
-  description: "Verified public contact email, interactive digital business card, and professional profiles for Miguel López-Montiel, Ph.D.",
+  description: "Discuss an independent AI research or engineering project with Miguel López-Montiel, Ph.D. Find his public email, digital business card, and professional profiles.",
   path: "/contact/",
 });
 
@@ -21,11 +30,20 @@ export default function ContactPage() {
         For applied AI or machine learning engineering roles, research inquiries, and open-source collaboration, reach out directly by email, via the digital business card, or through the verified profiles below.
       </p>
 
+      <section aria-labelledby="project-inquiry">
+        <h2 id="project-inquiry" tabIndex={-1} style={{ scrollMarginTop: "1rem" }}>Project inquiries</h2>
+        <p>For independent AI research or engineering, email a brief, non-confidential summary covering the following.</p>
+        <ul>
+          {INQUIRY_FIELDS.map((field) => <li key={field}>{field}</li>)}
+        </ul>
+        <a className="button button-primary" href={inquiryEmail}>Email a project inquiry</a>
+      </section>
+
       <h2>Direct contact &amp; digital card</h2>
       <div className="card-grid" style={{ marginBottom: "2rem" }}>
         <article className="card">
-          <h3><a href={`mailto:${PUBLIC_EMAIL}`} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem" }}><Mail size={18} aria-hidden="true" /> Email</a></h3>
-          <p><code>{PUBLIC_EMAIL}</code></p>
+          <h3><a href={`mailto:${site.contactEmail}`} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem" }}><Mail size={18} aria-hidden="true" /> Email</a></h3>
+          <p><code>{site.contactEmail}</code></p>
         </article>
         <article className="card">
           <h3><Link href="/card/" style={{ display: "inline-flex", alignItems: "center", gap: ".45rem" }}><QrCode size={18} aria-hidden="true" /> Digital Business Card</Link></h3>
