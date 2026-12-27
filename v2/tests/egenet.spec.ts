@@ -81,9 +81,6 @@ test("EGENet uses the shared pattern with qualified metrics and usable diagrams"
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await paper.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe("0s");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link")).toHaveText([
-    "Home", "Work", "Research", "Experience", "Writing", "About",
-  ]);
   expect(errors).toEqual([]);
 });
 

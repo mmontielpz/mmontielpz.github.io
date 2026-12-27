@@ -13,26 +13,20 @@ const allCoreRoutes = [
   "/writing/mle-from-scratch-03-optimization-and-gradient-descent/",
 ];
 
-test("shared shell, navigation, and theme toggle resolve cleanly", async ({ page }) => {
+test("shared shell and navigation resolve cleanly", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
   await page.goto("/");
-  await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  const navigation = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(navigation).toBeVisible();
   await expect(page.getByRole("link", { name: "Skip to content" })).toHaveAttribute("href", "#main-content");
 
-  // Theme toggle
-  const toggle = page.getByRole("button", { name: /Switch to (light|dark) theme/i });
-  await expect(toggle).toBeVisible();
-  await toggle.click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await toggle.click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-
   for (const route of navRoutes) {
-    await page.locator(`nav a[href="${route}"]`).first().click();
+    await navigation.locator("summary").click();
+    await navigation.locator(`a[href="${route}"]`).click();
     await expect.poll(() => new URL(page.url()).pathname).toBe(route);
     await expect(page.locator("h1")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();

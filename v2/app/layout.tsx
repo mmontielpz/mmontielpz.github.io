@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import JsonLd from "../components/JsonLd";
-import NavLinks from "../components/NavLinks";
-import { ThemeToggle } from "../components/ThemeToggle";
+import SiteHeader from "../components/SiteHeader";
 import { homeDescription, person } from "../content/structured-data";
 import { site } from "../content/site";
 import { pageMetadata } from "./metadata";
 import { mono, sans } from "./fonts";
 import "./globals.css";
+
+export const viewport: Viewport = { colorScheme: "dark" };
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: site.specialization, description: homeDescription, path: "/" }),
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <head>
         <JsonLd data={person} />
       </head>
@@ -28,17 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <header className="site-header">
-          <Link className="site-name" href="/">
-            {site.name}
-          </Link>
-          <div className="header-right">
-            <nav aria-label="Main navigation">
-              <NavLinks items={site.navigation} />
-            </nav>
-            <ThemeToggle />
-          </div>
-        </header>
+        <SiteHeader />
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>

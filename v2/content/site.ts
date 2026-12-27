@@ -25,9 +25,13 @@ export const site = {
     { label: "Home", href: "/" },
     { label: "Work", href: "/work/" },
     { label: "Research", href: "/research/" },
+    { label: "Services", href: "/services/" },
+    { label: "Contact", href: "/contact/" },
     { label: "Experience", href: "/experience/" },
     { label: "Writing", href: "/writing/" },
     { label: "About", href: "/about/" },
+    { label: "Learn", href: "/learn/" },
+    { label: "Digital Card", href: "/card/" },
   ],
   secondaryNavigation: [
     { label: "Learn", href: "/learn/" },

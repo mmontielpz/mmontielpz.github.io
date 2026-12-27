@@ -31,7 +31,7 @@ test("Work, Research, About and Experience link to the autoNOMO case study", asy
   expect(sitemap).toContain(`<loc>${origin}${doctoral.path}</loc>`);
 });
 
-test("autoNOMO has metadata, working anchors, images and no overflow in both themes", async ({ page }) => {
+test("autoNOMO has metadata, working anchors, images and no overflow", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
@@ -54,9 +54,6 @@ test("autoNOMO has metadata, working anchors, images and no overflow in both the
     await expect(diagram).toHaveAccessibleName(/\S/);
     await expect(diagram).toHaveAccessibleDescription(/\S/);
   }
-  expect(await fits(page)).toBeTruthy();
-  await page.getByRole("button", { name: "Switch to light theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   expect(await fits(page)).toBeTruthy();
   await page.setViewportSize({ width: 320, height: 700 });
   expect(await fits(page)).toBeTruthy();

@@ -78,16 +78,11 @@ test("existing routes and discovery work without JavaScript", async ({ browser, 
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: info.project.use.viewport });
   const page = await context.newPage();
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
-  const destinations = ["work", "research", "experience", "writing", "about"];
-  const navPaths = ["/", ...destinations.map((destination) => `/${destination}/`)];
-  for (const path of [...navPaths, "/learn/", "/services/", "/contact/"]) {
+  for (const path of ["/", "/work/", "/research/", "/experience/", "/writing/", "/about/", "/learn/", "/services/", "/contact/", "/card/"]) {
     expect((await page.goto(baseURL + path))?.status()).toBe(200);
-    const links = navigation.getByRole("link");
-    await expect(links).toHaveCount(navPaths.length);
-    for (const [index, href] of navPaths.entries()) {
-      await expect(links.nth(index)).toHaveAttribute("href", href);
-    }
   }
+  await page.goto("/");
+  await navigation.locator("summary").click();
   await navigation.getByRole("link", { name: "Research", exact: true }).click();
   const caseStudies = page.getByRole("region", { name: "Interactive Research Case Studies" });
   await caseStudies.getByRole("link", { name: /JetSeg/ }).click();

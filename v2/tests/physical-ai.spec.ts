@@ -85,10 +85,6 @@ test("the case study reserves an accessible LinkedIn player and keeps its fallba
     expect(layout).toBe((page.viewportSize()?.width ?? 0) <= 650);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-  await page.getByRole("button", { name: "Switch to light theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(main.getByRole("img", { name: "Prototype system architecture" })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
 });
 
 test("visual evidence and technology cards preserve project scope", async ({ page }) => {
@@ -254,16 +250,12 @@ test("without JavaScript the walkthrough falls back to a YouTube link", async ({
   await context.close();
 });
 
-test("the walkthrough stays inside the viewport in both themes", async ({ page }) => {
+test("the walkthrough stays inside the viewport", async ({ page }) => {
   await page.goto(path);
   const walkthrough = page.getByRole("main").getByRole("region", { name: "Technical walkthrough" });
   await expect(walkthrough).toBeVisible();
-  const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-  expect(await fits()).toBeTruthy();
-  await page.getByRole("button", { name: "Switch to light theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(walkthrough.getByRole("button", { name: /Play video/ })).toBeVisible();
-  expect(await fits()).toBeTruthy();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   const box = await walkthrough.boundingBox();
   expect(box!.x).toBeGreaterThanOrEqual(0);
   expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);

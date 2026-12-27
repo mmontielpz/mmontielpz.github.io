@@ -210,7 +210,7 @@ export default function HomePage() {
           ))}
         </div>
         <div className={styles.contactRow}>
-          <p>Get in touch about applied AI engineering, research, or open-source collaboration.</p>
+          <p>Explore my <Link href="/services/">independent AI research and engineering services</Link> for applied AI and computer vision projects.</p>
           <div className={styles.actions}>
             <Link className="button button-primary" href="/contact/">Contact &amp; profiles <span aria-hidden="true">→</span></Link>
             <Link className="button button-secondary" href="/card/">Digital business card</Link>

@@ -5,7 +5,6 @@ import styles from "./TechnologyCard.module.css";
 
 type BrandMark = {
   src: `/brands/${string}.svg`;
-  darkSrc?: BrandMark["src"];
   width: number;
   height: number;
 };
@@ -25,10 +24,7 @@ export default function TechnologyCard({ name, status, detail, icon, brand, docu
       <div className={styles.header}>
         {brand ? (
           <span className={styles.brand} aria-hidden="true">
-            <Image className={brand.darkSrc ? styles.lightMark : undefined} src={brand.src} alt="" width={brand.width} height={brand.height} unoptimized />
-            {brand.darkSrc && (
-              <Image className={styles.darkMark} src={brand.darkSrc} alt="" width={brand.width} height={brand.height} unoptimized />
-            )}
+            <Image src={brand.src} alt="" width={brand.width} height={brand.height} unoptimized />
           </span>
         ) : (
           <span className={styles.icon} aria-hidden="true">{icon}</span>
