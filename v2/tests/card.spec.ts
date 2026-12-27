@@ -40,7 +40,6 @@ test.describe("Interactive Digital Business Card (/card/)", () => {
     expect(text).not.toContain(".vcf");
 
     for (const href of [
-      "https://miguelmontiel.com/",
       "https://www.linkedin.com/in/miguel-angel-lopez-montiel/",
       "https://github.com/mmontielpz",
       "https://scholar.google.com/citations?user=ejQAKasAAAAJ",
@@ -57,6 +56,13 @@ test.describe("Interactive Digital Business Card (/card/)", () => {
     expect(vcfText).toContain("FN:Miguel López-Montiel, Ph.D.");
     expect(vcfText).toContain(`EMAIL;TYPE=INTERNET,WORK:${site.contactEmail}`);
     expect(vcfText).not.toContain("TEL:");
+
+    const homeUrl = new URL("/", page.url()).href;
+    const websiteLink = infoFace.getByRole("link", { name: "Website", exact: true });
+    await expect(websiteLink).toHaveAttribute("href", "/");
+    await websiteLink.click();
+    await expect(page).toHaveURL(homeUrl);
+    await expect(page.getByRole("heading", { name: "Machine Learning Engineer", exact: true })).toBeVisible();
   });
 
   test("/card/?view=qr opens QR face with large QR and balanced mobile/desktop scale", async ({

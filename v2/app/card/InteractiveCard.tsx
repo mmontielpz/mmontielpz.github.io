@@ -30,7 +30,7 @@ const FACE_EVENT = "card-face-change";
 type Face = "info" | "qr";
 
 const channels = [
-  { label: "Website", href: "https://miguelmontiel.com/", icon: Globe, external: false, brandColor: undefined },
+  { label: "Website", href: "/", icon: Globe, external: false, brandColor: undefined },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/miguel-angel-lopez-montiel/",

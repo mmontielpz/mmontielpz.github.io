@@ -31,7 +31,7 @@ export default function ContactPage() {
       </p>
 
       <section aria-labelledby="project-inquiry">
-        <h2 id="project-inquiry" tabIndex={-1}>Project inquiries</h2>
+        <h2 id="project-inquiry" tabIndex={-1} style={{ scrollMarginTop: "1rem" }}>Project inquiries</h2>
         <p>For independent AI research or engineering, email a brief, non-confidential summary covering the following.</p>
         <ul>
           {INQUIRY_FIELDS.map((field) => <li key={field}>{field}</li>)}
