@@ -1,5 +1,7 @@
 # Website V2 release integration handoff
 
+> Historical October 2026 handoff from before the production cutover. The branch status, launch gates, and Hugo deployment descriptions below describe that period. For current production, release checks, and rollback, see the [Website V2 operations guide](v2/README.md).
+
 ## Branch architecture
 
 - `main` remains the Hugo production source. Its existing Pages workflow is unchanged.

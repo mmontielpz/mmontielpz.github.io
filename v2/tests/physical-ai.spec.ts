@@ -182,7 +182,7 @@ test("the walkthrough facade loads nothing from YouTube until activated", async 
   await page.goto(path);
   const walkthrough = page.getByRole("main").getByRole("region", { name: "Technical walkthrough" });
   await walkthrough.scrollIntoViewIfNeeded();
-  const play = walkthrough.getByRole("button", { name: /^Play video: Physical AI: Vision-Guided Pick and Place.*5:10$/ });
+  const play = walkthrough.getByRole("button", { name: /^Play · 5:10: Physical AI: Vision-Guided Pick and Place/ });
   await expect(play).toBeVisible();
   const poster = play.locator("img");
   await expect.poll(() => poster.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBeTruthy();
@@ -254,7 +254,7 @@ test("the walkthrough stays inside the viewport", async ({ page }) => {
   await page.goto(path);
   const walkthrough = page.getByRole("main").getByRole("region", { name: "Technical walkthrough" });
   await expect(walkthrough).toBeVisible();
-  await expect(walkthrough.getByRole("button", { name: /Play video/ })).toBeVisible();
+  await expect(walkthrough.getByRole("button", { name: /^Play · 5:10/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   const box = await walkthrough.boundingBox();
   expect(box!.x).toBeGreaterThanOrEqual(0);

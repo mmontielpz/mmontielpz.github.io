@@ -20,6 +20,11 @@ Files under `public/projects/autonomo-mini/` are credited in their captions.
 They are not covered by the repository's code license. Logo sources are in
 `public/brands/SOURCES.md`.
 
+`vehicle-hero.avif` is a 700 × 369 derivative of the credited `vehicle.webp`,
+encoded at AVIF quality 85 with 4:4:4 chroma and no crop or resize. It is served
+as the mobile case-study hero where AVIF is supported. The original WebP
+remains the fallback and retains the same attribution.
+
 ## Owner authorization — 2026-12-15
 
 The portfolio owner confirmed publication and reuse authorization for the files below. They are not covered

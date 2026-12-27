@@ -31,6 +31,12 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm run acceptance
+      - name: Install release smoke browsers
+        if: github.event_name == 'pull_request'
+        run: npx --no-install playwright install --with-deps chromium firefox
+      - name: Run release smoke tests
+        if: github.event_name == 'pull_request'
+        run: npx --no-install playwright test --config playwright.release.config.ts
       - name: Verify critical static export artifacts and legacy URLs
         run: |
           for f in \

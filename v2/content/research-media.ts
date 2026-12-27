@@ -3,6 +3,7 @@ import { privateMedia } from "./private-media";
 export type ResearchImage = {
   kind: "image";
   src: string;
+  mobileAvifSrc?: string;
   width: number;
   height: number;
   alt: string;
@@ -60,7 +61,7 @@ const publishedMedia: Partial<Record<MediaSlot, readonly ResearchMedia[]>> = {
     { kind: "image", src: "/projects/autonomo-mini/sim-rviz.webp", width: 835, height: 801, fullSize: true, alt: "RViz view with red laser returns along the track and a camera image inset.", caption: "Simulated LiDAR and camera streams in RViz on a FormulaPi track world, 2017." },
   ],
   autonomoCover: [
-    { kind: "image", src: "/projects/autonomo-mini/vehicle.webp", width: 700, height: 369, fullSize: false, alt: "The autoNOMO Mini, a 1:10-scale car with a depth camera on top.", caption: "The autoNOMO Mini. From the team’s CONATIC 8.0 presentation." },
+    { kind: "image", src: "/projects/autonomo-mini/vehicle.webp", mobileAvifSrc: "/projects/autonomo-mini/vehicle-hero.avif", width: 700, height: 369, fullSize: false, alt: "The autoNOMO Mini, a 1:10-scale car with a depth camera on top.", caption: "The autoNOMO Mini. From the team’s CONATIC 8.0 presentation." },
   ],
   autonomoFeatured: [
     { kind: "video", src: "/projects/autonomo-mini/parking-lidar.mp4", poster: "/projects/autonomo-mini/parking-lidar-poster.jpg", width: 960, height: 540, label: "Scale vehicle performing a parking run between two boxes", caption: "LiDAR-based parking experiment on the physical vehicle. CITEDI-IPN team research; no sound." },

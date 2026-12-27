@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { site } from "../content/site";
 
 test.describe("Interactive Digital Business Card (/card/)", () => {
   test("/card/ opens professional identity face by default with channels primary and utility row", async ({
@@ -44,7 +45,7 @@ test.describe("Interactive Digital Business Card (/card/)", () => {
       "https://github.com/mmontielpz",
       "https://scholar.google.com/citations?user=ejQAKasAAAAJ",
       "https://orcid.org/0000-0001-5367-9801",
-      "mailto:mmontielpz@gmail.com",
+      `mailto:${site.contactEmail}`,
     ]) {
       await expect(infoFace.locator(`a[href="${href}"]`)).toBeVisible();
     }
@@ -54,7 +55,7 @@ test.describe("Interactive Digital Business Card (/card/)", () => {
     const vcfText = await vcf.text();
     expect(vcfText).toContain("BEGIN:VCARD");
     expect(vcfText).toContain("FN:Miguel López-Montiel, Ph.D.");
-    expect(vcfText).toContain("EMAIL;TYPE=INTERNET,WORK:mmontielpz@gmail.com");
+    expect(vcfText).toContain(`EMAIL;TYPE=INTERNET,WORK:${site.contactEmail}`);
     expect(vcfText).not.toContain("TEL:");
   });
 

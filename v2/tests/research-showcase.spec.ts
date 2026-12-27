@@ -40,6 +40,13 @@ test("autoNOMO has metadata, working anchors, images and no overflow", async ({ 
   await expect(main.getByRole("heading", { level: 1 })).toHaveText(autonomo.name);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${origin}${autonomo.path}`);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /\S{3,}/);
+  const hero = main.getByRole("img", { name: /The autoNOMO Mini, a 1:10-scale car/ });
+  await expect.poll(() => hero.evaluate(async (image: HTMLImageElement) => {
+    await image.decode();
+    return new URL(image.currentSrc).pathname;
+  })).toBe((page.viewportSize()?.width ?? 0) <= 650
+    ? "/projects/autonomo-mini/vehicle-hero.avif"
+    : "/projects/autonomo-mini/vehicle.webp");
 
   for (const summary of await main.locator("summary").all()) await summary.click();
   for (const anchor of await main.locator('a[href^="#"]').all()) {

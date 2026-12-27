@@ -3,6 +3,7 @@ export const site = {
   fullName: "Miguel Angel Lopez-Montiel",
   publishedName: "Miguel Lopez-Montiel",
   url: "https://miguelmontiel.com",
+  contactEmail: "mmontielpz@gmail.com",
   specialization: "Machine Learning Engineer",
   secondaryIdentity: "Computer Vision · Efficient ML · Applied AI",
   tagline: "Build. Learn. Share.",

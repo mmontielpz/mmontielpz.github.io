@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { site } from "../content/site";
 
 const origin = "https://miguelmontiel.com";
 const preview = `${origin}/og-image.png`;
@@ -184,7 +185,7 @@ test("unsupported supervision and committee claims are not published", async ({ 
   await expect(page.getByRole("main")).not.toContainText("observability pipelines");
   await expect(page.getByRole("main").locator('a[href="/work/karasu/"]')).toHaveCount(0);
   await page.goto("/contact/");
-  await expect(page.getByRole("main").locator('a[href="mailto:mmontielpz@gmail.com"]')).toBeVisible();
+  await expect(page.getByRole("main").locator(`a[href="mailto:${site.contactEmail}"]`)).toBeVisible();
   await expect(page.getByRole("main").locator('a[href="/card/"]').first()).toBeVisible();
   await expect(page.getByRole("main").locator('a[href="/card/?view=qr"]')).toBeVisible();
   await page.goto("/work/");

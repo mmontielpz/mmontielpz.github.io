@@ -4,7 +4,6 @@ import { Mail, QrCode } from "lucide-react";
 import ProfileLink from "../../components/ProfileLink";
 import { site } from "../../content/site";
 
-const PUBLIC_EMAIL = "mmontielpz@gmail.com";
 const INQUIRY_FIELDS = [
   "Organization or team",
   "Technical problem",
@@ -14,7 +13,7 @@ const INQUIRY_FIELDS = [
 ];
 const inquirySubject = encodeURIComponent("Independent AI project inquiry");
 const inquiryBody = encodeURIComponent(INQUIRY_FIELDS.map((field) => `${field}: `).join("\r\n"));
-const inquiryEmail = `mailto:${PUBLIC_EMAIL}?subject=${inquirySubject}&body=${inquiryBody}`;
+const inquiryEmail = `mailto:${site.contactEmail}?subject=${inquirySubject}&body=${inquiryBody}`;
 
 export const metadata = pageMetadata({
   title: "Contact & Profiles",
@@ -43,8 +42,8 @@ export default function ContactPage() {
       <h2>Direct contact &amp; digital card</h2>
       <div className="card-grid" style={{ marginBottom: "2rem" }}>
         <article className="card">
-          <h3><a href={`mailto:${PUBLIC_EMAIL}`} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem" }}><Mail size={18} aria-hidden="true" /> Email</a></h3>
-          <p><code>{PUBLIC_EMAIL}</code></p>
+          <h3><a href={`mailto:${site.contactEmail}`} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem" }}><Mail size={18} aria-hidden="true" /> Email</a></h3>
+          <p><code>{site.contactEmail}</code></p>
         </article>
         <article className="card">
           <h3><Link href="/card/" style={{ display: "inline-flex", alignItems: "center", gap: ".45rem" }}><QrCode size={18} aria-hidden="true" /> Digital Business Card</Link></h3>

@@ -96,7 +96,17 @@ export default function ResearchCaseStudy({ study, visuals = {} }: { study: Case
         <dl className={styles.context}>{study.context.filter((item) => item.label !== "Hardware").map((item) => <div key={item.label}><dt>{item.label === "Dataset" ? <Database size={16} aria-hidden="true" /> : item.label === "Reported input" ? <Scan size={16} aria-hidden="true" /> : item.label === "Implementation" ? <CodeXml size={16} aria-hidden="true" /> : <Cpu size={16} aria-hidden="true" />}{item.label}</dt><dd>{item.label === "Implementation" && visuals.implementation ? visuals.implementation : item.label === "Implementation" && item.value === "Python / PyTorch" ? <span className={styles.implementation}><span><TechnologyMark name="python" />Python</span><span><TechnologyMark name="pytorch" />PyTorch</span></span> : item.value}</dd></div>)}</dl>
         <ol className={styles.hardware} aria-label="Evaluation hardware progression">{study.hardware.map((device, index) => <li key={device.name}>{index === 0 ? <Monitor size={28} aria-hidden="true" /> : <CircuitBoard size={28} aria-hidden="true" />}<span>{device.context}</span><strong>{device.name}</strong>{index < study.hardware.length - 1 && <ArrowRight className={styles.progressArrow} size={18} aria-hidden="true" />}</li>)}</ol><p className={styles.note}>Hardware contexts, not a measured power or energy comparison.</p><p>{study.methodology}</p>
         <div className={styles.results}><h3>{study.resultHeading ?? "Reported in the preprint"}</h3>{study.resultContext && <p className={styles.note}>{study.resultContext}</p>}
-          <dl>{study.results.map((result) => <div key={result.label}><dt>{result.label}</dt><dd>{result.value}</dd><span className={styles.metricQualifier}>{study.resultQualifier ?? "Reported in preprint"}</span></div>)}</dl>
+          <dl>
+            {study.results.map((result) => (
+              <div key={result.label}>
+                <dt>{result.label}</dt>
+                <dd>
+                  {result.value}{" "}
+                  <span className={styles.metricQualifier}>{study.resultQualifier ?? "Reported in preprint"}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
           <a className={styles.disclosureLink} href="#result-disclosure">Read measurement limitations <ArrowDown size={14} aria-hidden="true" /></a><p id="result-disclosure" tabIndex={-1} className={styles.note}>{visuals.measurementNoteLabel && <span className={styles.measurementNoteLabel}>{visuals.measurementNoteLabel}</span>}{study.disclosure}</p>
         </div>
         {visuals.throughput}

@@ -34,7 +34,7 @@ export default function WalkthroughPlayer() {
               type="button"
               className={styles.walkPlay}
               data-js-only=""
-              aria-label={`Play video: ${walkthrough.title}, ${walkthrough.duration}`}
+              aria-label={`Play · ${walkthrough.duration}: ${walkthrough.title}`}
               onClick={() => setStart(0)}
             >
               <picture>

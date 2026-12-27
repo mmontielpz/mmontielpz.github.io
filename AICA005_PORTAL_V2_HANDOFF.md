@@ -1,5 +1,7 @@
 # AICA005 Learning Portal V2 handoff
 
+> Historical portal handoff from before the production cutover. For the current Next.js production architecture and Hugo emergency rollback, see the [Website V2 operations guide](v2/README.md).
+
 ## Purpose and value
 
 The portal prepares software engineers for a hands-on coding-agent experiment. It teaches how to manage context, tool use, and verification while working on a real issue. A visitor can understand the task, choose an instructional policy, and take a reproducible prompt into a future lab without an account or model call on this site.

@@ -24,7 +24,7 @@ test("EGENet uses the shared pattern with qualified metrics and usable diagrams"
   const evaluation = page.locator("#evaluation-heading").locator("..");
   const metrics = evaluation.locator("dl").filter({ hasText: "99.26%" });
   await expect(metrics.locator("dt").nth(0)).toHaveText("GTSRB test accuracy · all classes");
-  await expect(metrics.locator("dd")).toHaveText(["99.26%", "253 FPS", "90 FPS"]);
+  await expect(metrics.locator("dd")).toHaveText(["99.26% Paper-reported", "253 FPS Paper-reported", "90 FPS Paper-reported"]);
   await expect(metrics.locator("dt").nth(1)).toContainText("Jetson AGX Xavier");
   await expect(metrics.locator("dt").nth(2)).toContainText("Jetson Nano");
   await expect(metrics.getByText("Paper-reported", { exact: true })).toHaveCount(3);
