@@ -85,7 +85,7 @@ export const projects: readonly ProjectEntry[] = [
     ],
     resultsAndLimitations: [
       "Paired trial (three tasks, one person): rule not met, 25 prompts and commands with the tool against 3 without; no detection in real work attributable to it.",
-      "The published pre-release has known high-severity vulnerabilities; a security release awaits independent review.",
+      "2.0.0a1 has known high-severity vulnerabilities; 2.0.0a2 removes the affected operations. It had no independent security review.",
       "Experimental, Linux only, in maintenance. No productivity or production-readiness claim.",
     ],
   },
