@@ -58,11 +58,11 @@ const selectedWork = [
   },
   {
     slug: "kuwaken",
-    title: "Agentic engineering framework",
-    detail: "Open-source experimental alpha framework defining bounded workflows, human approval gates, and deterministic checks to keep AI coding agents reviewable.",
-    visualLabel: "TWO-GATE VERIFICATION",
-    visualSummary: "Gate 1 Scope → Bounded Exec → Offline Verify → Gate 2 Review",
-    visualMetric: "Experimental Alpha · Python CLI · Automated CI checks",
+    title: "Trust the evidence, not the claim",
+    detail: "Open-source CLI that shows what an AI-assisted change touched and whether your checks passed. You decide.",
+    visualLabel: "EVIDENCE BEFORE ACCEPTANCE",
+    visualSummary: "Start → Agent works → Verify → You decide → Close",
+    visualMetric: "Experimental Alpha · Python CLI · In maintenance",
   },
   {
     slug: "jetseg",
