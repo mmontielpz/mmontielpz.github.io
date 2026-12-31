@@ -62,7 +62,7 @@ export const projects: readonly ProjectEntry[] = [
   {
     slug: "kuwaken",
     name: "KUWAKEN",
-    tagline: "Evidence before acceptance. Deterministic verification for AI-assisted software engineering.",
+    tagline: "Trust the evidence, not the claim. Deterministic verification for AI-assisted software engineering.",
     domain: "Agentic Systems",
     maturity: "Experimental Alpha",
     accent: "#38bdf8",
@@ -71,23 +71,22 @@ export const projects: readonly ProjectEntry[] = [
     websiteUrl: "https://miguelmontiel.com/kuwaken/",
     iconSrc: "/projects/kuwaken-dark.svg",
     problem:
-      "A coding agent reporting that it finished is a claim. It does not show what changed or whether the agreed checks passed.",
+      "A coding agent says it is done. That does not show what changed or whether the tests passed.",
     motivation:
-      "Keep the agent's claim, the verification and the human acceptance separate, using only Git and declared checks.",
+      "Keep the claim, the evidence and the decision separate, with nothing more than Git and your own checks.",
     role: "Creator and maintainer: design, documentation and verification; built with substantial AI assistance.",
     architecture:
-      "A provider-independent Python CLI: you approve a list of paths and checks, work with your own agent, then it compares the Git changes, runs the checks and records the result with a digest. It does not orchestrate or sandbox agents.",
+      "A Python CLI in five steps: start a mission (typed YES), let your own agent work, run kw check, decide, close (typed YES). It does not orchestrate or sandbox agents.",
     technologies: ["GitHub Actions", "Python", "Git", "Astro", "Starlight", "TypeScript", "Markdown"],
     decisions: [
-      "Narrowed a broader agentic framework toward verification after two security advisories and a measured trial: the security release removes the affected operations, and a smaller core stays frozen and unpublished.",
-      "Fixed the decision rule before the paired trial and published that it was not met.",
-      "Removed a result-verification command from an unpublished candidate because it could report an outdated result as current.",
+      "Narrowed a broad agentic framework toward verification after two security advisories and a measured trial.",
+      "Fixed the decision rule before the paired trial, and published that it was not met.",
+      "Removed a command from an unpublished candidate because it could report an outdated result as current.",
     ],
     resultsAndLimitations: [
-      "In a paired trial (three tasks, one person) the rule was not met: 25 prompts and commands with the tool against 3 without.",
+      "Paired trial (three tasks, one person): rule not met, 25 prompts and commands with the tool against 3 without; no detection in real work attributable to it.",
       "The published pre-release has known high-severity vulnerabilities; a security release awaits independent review.",
-      "No detection in real work was attributable to the tool.",
-      "Experimental, tested on Linux only and in maintenance. No productivity, security or production-readiness claim.",
+      "Experimental, Linux only, in maintenance. No productivity or production-readiness claim.",
     ],
   },
   {
