@@ -62,7 +62,7 @@ export const projects: readonly ProjectEntry[] = [
   {
     slug: "kuwaken",
     name: "KUWAKEN",
-    tagline: "Open-source Acceptance Integrity toolkit for AI-assisted software engineering.",
+    tagline: "Evidence before acceptance. Deterministic verification for AI-assisted software engineering.",
     domain: "Agentic Systems",
     maturity: "Experimental Alpha",
     accent: "#38bdf8",
@@ -76,17 +76,18 @@ export const projects: readonly ProjectEntry[] = [
       "Keep the agent's claim, the verification and the human acceptance separate, using only Git and declared checks.",
     role: "Creator and maintainer: design, documentation and verification; built with substantial AI assistance.",
     architecture:
-      "A Python CLI: an approved list of paths and checks, then a Git comparison and check run afterwards. Not a sandbox.",
+      "A provider-independent Python CLI: you approve a list of paths and checks, work with your own agent, then it compares the Git changes, runs the checks and records the result with a digest. It does not orchestrate or sandbox agents.",
     technologies: ["GitHub Actions", "Python", "Git", "Astro", "Starlight", "TypeScript", "Markdown"],
     decisions: [
-      "Narrowed from a broader agentic framework to verification only, after two security advisories and a measured trial.",
+      "Narrowed a broader agentic framework toward verification after two security advisories and a measured trial: the security release removes the affected operations, and a smaller core stays frozen and unpublished.",
       "Fixed the decision rule before the paired trial and published that it was not met.",
-      "Removed a result-verification command before release because it could report an outdated result as current.",
+      "Removed a result-verification command from an unpublished candidate because it could report an outdated result as current.",
     ],
     resultsAndLimitations: [
       "In a paired trial (three tasks, one person) the rule was not met: 25 prompts and commands with the tool against 3 without.",
       "The published pre-release has known high-severity vulnerabilities; a security release awaits independent review.",
-      "Experimental and in maintenance. No productivity, security or production-readiness claim.",
+      "No detection in real work was attributable to the tool.",
+      "Experimental, tested on Linux only and in maintenance. No productivity, security or production-readiness claim.",
     ],
   },
   {

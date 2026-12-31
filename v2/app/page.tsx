@@ -58,7 +58,7 @@ const selectedWork = [
   },
   {
     slug: "kuwaken",
-    title: "Acceptance integrity for AI-assisted changes",
+    title: "Deterministic verification for AI-assisted changes",
     detail: "Open-source experimental CLI that checks which paths a change touched and whether declared checks passed; acceptance stays with a person.",
     visualLabel: "EVIDENCE BEFORE ACCEPTANCE",
     visualSummary: "Agreed scope → Change → Checks → Human decision",
