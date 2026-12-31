@@ -62,7 +62,7 @@ export const projects: readonly ProjectEntry[] = [
   {
     slug: "kuwaken",
     name: "KUWAKEN",
-    tagline: "Open-source Agentic Engineering Framework for reliable, verifiable software engineering with AI agents.",
+    tagline: "Open-source Acceptance Integrity toolkit for AI-assisted software engineering.",
     domain: "Agentic Systems",
     maturity: "Experimental Alpha",
     accent: "#38bdf8",
@@ -71,20 +71,22 @@ export const projects: readonly ProjectEntry[] = [
     websiteUrl: "https://miguelmontiel.com/kuwaken/",
     iconSrc: "/projects/kuwaken-dark.svg",
     problem:
-      "AI coding agents frequently drift from scope, skip verification, and leave unreviewed changes without clear governance or reproducible audit trails.",
+      "A coding agent reporting that it finished is a claim. It does not show what changed or whether the agreed checks passed.",
     motivation:
-      "Establish a disciplined, evidence-grounded engineering standard (two-gate governance, bounded execution, deterministic verification) reusable across open-source and research repositories.",
-    role: "Creator and principal author: architecture, governance contracts, documentation, and verification workflows.",
+      "Keep the agent's claim, the verification and the human acceptance separate, using only Git and declared checks.",
+    role: "Creator and maintainer: design, documentation and verification; built with substantial AI assistance.",
     architecture:
-      "A Python CLI with explicit approval boundaries and post-execution checks for Git changes and test evidence, paired with Astro/Starlight documentation.",
+      "A Python CLI: an approved list of paths and checks, then a Git comparison and check run afterwards. Not a sandbox.",
     technologies: ["GitHub Actions", "Python", "Git", "Astro", "Starlight", "TypeScript", "Markdown"],
     decisions: [
-      "Separate read-only auditing and candidate preparation (Gate 1) from irreversible merges and releases (Gate 2).",
-      "Keep public claims strictly tied to reproducible verification outputs rather than marketing assertions.",
+      "Narrowed from a broader agentic framework to verification only, after two security advisories and a measured trial.",
+      "Fixed the decision rule before the paired trial and published that it was not met.",
+      "Removed a result-verification command before release because it could report an outdated result as current.",
     ],
     resultsAndLimitations: [
-      "Experimental alpha built from source. No validated performance metrics are available.",
-      "The verifier checks the evidence left by a completed run. Execution and approval remain with the engineer.",
+      "In a paired trial (three tasks, one person) the rule was not met: 25 prompts and commands with the tool against 3 without.",
+      "The published pre-release has known high-severity vulnerabilities; a security release awaits independent review.",
+      "Experimental and in maintenance. No productivity, security or production-readiness claim.",
     ],
   },
   {
